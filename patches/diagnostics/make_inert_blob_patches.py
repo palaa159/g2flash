@@ -8,7 +8,11 @@ preamble and checksum fixups from cfw_patches.json, so the firmware behaves as
 stock (nothing branches into the blob). If it passes FINISH, the cause is in the
 hooked stock sites; if it fails, the cause is in the appended bytes.
 
-Usage: make_inert_blob_patches.py <stock.bin> <cfw_patches.json> <out.json>
+--pad N appends N zero bytes after the blob (sizes and checksums follow). The
+unpadded image failed FINISH too, while Thai passes; padding gives the main
+component the same tail shape as the Thai build (see TAIL_SHAPE_NOTE).
+
+Usage: make_inert_blob_patches.py <stock.bin> <cfw_patches.json> <out.json> [--pad N]
 """
 import hashlib, json, struct, sys, zlib, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
@@ -16,14 +20,29 @@ from patch_compress import crc32c_msb
 
 KEEP = ("append injected blobs", "main-app subheader payload size",
         "main-app TOC entry size", "main-app preamble length")
+SIZE_FIELDS = KEEP[1:]  # little-endian u32 sizes that grow with any padding
+
+# Stock 2.5.0.14 pogo-OTA DATA handler (~0x490d28) buffers 1000-byte records
+# into 6000-byte blocks for ota.service. Thai (passes) ends with a 152-byte final
+# record and a 4152-byte final block; every refused Faceclaw image ends shorter.
+TAIL_SHAPE_NOTE = "pad so main length = 3,880,152 B (Thai-shaped tail)"
 
 def main():
     base_path, spec_path, out_path = sys.argv[1:4]
+    pad = int(sys.argv[5]) if len(sys.argv) > 5 and sys.argv[4] == '--pad' else 0
     base = open(base_path, 'rb').read()
     spec = json.load(open(spec_path))
     assert hashlib.sha256(base).hexdigest() == spec['base_sha256']
-    kept = [p for p in spec['patches'] if p['desc'].startswith(KEEP)]
+    kept = [dict(p) for p in spec['patches'] if p['desc'].startswith(KEEP)]
     assert len(kept) == len(KEEP), [p['desc'] for p in kept]
+    for p in kept:
+        if p['desc'].startswith(KEEP[0]):
+            p['new'] += '00' * pad
+        elif p['desc'].startswith(SIZE_FIELDS):
+            # The preamble length shares its word with a type byte; adding to
+            # the whole word only touches the low 24 bits for small pads.
+            v = struct.unpack('<I', bytes.fromhex(p['new']))[0] + pad
+            p['new'] = struct.pack('<I', v).hex()
     data = bytearray(base)
     for p in kept:
         new = bytes.fromhex(p['new']); off = p['offset']
