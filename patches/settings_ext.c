@@ -510,11 +510,12 @@ int settings_send_wrapper(int type, int sid, unsigned char *buf, unsigned len) {
         // 45: draw op 10 draws a line; draw-call flag 8 is a clip whose fields
         //     are extended values; expression op 51 reads the screen fade; a
         //     fading-out display keeps replaying the frame it holds.
-        // 46: rebased on stock 2.5.0.14 (was 2.3.0.24); same features. The
-        //     transport carries its own zlib inflate (zlib_inflate.c), private
-        //     packets are also probed on the second ATT ingress (handle 0x8c2),
-        //     and the EvenHub heap keeps 0x8c000 of stock's 0xbb800.
-        static const char caps[] = "Faceclaw/46";
+        // The 2.5.0.14 rebase (stock was 2.3.0.24) keeps revision 45: the
+        // contract the app sees is unchanged, and the app's G1 and RayNeo
+        // firmware report the same revision. The app tells the bases apart by
+        // the stock version the arms report (BASE_STOCK_VERSION in Faceclaw's
+        // app/g2/firmware-compat.ts).
+        static const char caps[] = "Faceclaw/45";
         len = pb_append_bytes_field(buf, len, SETTINGS_RESPONSE_CAPACITY,
                                     100u, (const unsigned char *)caps,
                                     (unsigned)sizeof(caps) - 1u);

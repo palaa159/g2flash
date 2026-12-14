@@ -1,8 +1,13 @@
-# Rebase 2.3.0.24 -> 2.5.0.14 (Faceclaw/46)
+# Rebase 2.3.0.24 -> 2.5.0.14 (Faceclaw/45)
 
-Faceclaw/46 is the Faceclaw/45 feature set moved from stock G2 **2.3.0.24** to
+This moves the Faceclaw/45 feature set from stock G2 **2.3.0.24** to
 stock **2.5.0.14**, the base the Thai font firmware (palaa159/even-g2-thai) and
 Even's current app use. No feature was added or dropped.
+
+The revision stays 45 because the contract the app sees did not change, and
+the G1 and RayNeo firmware report the same revision to the same app check.
+Faceclaw tells a 2.3.0.24-based install from this one by the stock version the
+arms report, and offers the update when it is older than the base.
 
 | | 2.3.0.24 | 2.5.0.14 |
 | --- | --- | --- |
@@ -12,7 +17,7 @@ Even's current app use. No feature was added or dropped.
 | Stock main-app end | `0x7cda60` | `0x7d9b54` |
 | CFW blob | 71,056 B | 86,256 B (adds zlib inflate) |
 | CFW programmed end | — | `0x7eec44`, 4 KiB under the `0x7f0000` ceiling |
-| CFW output SHA-256 | `69da9e2b…6b6d` | `d82e55ca…2dbf` |
+| CFW output SHA-256 | `69da9e2b…6b6d` | `f0eb6352…8cdd` |
 
 ## How the addresses were ported
 

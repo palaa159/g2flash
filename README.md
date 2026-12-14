@@ -156,7 +156,7 @@ exactly the reviewed image). Run `./build_cfw.sh --help` for options
     the C sources. `audit_stock.py` checks their reviewed inventory and stock
     byte guards in `stock_abi_250.json` before generation. See the
     [2.5.0.14 rebase review](docs/firmware-rebase-2.5.0.md) for every migrated
-    site and nearby behavior change (Faceclaw/46), and the older
+    site and nearby behavior change (still Faceclaw/45), and the older
     [2.3.0.24 rebase review](docs/firmware-rebase-2.3.0.md).
   - `build.py`, `*.c` — the C→position-independent-Thumb pipeline and sources
     for the injected firmware code (compiled by `gen_patches.py`; the resulting
