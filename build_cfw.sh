@@ -47,7 +47,7 @@ PATCH_JSON="patches/cfw_patches.json"   # committed patch set (applied to produc
 GEN="patches/gen_patches.py"      # clang: (re)generate the patch set
 APPLY="patches/apply_patches.py"  # no clang: replay the patch set onto BASE
 BASE_SHA256="f6a55cd1826634830cf054897c9e8dbfa56705054db7e71bafaef1af608b652e"
-OUT_SHA256="cf16827d1c5ce20908d7b652c9db60219082915be1cabcb81211c2be8709206a"
+OUT_SHA256="54537311ad368d0fdccdb95efa4c0f46723f4f39f42cbf93da50e7a7b57b9ce6"
 
 SKIP_VENV=0
 FORCE_DOWNLOAD=0
