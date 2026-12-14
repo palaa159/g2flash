@@ -80,6 +80,17 @@ MRAM_END      = 0x00800000
 APP_MAX_END   = 0x007F0000   # conservative ceiling: leave the top ~56 KB for NV + flag
 BLOB_ALIGN    = 4            # 4-byte-align each appended blob (Thumb literal pools)
 
+# Case-USB (pogo-OTA 0x52..0x55) tail shape. Stock 2.5.0.14's DATA handler
+# (_pt_ota_transmit_file_locked, ~0x490d28) gathers the 1,000-byte 0x54 records
+# into 6,000-byte blocks for ota.service. Images whose main payload ended on a
+# 3,684- or 372-byte final block were refused at FINISH (status 1, staged-file
+# readback mismatch), even with no hooks applied; the same bytes padded to end on
+# a 4,152-byte block passed, as does the Thai build. Pad the payload to that
+# proven tail. Keep in sync with even-g2-thai's WebFlasher record size
+# (third_party/evenRealities-webflasher/src/lib/pogoFlashBridge.js, 0x54 records).
+POGO_OTA_BLOCK_BYTES      = 6000
+POGO_OTA_FINAL_BLOCK_BYTES = 4152
+
 # BLE policy was hardware-tested on 2.2.9 with sustained 2,000-byte/window-3
 # transfers (~41 KiB/s) and a day of battery use. 2.3.0 and 2.5.0 need hardware
 # validation. These are Apollo host changes, not EM9305 ROM edits.
@@ -522,6 +533,7 @@ def layout(img):
     # Read-only constants can end on an odd byte. Keep the programmed main-app
     # payload word-aligned, just like the donor, with explicit zero padding.
     end_off = align_up(blob_off + len(blob), BLOB_ALIGN)
+    end_off += (POGO_OTA_FINAL_BLOCK_BYTES - end_off) % POGO_OTA_BLOCK_BYTES
     append = bytearray(end_off - old_ps)
     append[pad:pad + len(blob)] = blob
 

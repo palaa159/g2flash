@@ -17,8 +17,8 @@ arms report, and offers the update when it is older than the base.
 | Stock main-app end | `0x7cda60` | `0x7d9b54` |
 | CFW blob | 71,056 B | 71,568 B (adds zlib inflate; control-plane modules built `minsize`) |
 | CFW programmed end | — | `0x7eb2e4`, 19 KiB under the `0x7f0000` ceiling |
-| Apollo main payload | 3,800 KB | 3,879,684 B (must stay at or under 3,886,152 B; see below) |
-| CFW output SHA-256 | `69da9e2b…6b6d` | `cf16827d…206a` |
+| Apollo main payload | 3,800 KB | 3,880,152 B (padded to the proven Case-USB tail; see below) |
+| CFW output SHA-256 | `69da9e2b…6b6d` | `54537311…9ce6` |
 
 ## How the addresses were ported
 
@@ -124,13 +124,25 @@ re-reviewed for 2.5.0.14 (ASCII text and one instruction pair).
   (shown when Faceclaw is not in control) lose Thai glyphs while this CFW is
   installed. Both images hook the settings reply at `0x4b68d2`, so they could not
   simply be stacked anyway.
-- **Main payload size is capped by the Case-USB path, not MRAM.** The first
-  hardware attempt (left temple, 2026-12-14) sent an 86,256 B blob (main payload
-  3,894,372 B). The temple accepted every DATA record, then rejected FINISH
-  (0x55) with status 1, which stock 2.5.0.14 returns when its readback of the
-  staged file fails the size/CRC check (`ota.service` around `0x448bec`). The
-  CRC32C was correct; the Thai build (main 3,886,152 B) passes the same step.
-  The temple stayed on its previous image. So the blob now builds panel through
-  ANCS (`patches_main.c`) with `minsize`, which brings the main payload to
-  3,879,684 B, under the proven Thai size. The exact limit is not yet known:
-  keep the main payload at or under 3,886,152 B until it is.
+- **The main payload must end on the Case-USB tail that is proven to pass.**
+  Stock 2.5.0.14's pogo-OTA DATA handler (`_pt_ota_transmit_file_locked`,
+  around `0x490d28`) gathers the WebFlasher's 1,000-byte `0x54` records into
+  6,000-byte blocks for `ota.service`. On FINISH (`0x55`) the temple reads the
+  staged file back and returns status 1 if its size or CRC32C differs from the
+  header (`ota.service` around `0x448bec`). Hardware results on the left temple,
+  2026-12-14, all at pacing level 4:
+
+  | Image | Main payload | Final block | FINISH |
+  | --- | --- | --- | --- |
+  | CFW, first build | 3,894,372 B | 372 B | refused |
+  | CFW, `minsize` build | 3,879,684 B | 3,684 B | refused |
+  | Stock + CFW blob, no hooks | 3,879,684 B | 3,684 B | refused |
+  | Stock + CFW blob, no hooks, padded | 3,880,152 B | 4,152 B | passed |
+  | even-g2-thai | 3,886,152 B | 4,152 B | passed |
+
+  Size and the hooks were ruled out: the hook-free image failed, and the same
+  bytes padded with 468 zeros passed. So `patch_compress.py` now pads the
+  payload until it ends on a 4,152-byte block (`POGO_OTA_FINAL_BLOCK_BYTES`).
+  Why shorter tails fail is not known; the padding keeps every build on the one
+  shape proven to pass. The `minsize` build of the control-plane modules stays,
+  since it costs nothing and leaves headroom.
