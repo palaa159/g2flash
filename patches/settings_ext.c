@@ -23,11 +23,11 @@
 // Tag 100 is far above the stock message's fields (1..19), so stock decoders and
 // the phone bridge skip it as an unknown field -- fully backward compatible.
 //
-// HOOK: the 2.3.0.24 settings responder ends with
-//     r0=type(1) r1=sid(9) r2=buf r3=len ; bl FUN_0047ef04   ; aa21 send
+// HOOK: the 2.5.0.14 settings responder ends with
+//     r0=type(1) r1=sid(9) r2=buf r3=len ; bl FUN_00482eb0   ; aa21 send
 // We retarget that one `bl` to settings_send_wrapper. The 4 send args are already
 // in r0..r3, so the wrapper appends to `buf` (a 256-byte static response buffer
-// at 0x20072f48 that only uses ~40 B) and tail-calls the real sender with the
+// at 0x20072ec0 that only uses ~40 B) and tail-calls the real sender with the
 // grown length. Only this call site is redirected, but we still guard on sid==9.
 
 // The same sid remains subscribed while EvenHub is shut down, so field 101 is
@@ -78,13 +78,13 @@ void keyboard_apply_control(const uint8_t *data, uint32_t len);
 
 typedef void (*display_start_fn)(unsigned app_id, void *arg, unsigned arg_len, void *cb);
 
-#define FW_SEND 0x0047ef05 /* FUN_0047ef04 | thumb bit */
-#define FW_NOTIFY_SEND 0x0047f025u /* FUN_0047f024 | thumb bit */
-#define FW_PB_DECODE ((pb_decode_fn)0x0049f1a5u)       /* FUN_0049f1a4 */
-#define FW_DISPLAY_START ((display_start_fn)0x0046a673u) /* FUN_0046a672 */
-#define FW_SIDE_ID ((lens_side_fn)0x00465d4du)         /* 1=right, 2=left */
+#define FW_SEND 0x00482eb1 /* FUN_00482eb0 | thumb bit */
+#define FW_NOTIFY_SEND 0x00482fe1u /* FUN_00482fe0 | thumb bit */
+#define FW_PB_DECODE ((pb_decode_fn)0x004a66ddu)       /* FUN_004a66dc */
+#define FW_DISPLAY_START ((display_start_fn)0x0046ac9fu) /* FUN_0046ac9e */
+#define FW_SIDE_ID ((lens_side_fn)0x0046614du)         /* 1=right, 2=left */
 typedef unsigned (*wear_status_fn)(void);
-#define FW_WEAR_STATUS ((wear_status_fn)0x004adddbu)   /* cached WearDetect status: 1=off, 2=on */
+#define FW_WEAR_STATUS ((wear_status_fn)0x004b9e77u)   /* cached WearDetect status: 1=off, 2=on */
 
 #define FACECLAW_PROTO_VERSION 1u
 #define FACECLAW_CONTROL_FIELD 101u
@@ -212,7 +212,7 @@ static void faceclaw_send_gesture_event(customCfwContext *ctx, unsigned event, u
 }
 
 /* Idle-input forwarding. With no app on screen, the display thread's touch
- * branch (FUN_004678a4, message type 7, after the idle gate FUN_0046f402
+ * branch (FUN_00467ca4, message type 7, after the idle gate FUN_00470a7a
  * returned 1) launches the dashboard on a double tap (subtype 1) or a head-up
  * (6), the Menu on tap-then-long (0x11), and frees every other record
  * unhandled. Faceclaw's Glanceboard wants three of the dropped ones -- single
@@ -263,7 +263,7 @@ __attribute__((used, noinline)) void faceclaw_send_wear_event(unsigned wearing) 
 }
 
 /* Replaces the two dashboard-start BLs in the idle policy: the double-tap site
- * (0x467d68) through faceclaw_display_start and the head-up site (0x467e28)
+ * (0x46816a) through faceclaw_display_start and the head-up site (0x46822a)
  * through faceclaw_display_start_headup, so the phone learns which gesture
  * woke it. A second double tap while a wake is pending is an emergency
  * stock-dashboard override; a head-up while one is pending is not (a head
@@ -410,27 +410,30 @@ int settings_decode_wrapper(void *stream, const void *fields, void *dest) {
     return FW_PB_DECODE(stream, fields, dest);
 }
 
-/* Entry trampoline for even_ai_display_ctrl. The first four stock bytes
- * (`push {r0-r6,lr}; mov r6,r0`) are replaced by a B.W here. Reproduce them,
- * suppress only START while a valid Faceclaw lease exists, and otherwise
- * resume the stock function at 0x004f919a with every argument restored. */
+/* Entry trampoline for even_ai_display_ctrl (0x4ae098 on 2.5.0.14), whose
+ * signature is (id, action, data, len) with START = action 0. Its first
+ * instruction (`push.w {r3-r10,lr}`, 4 bytes) is replaced by a B.W here.
+ * Suppress only START while a valid Faceclaw lease exists (callers ignore the
+ * result), and otherwise replay the push and resume at 0x4ae09c with every
+ * argument restored. */
+#define EVENAI_ACTION_START "0"
 __attribute__((naked)) void faceclaw_evenai_display_entry(void) {
     __asm volatile(
-        "push {r0-r6, lr}\n"
-        "mov r6, r0\n"
-        "cmp r0, #0\n"
+        "push {r0-r4, lr}\n"
+        "uxtb r0, r1\n"
+        "cmp r0, #" EVENAI_ACTION_START "\n"
         "bne 1f\n"
         "bl cfw_wake_lease_active\n"
         "cmp r0, #0\n"
         "bne 2f\n"
-        "ldmia sp, {r0-r3}\n"
-        "mov r6, r0\n"
         "1:\n"
-        "movw r12, #0x919b\n"   /* 0x004f919a | Thumb bit; BX needs bit 0 set */
-        "movt r12, #0x004f\n"
+        "pop {r0-r4, lr}\n"
+        "push.w {r3-r10, lr}\n"
+        "movw r12, #0xe09d\n"   /* 0x004ae09d: after the replayed push | Thumb */
+        "movt r12, #0x004a\n"
         "bx r12\n"
         "2:\n"
-        "pop {r0-r6, pc}\n"
+        "pop {r0-r4, pc}\n"
     );
 }
 
@@ -507,7 +510,11 @@ int settings_send_wrapper(int type, int sid, unsigned char *buf, unsigned len) {
         // 45: draw op 10 draws a line; draw-call flag 8 is a clip whose fields
         //     are extended values; expression op 51 reads the screen fade; a
         //     fading-out display keeps replaying the frame it holds.
-        static const char caps[] = "Faceclaw/45";
+        // 46: rebased on stock 2.5.0.14 (was 2.3.0.24); same features. The
+        //     transport carries its own zlib inflate (zlib_inflate.c), private
+        //     packets are also probed on the second ATT ingress (handle 0x8c2),
+        //     and the EvenHub heap keeps 0x8c000 of stock's 0xbb800.
+        static const char caps[] = "Faceclaw/46";
         len = pb_append_bytes_field(buf, len, SETTINGS_RESPONSE_CAPACITY,
                                     100u, (const unsigned char *)caps,
                                     (unsigned)sizeof(caps) - 1u);

@@ -43,6 +43,11 @@ the emitted blob and resolves two relocation families in place:
     compile with -fropi: absolute (MOVW_ABS/MOVT_ABS) rodata refs would need the
     final load address, which only patch_compress.py knows.
 
+  * The same references in literal-pool form (R_ARM_REL32 on a .text word, the
+    `ldr rX, =sym - (.LPC + 4)` / `add rX, pc` sequence -fropi emits for code
+    built for size, e.g. the bundled zlib inflater): the word becomes
+    S + A - P, again a blob-internal constant.
+
 The emitted bytes are therefore .text followed by any referenced .rodata; the
 returned/reported `text`/`text_len` cover the whole blob and function offsets stay
 blob-relative (i.e. .text-relative, since .text is first). `rodata_len` reports how
@@ -72,6 +77,7 @@ R_ARM_THM_CALL         = 10   # BL / BLX  (Thumb-2, 32-bit)
 R_ARM_THM_JUMP24       = 30   # B.W       (Thumb-2, 32-bit)
 R_ARM_THM_MOVW_PREL_NC = 49   # movw rX, #:lower16:(sym - .)   (PC-relative, -fropi)
 R_ARM_THM_MOVT_PREL    = 50   # movt rX, #:upper16:(sym - .)   (PC-relative, -fropi)
+R_ARM_REL32            = 3    # .word sym - . in a .text literal pool (-fropi under minsize)
 
 def resolve_thumb_branch(tbytes, off, target):
     """Rewrite the Thumb-2 BL/B.W at tbytes[off:off+4] to branch to .text offset
@@ -259,6 +265,13 @@ def compile_text(src, extra=()):
                     and sym["shndx"] in base:
                 resolve_movwt(blob, wpos, base[sym["shndx"]] + sym["value"],
                               high=(r_type == R_ARM_THM_MOVT_PREL))
+            elif (r_type == R_ARM_REL32 and target == text_idx
+                    and sym["shndx"] in base):
+                # REL: the addend is the word already in place. st_value carries
+                # the Thumb bit for functions, which (S + A) | T - P keeps.
+                addend = struct.unpack_from("<i", blob, wpos)[0]
+                value = base[sym["shndx"]] + sym["value"] + addend - wpos
+                struct.pack_into("<I", blob, wpos, value & 0xffffffff)
             else:
                 bad.append(f"  {rs['sname']}+{r_offset:#x} type={r_type} -> "
                            f"{sym['name']!r} (shndx={sym['shndx']}); only intra-.text "

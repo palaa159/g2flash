@@ -1,0 +1,3422 @@
+{
+  "base": "g2_2.5.0.14.bin",
+  "base_sha256": "f6a55cd1826634830cf054897c9e8dbfa56705054db7e71bafaef1af608b652e",
+  "old_base_sha256": "187ccf2bcc5c17a212106e8a376745511e8289c4232b634a7ea94b9bf25a0979",
+  "file_delta": "0x378d13",
+  "source_literals": {
+    "als_sensor.c": {
+      "0x00438000": 1,
+      "0x0046614d": 1,
+      "0x00482eb1": 1,
+      "0x004c7f8d": 1,
+      "0x004c862b": 1,
+      "0x004c86bd": 1,
+      "0x004d1b8d": 1,
+      "0x004d1cf5": 1,
+      "0x004d1f07": 1,
+      "0x004d221d": 1,
+      "0x2000006c": 1,
+      "0x20006b60": 1,
+      "0x200763b8": 1,
+      "0x20077b64": 1,
+      "0x20077b68": 1,
+      "0x20077b80": 1,
+      "0x20077b84": 1,
+      "0x20077b88": 1,
+      "0x20077b90": 1
+    },
+    "ancs_relay.c": {
+      "0x004d6f29": 1,
+      "0x004dff55": 1,
+      "0x004e0645": 1,
+      "0x004e6e3b": 1,
+      "0x004e81ed": 1,
+      "0x004e81fd": 1,
+      "0x004e8911": 1,
+      "0x00571da7": 1,
+      "0x00574b77": 1,
+      "0x00576cd1": 1,
+      "0x20066410": 1,
+      "0x20066414": 1
+    },
+    "brightness.c": {
+      "0x00471ad9": 1,
+      "0x004f1d3b": 1,
+      "0x200763b9": 1,
+      "0x20077fbc": 1
+    },
+    "cfw_context.c": {
+      "0x20000000": 1
+    },
+    "cfw_context.h": {
+      "0x200786ec": 1,
+      "0x202c46e0": 1,
+      "0x202c46e4": 1
+    },
+    "compass.c": {
+      "0x0046614d": 1,
+      "0x00482fe1": 1,
+      "0x004c5ee5": 1,
+      "0x0055dfed": 1,
+      "0x20066d70": 1,
+      "0x20078cf0": 1,
+      "0x20078cf1": 1,
+      "0x20078cf2": 1
+    },
+    "debug.c": {
+      "0x20000340": 1,
+      "0x2000035c": 1,
+      "0x20077bfc": 1,
+      "0x20078778": 1
+    },
+    "evenhub_enter.c": {
+      "0x00443a1d": 1,
+      "0x0046614d": 1,
+      "0x00466311": 1,
+      "0x004b4d5d": 1
+    },
+    "gesture_fwd.c": {
+      "0x0045d88f": 1,
+      "0x00467691": 1,
+      "0x00512db5": 1,
+      "0x20077f94": 1
+    },
+    "keyboard.c": {
+      "0x00487be1": 1,
+      "0x0048835d": 1,
+      "0x004d6f29": 1,
+      "0x004d9f6f": 1,
+      "0x004d9f8b": 1,
+      "0x004dff55": 1,
+      "0x004e04e9": 1,
+      "0x004e06e1": 1,
+      "0x004fd7d9": 1,
+      "0x00559271": 1,
+      "0x00559b4f": 1,
+      "0x00559bef": 1,
+      "0x00559cd5": 1,
+      "0x00571765": 1,
+      "0x005abb33": 1,
+      "0x20073880": 1,
+      "0x20073c6c": 1,
+      "0x200759ac": 1,
+      "0x20076fc8": 1
+    },
+    "malloc.h": {
+      "0x00481e77": 1,
+      "0x00481ebb": 1
+    },
+    "message_transport.c": {
+      "0x0046614d": 1,
+      "0x00466311": 1,
+      "0x0046ae8d": 1,
+      "0x00482dc5": 1,
+      "0x004e1ac1": 1
+    },
+    "mic_control.c": {
+      "0x0046614d": 1,
+      "0x00483131": 1,
+      "0x0050015b": 1,
+      "0x0050020b": 1,
+      "0x00500271": 1,
+      "0x005002c7": 1,
+      "0x00500861": 1,
+      "0x005009b9": 1,
+      "0x00588015": 1,
+      "0x20077320": 1
+    },
+    "panel.c": {
+      "0x00442aa3": 1,
+      "0x005c7493": 1,
+      "0x005c7503": 1,
+      "0x005c7537": 1,
+      "0x005c7ba7": 1,
+      "0x005c839d": 1,
+      "0x00724a40": 1,
+      "0x20078004": 1,
+      "0x20078010": 1
+    },
+    "ram_layout.h": {
+      "0x2010f2e0": 1,
+      "0x201952e0": 1,
+      "0x201baae0": 1,
+      "0x2020bae0": 1,
+      "0x20297ae0": 1
+    },
+    "ring_battery.c": {
+      "0x0046614d": 1,
+      "0x00482fe1": 1,
+      "0x0048467d": 1,
+      "0x20078bc4": 1
+    },
+    "settings_ext.c": {
+      "0x0046614d": 1,
+      "0x0046ac9f": 1,
+      "0x00482eb1": 1,
+      "0x00482fe1": 1,
+      "0x004a66dd": 1,
+      "0x004b9e77": 1,
+      "0x20000000": 1
+    },
+    "texture_draw.c": {
+      "0x0050d3f7": 1,
+      "0x0050d449": 1,
+      "0x0050d4a5": 1,
+      "0x2007821c": 1
+    },
+    "zlib_glue.c": {
+      "0x00442aa3": 1,
+      "0x00442add": 1,
+      "0x00442bc5": 1,
+      "0x00442c05": 1,
+      "0x00442c6b": 1,
+      "0x00442e6f": 1,
+      "0x00442f09": 1,
+      "0x00442f6f": 1,
+      "0x00442fc1": 1,
+      "0x00443319": 1,
+      "0x0046614d": 1,
+      "0x0046ac9f": 1,
+      "0x00472119": 1,
+      "0x0047fb87": 1,
+      "0x0047fbd3": 1,
+      "0x0048048f": 1,
+      "0x0048230f": 1,
+      "0x004c8749": 1,
+      "0x0050253d": 1,
+      "0x005025d3": 1,
+      "0x00502671": 1,
+      "0x00502701": 1,
+      "0x0051b1d7": 1,
+      "0x0058ff29": 1,
+      "0x0058ffb1": 1,
+      "0x2000247c": 1,
+      "0x200025d4": 1,
+      "0x20077fd8": 1
+    }
+  },
+  "dependencies": [
+    {
+      "file": "als_sensor.c",
+      "address": "0x00438000",
+      "count": 1,
+      "ported_from": "0x00438000",
+      "evidence": "manual: app load base, unchanged"
+    },
+    {
+      "file": "panel.c",
+      "address": "0x00442aa3",
+      "count": 1,
+      "ported_from": "0x00442b2b",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00442aa3",
+      "count": 1,
+      "ported_from": "0x00442b2b",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00442add",
+      "count": 1,
+      "ported_from": "0x00442b65",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00442bc5",
+      "count": 1,
+      "ported_from": "0x00442c4d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00442c05",
+      "count": 1,
+      "ported_from": "0x00442c8d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00442c6b",
+      "count": 1,
+      "ported_from": "0x00442cf3",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00442e6f",
+      "count": 1,
+      "ported_from": "0x00442ef7",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00442f09",
+      "count": 1,
+      "ported_from": "0x00442f91",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00442f6f",
+      "count": 1,
+      "ported_from": "0x00442ff7",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00442fc1",
+      "count": 1,
+      "ported_from": "0x00443049",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00443319",
+      "count": 1,
+      "ported_from": "0x004433a1",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "evenhub_enter.c",
+      "address": "0x00443a1d",
+      "count": 1,
+      "ported_from": "0x0044407d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "gesture_fwd.c",
+      "address": "0x0045d88f",
+      "count": 1,
+      "ported_from": "0x0045decb",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x0046614d",
+      "count": 1,
+      "ported_from": "0x00465d4d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "compass.c",
+      "address": "0x0046614d",
+      "count": 1,
+      "ported_from": "0x00465d4d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "evenhub_enter.c",
+      "address": "0x0046614d",
+      "count": 1,
+      "ported_from": "0x00465d4d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "message_transport.c",
+      "address": "0x0046614d",
+      "count": 1,
+      "ported_from": "0x00465d4d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "mic_control.c",
+      "address": "0x0046614d",
+      "count": 1,
+      "ported_from": "0x00465d4d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "ring_battery.c",
+      "address": "0x0046614d",
+      "count": 1,
+      "ported_from": "0x00465d4d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "settings_ext.c",
+      "address": "0x0046614d",
+      "count": 1,
+      "ported_from": "0x00465d4d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x0046614d",
+      "count": 1,
+      "ported_from": "0x00465d4d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "evenhub_enter.c",
+      "address": "0x00466311",
+      "count": 1,
+      "ported_from": "0x00465f11",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "message_transport.c",
+      "address": "0x00466311",
+      "count": 1,
+      "ported_from": "0x00465f11",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "gesture_fwd.c",
+      "address": "0x00467691",
+      "count": 1,
+      "ported_from": "0x00467291",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "settings_ext.c",
+      "address": "0x0046ac9f",
+      "count": 1,
+      "ported_from": "0x0046a673",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x0046ac9f",
+      "count": 1,
+      "ported_from": "0x0046a673",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "message_transport.c",
+      "address": "0x0046ae8d",
+      "count": 1,
+      "ported_from": "0x0046a861",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "brightness.c",
+      "address": "0x00471ad9",
+      "count": 1,
+      "ported_from": "0x00470461",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00472119",
+      "count": 1,
+      "ported_from": "0x00470aa1",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x0047fb87",
+      "count": 1,
+      "ported_from": "0x0047a31f",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x0047fbd3",
+      "count": 1,
+      "ported_from": "0x0047a36b",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x0048048f",
+      "count": 1,
+      "ported_from": "0x0047ac1f",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "malloc.h",
+      "address": "0x00481e77",
+      "count": 1,
+      "ported_from": "0x0045855f",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "malloc.h",
+      "address": "0x00481ebb",
+      "count": 1,
+      "ported_from": "0x004585a3",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x0048230f",
+      "count": 1,
+      "ported_from": "0x0047e317",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "message_transport.c",
+      "address": "0x00482dc5",
+      "count": 1,
+      "ported_from": "0x0047ee0b",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x00482eb1",
+      "count": 1,
+      "ported_from": "0x0047ef05",
+      "evidence": "manual: thumb"
+    },
+    {
+      "file": "settings_ext.c",
+      "address": "0x00482eb1",
+      "count": 1,
+      "ported_from": "0x0047ef05",
+      "evidence": "manual: thumb"
+    },
+    {
+      "file": "compass.c",
+      "address": "0x00482fe1",
+      "count": 1,
+      "ported_from": "0x0047f025",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "ring_battery.c",
+      "address": "0x00482fe1",
+      "count": 1,
+      "ported_from": "0x0047f025",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "settings_ext.c",
+      "address": "0x00482fe1",
+      "count": 1,
+      "ported_from": "0x0047f025",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "mic_control.c",
+      "address": "0x00483131",
+      "count": 1,
+      "ported_from": "0x0047f17d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "ring_battery.c",
+      "address": "0x0048467d",
+      "count": 1,
+      "ported_from": "0x004806c9",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x00487be1",
+      "count": 1,
+      "ported_from": "0x00483c2d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x0048835d",
+      "count": 1,
+      "ported_from": "0x004843a9",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "settings_ext.c",
+      "address": "0x004a66dd",
+      "count": 1,
+      "ported_from": "0x0049f1a5",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "evenhub_enter.c",
+      "address": "0x004b4d5d",
+      "count": 1,
+      "ported_from": "0x004a8d99",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "settings_ext.c",
+      "address": "0x004b9e77",
+      "count": 1,
+      "ported_from": "0x004adddb",
+      "evidence": "single method (ddda->0x4b9e76 equal), 12/12 insns"
+    },
+    {
+      "file": "compass.c",
+      "address": "0x004c5ee5",
+      "count": 1,
+      "ported_from": "0x004b8865",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x004c7f8d",
+      "count": 1,
+      "ported_from": "0x004ba8e9",
+      "evidence": "single method (a8e8->0x4c7f8c equal), 12/12 insns"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x004c862b",
+      "count": 1,
+      "ported_from": "0x004baf07",
+      "evidence": "manual: thumb"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x004c86bd",
+      "count": 1,
+      "ported_from": "0x004baf81",
+      "evidence": "manual: thumb"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x004c8749",
+      "count": 1,
+      "ported_from": "0x004bb011",
+      "evidence": "single method (b010->0x4c8748 equal), 12/12 insns"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x004d1b8d",
+      "count": 1,
+      "ported_from": "0x004c1d0d",
+      "evidence": "single method (c 0x4c1d0c unmatched), 12/12 insns"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x004d1cf5",
+      "count": 1,
+      "ported_from": "0x004c1e6b",
+      "evidence": "manual: thumb; see above"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x004d1f07",
+      "count": 1,
+      "ported_from": "0x004c2097",
+      "evidence": "single method (2096->0x4d1f06 equal), 12/12 insns"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x004d221d",
+      "count": 1,
+      "ported_from": "0x004c23a3",
+      "evidence": "manual: thumb; see above"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x004d6f29",
+      "count": 1,
+      "ported_from": "0x004ce3f5",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x004d6f29",
+      "count": 1,
+      "ported_from": "0x004ce3f5",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x004d9f6f",
+      "count": 1,
+      "ported_from": "0x004d8e77",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x004d9f8b",
+      "count": 1,
+      "ported_from": "0x004d8e93",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x004dff55",
+      "count": 1,
+      "ported_from": "0x004c9fcd",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x004dff55",
+      "count": 1,
+      "ported_from": "0x004c9fcd",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x004e04e9",
+      "count": 1,
+      "ported_from": "0x004ca561",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x004e0645",
+      "count": 1,
+      "ported_from": "0x004ca6bd",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x004e06e1",
+      "count": 1,
+      "ported_from": "0x004ca759",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "message_transport.c",
+      "address": "0x004e1ac1",
+      "count": 1,
+      "ported_from": "0x004cf471",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x004e6e3b",
+      "count": 1,
+      "ported_from": "0x004d6939",
+      "evidence": "manual: thumb"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x004e81ed",
+      "count": 1,
+      "ported_from": "0x004d74c9",
+      "evidence": "manual: thumb"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x004e81fd",
+      "count": 1,
+      "ported_from": "0x004d74d9",
+      "evidence": "manual: thumb"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x004e8911",
+      "count": 1,
+      "ported_from": "0x004d7bed",
+      "evidence": "manual: thumb"
+    },
+    {
+      "file": "brightness.c",
+      "address": "0x004f1d3b",
+      "count": 1,
+      "ported_from": "0x004e3d9b",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x004fd7d9",
+      "count": 1,
+      "ported_from": "0x004e6685",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "mic_control.c",
+      "address": "0x0050015b",
+      "count": 1,
+      "ported_from": "0x005aef33",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "mic_control.c",
+      "address": "0x0050020b",
+      "count": 1,
+      "ported_from": "0x005aefe3",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "mic_control.c",
+      "address": "0x00500271",
+      "count": 1,
+      "ported_from": "0x005af049",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "mic_control.c",
+      "address": "0x005002c7",
+      "count": 1,
+      "ported_from": "0x005af09f",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "mic_control.c",
+      "address": "0x00500861",
+      "count": 1,
+      "ported_from": "0x00599501",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "mic_control.c",
+      "address": "0x005009b9",
+      "count": 1,
+      "ported_from": "0x00599659",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x0050253d",
+      "count": 1,
+      "ported_from": "0x0051bc39",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x005025d3",
+      "count": 1,
+      "ported_from": "0x0051bccf",
+      "evidence": "single method (not-in-function), 12/12 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00502671",
+      "count": 1,
+      "ported_from": "0x0051bd6d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x00502701",
+      "count": 1,
+      "ported_from": "0x0051bdfd",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "texture_draw.c",
+      "address": "0x0050d3f7",
+      "count": 1,
+      "ported_from": "0x004ea2bb",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "texture_draw.c",
+      "address": "0x0050d449",
+      "count": 1,
+      "ported_from": "0x004ea30d",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "texture_draw.c",
+      "address": "0x0050d4a5",
+      "count": 1,
+      "ported_from": "0x004ea369",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "gesture_fwd.c",
+      "address": "0x00512db5",
+      "count": 1,
+      "ported_from": "0x004ef959",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x0051b1d7",
+      "count": 1,
+      "ported_from": "0x004f7cdf",
+      "evidence": "single method (7cde->0x51b1d6 equal), 12/12 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x00559271",
+      "count": 1,
+      "ported_from": "0x0051c7e5",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x00559b4f",
+      "count": 1,
+      "ported_from": "0x0051d0c3",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x00559bef",
+      "count": 1,
+      "ported_from": "0x0051d163",
+      "evidence": "single method (not-in-function), 12/12 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x00559cd5",
+      "count": 1,
+      "ported_from": "0x0051d249",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "compass.c",
+      "address": "0x0055dfed",
+      "count": 1,
+      "ported_from": "0x00521531",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x00571765",
+      "count": 1,
+      "ported_from": "0x00550239",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x00571da7",
+      "count": 1,
+      "ported_from": "0x00550865",
+      "evidence": "single method (0864->0x571da6 equal), 12/12 insns"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x00574b77",
+      "count": 1,
+      "ported_from": "0x00548327",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x00576cd1",
+      "count": 1,
+      "ported_from": "0x0055353d",
+      "evidence": "single method (not-in-function), 12/12 insns"
+    },
+    {
+      "file": "mic_control.c",
+      "address": "0x00588015",
+      "count": 1,
+      "ported_from": "0x005b1581",
+      "evidence": "manual: thumb"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x0058ff29",
+      "count": 1,
+      "ported_from": "0x0056311b",
+      "evidence": "single method (311a->0x58ff28 equal), 12/12 insns"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x0058ffb1",
+      "count": 1,
+      "ported_from": "0x005631a3",
+      "evidence": "single method (31a2->0x58ffb0 equal), 12/12 insns"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x005abb33",
+      "count": 1,
+      "ported_from": "0x00579c13",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "panel.c",
+      "address": "0x005c7493",
+      "count": 1,
+      "ported_from": "0x005b208b",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "panel.c",
+      "address": "0x005c7503",
+      "count": 1,
+      "ported_from": "0x005b20fb",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "panel.c",
+      "address": "0x005c7537",
+      "count": 1,
+      "ported_from": "0x005b212f",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "panel.c",
+      "address": "0x005c7ba7",
+      "count": 1,
+      "ported_from": "0x005b279f",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "panel.c",
+      "address": "0x005c839d",
+      "count": 1,
+      "ported_from": "0x005b2f95",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "file": "panel.c",
+      "address": "0x00724a40",
+      "count": 1,
+      "ported_from": "0x0072bd7c",
+      "evidence": "manual: JBD ops vtable: 10 of 14 entries map to the 2.3 entries via function map"
+    },
+    {
+      "file": "cfw_context.c",
+      "address": "0x20000000",
+      "count": 1,
+      "ported_from": "0x20000000",
+      "evidence": "1 aligned literal pairs"
+    },
+    {
+      "file": "settings_ext.c",
+      "address": "0x20000000",
+      "count": 1,
+      "ported_from": "0x20000000",
+      "evidence": "1 aligned literal pairs"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x2000006c",
+      "count": 1,
+      "ported_from": "0x20000068",
+      "evidence": "5 aligned literal pairs (vs 1)"
+    },
+    {
+      "file": "debug.c",
+      "address": "0x20000340",
+      "count": 1,
+      "ported_from": "0x2000033c",
+      "evidence": "7 aligned literal pairs"
+    },
+    {
+      "file": "debug.c",
+      "address": "0x2000035c",
+      "count": 1,
+      "ported_from": "0x20000358",
+      "evidence": "3 aligned literal pairs"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x2000247c",
+      "count": 1,
+      "ported_from": "0x20000760",
+      "evidence": "manual: display manager +0xc queue handle (same offset)"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x200025d4",
+      "count": 1,
+      "ported_from": "0x200008b8",
+      "evidence": "manual: 6 aligned literal pairs; dm+0x164 in both"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x20006b60",
+      "count": 1,
+      "ported_from": "0x20004484",
+      "evidence": "manual: HUB_MessageProcesser 0x4c7ee6 table literal"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x20066410",
+      "count": 1,
+      "ported_from": "0x20065cf0",
+      "evidence": "11 aligned literal pairs"
+    },
+    {
+      "file": "ancs_relay.c",
+      "address": "0x20066414",
+      "count": 1,
+      "ported_from": "0x20065cf4",
+      "evidence": "manual: ANCS_CONNECTION+4 in both"
+    },
+    {
+      "file": "compass.c",
+      "address": "0x20066d70",
+      "count": 1,
+      "ported_from": "0x20066650",
+      "evidence": "9 aligned literal pairs"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x20073880",
+      "count": 1,
+      "ported_from": "0x20073908",
+      "evidence": "13 aligned literal pairs"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x20073c6c",
+      "count": 1,
+      "ported_from": "0x20073c30",
+      "evidence": "44 aligned literal pairs"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x200759ac",
+      "count": 1,
+      "ported_from": "0x20073e64",
+      "evidence": "8 aligned literal pairs"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x200763b8",
+      "count": 1,
+      "ported_from": "0x20075e08",
+      "evidence": "13 aligned literal pairs"
+    },
+    {
+      "file": "brightness.c",
+      "address": "0x200763b9",
+      "count": 1,
+      "ported_from": "0x20075e09",
+      "evidence": "manual: settings+1"
+    },
+    {
+      "file": "keyboard.c",
+      "address": "0x20076fc8",
+      "count": 1,
+      "ported_from": "0x200769b4",
+      "evidence": "6 aligned literal pairs"
+    },
+    {
+      "file": "mic_control.c",
+      "address": "0x20077320",
+      "count": 1,
+      "ported_from": "0x20076d4c",
+      "evidence": "3 aligned literal pairs"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x20077b64",
+      "count": 1,
+      "ported_from": "0x20077448",
+      "evidence": "3 aligned literal pairs"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x20077b68",
+      "count": 1,
+      "ported_from": "0x2007744c",
+      "evidence": "3 aligned literal pairs"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x20077b80",
+      "count": 1,
+      "ported_from": "0x20077464",
+      "evidence": "5 aligned literal pairs (vs 1)"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x20077b84",
+      "count": 1,
+      "ported_from": "0x20077468",
+      "evidence": "manual: ALS block delta 0x71c (3 aligned pairs)"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x20077b88",
+      "count": 1,
+      "ported_from": "0x2007746c",
+      "evidence": "manual: ALS block delta 0x71c"
+    },
+    {
+      "file": "als_sensor.c",
+      "address": "0x20077b90",
+      "count": 1,
+      "ported_from": "0x20077474",
+      "evidence": "5 aligned literal pairs (vs 1)"
+    },
+    {
+      "file": "debug.c",
+      "address": "0x20077bfc",
+      "count": 1,
+      "ported_from": "0x200774e0",
+      "evidence": "7 aligned literal pairs"
+    },
+    {
+      "file": "gesture_fwd.c",
+      "address": "0x20077f94",
+      "count": 1,
+      "ported_from": "0x200777fc",
+      "evidence": "21 aligned literal pairs"
+    },
+    {
+      "file": "brightness.c",
+      "address": "0x20077fbc",
+      "count": 1,
+      "ported_from": "0x20077818",
+      "evidence": "10 aligned literal pairs"
+    },
+    {
+      "file": "zlib_glue.c",
+      "address": "0x20077fd8",
+      "count": 1,
+      "ported_from": "0x20077834",
+      "evidence": "4 aligned literal pairs"
+    },
+    {
+      "file": "panel.c",
+      "address": "0x20078004",
+      "count": 1,
+      "ported_from": "0x2007785c",
+      "evidence": "7 aligned literal pairs"
+    },
+    {
+      "file": "panel.c",
+      "address": "0x20078010",
+      "count": 1,
+      "ported_from": "0x20077868",
+      "evidence": "12 aligned literal pairs"
+    },
+    {
+      "file": "texture_draw.c",
+      "address": "0x2007821c",
+      "count": 1,
+      "ported_from": "0x20077a54",
+      "evidence": "90 aligned literal pairs (vs 1)"
+    },
+    {
+      "file": "cfw_context.h",
+      "address": "0x200786ec",
+      "count": 1,
+      "ported_from": "0x20077e4c",
+      "evidence": "11 aligned literal pairs"
+    },
+    {
+      "file": "debug.c",
+      "address": "0x20078778",
+      "count": 1,
+      "ported_from": "0x20077ed0",
+      "evidence": "9 aligned literal pairs"
+    },
+    {
+      "file": "ring_battery.c",
+      "address": "0x20078bc4",
+      "count": 1,
+      "ported_from": "0x2007837e",
+      "evidence": "manual: literal at 0x553860"
+    },
+    {
+      "file": "compass.c",
+      "address": "0x20078cf0",
+      "count": 1,
+      "ported_from": "0x20078473",
+      "evidence": "1 aligned literal pairs"
+    },
+    {
+      "file": "compass.c",
+      "address": "0x20078cf1",
+      "count": 1,
+      "ported_from": "0x20078474",
+      "evidence": "4 aligned literal pairs"
+    },
+    {
+      "file": "compass.c",
+      "address": "0x20078cf2",
+      "count": 1,
+      "ported_from": "0x20078475",
+      "evidence": "manual: literal at compass reset site"
+    },
+    {
+      "file": "ram_layout.h",
+      "address": "0x2010f2e0",
+      "count": 1,
+      "ported_from": "0x2013519c",
+      "evidence": "manual: LVGL arena base (heap init literal)"
+    },
+    {
+      "file": "ram_layout.h",
+      "address": "0x201952e0",
+      "count": 1,
+      "ported_from": null,
+      "evidence": "CFW RAM layout for 2.5.0.14 (ram_layout_review)"
+    },
+    {
+      "file": "ram_layout.h",
+      "address": "0x201baae0",
+      "count": 1,
+      "ported_from": null,
+      "evidence": "CFW RAM layout for 2.5.0.14 (ram_layout_review)"
+    },
+    {
+      "file": "ram_layout.h",
+      "address": "0x2020bae0",
+      "count": 1,
+      "ported_from": null,
+      "evidence": "CFW RAM layout for 2.5.0.14 (ram_layout_review)"
+    },
+    {
+      "file": "ram_layout.h",
+      "address": "0x20297ae0",
+      "count": 1,
+      "ported_from": "0x2027299c",
+      "evidence": "manual: primary arena base"
+    },
+    {
+      "file": "cfw_context.h",
+      "address": "0x202c46e0",
+      "count": 1,
+      "ported_from": "0x2029f59c",
+      "evidence": "manual: primary TLSF arena 0x20297ae0+0x2cc00"
+    },
+    {
+      "file": "cfw_context.h",
+      "address": "0x202c46e4",
+      "count": 1,
+      "ported_from": "0x2029f5a0",
+      "evidence": "manual: second reserved word"
+    }
+  ],
+  "guards": [
+    {
+      "address": "0x00442486",
+      "bytes": "10b50400002c06d1d6f14bfa00205ff0ff310860fee701f0ecf8a46b01f0f5f8200010bd80b5002806d1d6f13afa00205ff0ff310860fee7806b02bd",
+      "label": "display queue depth: uxQueueMessagesWaiting and its FromISR form, whole routines",
+      "ported_from": "0x004425aa",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00442aa2",
+      "bytes": "38b50400fff7fafd002802d07ff0050505e00025002c02d0200009f0f6fe280032bd",
+      "label": "direct present: osDelay, whole routine (presenter waits a tick at a time for the display task)",
+      "ported_from": "0x00442b2a",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00442adc",
+      "bytes": "2de9fe4305000f0091461c000026fff7d8fd002865d12800002862d000205ff00008002c07d0a168002904d0e168342901d3a0682c30002806d1082015f01ef9002801d05ff0010800284ad00560c0f80490ffb2002f01d1002200e001225ff0ff310027002c13d02368002b00d02768a368002b04d0e3682c2b01d3012108e0a368002b05d1e368002b02d1002100e0002158ea0000050001290bd1a0680190dff8a00900902b000121380015f059fa06000ae0002908d1dff8880900902b000121380015f032fa0600002e09d1002d07d0b8f1010f04d16d086d00280015f04df93000bde8fe83",
+      "label": "stock dependency 00442adc -> 00442adc",
+      "ported_from": "0x00442b64",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00442bc4",
+      "bytes": "38b505000c00fff768fd002802d07ff0050014e0002d01d0002c02d17ff003000de000200090002322000421280015f073fa012801d1002001e07ff0020032bd",
+      "label": "stock dependency 00442bc4 -> 00442bc4",
+      "ported_from": "0x00442c4c",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00442c04",
+      "bytes": "1cb50400fff749fd002802d07ff005001ae0002c02d17ff0030015e0200015f0fefb002802d17ff002000de000200090002300220321200015f04efa012801d1002001e05ff0ff3016bd",
+      "label": "stock dependency 00442c04 -> 00442c04",
+      "ported_from": "0x00442c8c",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00442c6a",
+      "bytes": "38b50400fff716fd002802d07ff005001ee0002c02d17ff0030019e0200015f0e3fb050000200090002300220521200015f01ffa012809d12800c00704d56d086d00280015f0d3f8002001e07ff0020032bd",
+      "label": "stock dependency 00442c6a -> 00442c6a",
+      "ported_from": "0x00442cf2",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00442e6e",
+      "bytes": "70b505000026fff713fc002843d1002d01d0686800e00020c10701d5012400e00024000737d45ff0ff31002d0fd0a868002804d0e868502801d3012108e0a868002805d1e868002802d1002100e0002101290dd1002c05d0a9680420fef721ff060012e0a9680120fef71bff06000ce000290ad1002c04d00420fef705ff060003e00120fef700ff0600002e03d0002c01d056f00106300070bd",
+      "label": "stock dependency 00442e6e -> 00442e6e",
+      "ported_from": "0x00442ef6",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "address": "0x00442f08",
+      "bytes": "f8b506000c0075086d0016f001060027fff7c1fb002802d07ff0050721e0002d02d17ff003071ce0002e0dd021002800fef71aff012814d0002c02d07ff001070fe07ff002070ce021002800fff786f9012806d0002c02d07ff0010701e07ff002073800f2bd",
+      "label": "stock dependency 00442f08 -> 00442f08",
+      "ported_from": "0x00442f90",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "address": "0x00442f6e",
+      "bytes": "70b505006c08640015f001050026fff78ffb002802d07ff0050618e0002c02d17ff0030613e0002d07d02000fef7c9fe01280cd07ff0020609e00023002200212000fef72dff012801d07ff00206300070bd",
+      "label": "stock dependency 00442f6e -> 00442f6e",
+      "ported_from": "0x00442ff6",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "address": "0x00442fc0",
+      "bytes": "38b5040064086400fff769fb002802d07ff0050508e0002c02d17ff0030503e000252000fff76dfa280032bd",
+      "label": "stock dependency 00442fc0 -> 00442fc0",
+      "ported_from": "0x00443048",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "address": "0x00443318",
+      "bytes": "10b50400002c01d100200ae0fff7bbf9002803d02000fff7bcf802e02000fff7a6f810bd",
+      "label": "display queue depth: osMessageQueueGetCount, whole routine",
+      "ported_from": "0x004433a0",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00443a1c",
+      "bytes": "7fb50400002500e06d1cdff8e8080068854212dadff8e06828013058a042f3d12801304440680028eed09bb218002d0106eb05035b68984722e0f9f7e8fd80070ed50294dff8d4080190b6200090dff8d438dff8bc28dff8bc180220faf77ef8f9f7d5fdc00703d4f9f7d1fd400707d5dff8ac1823000a005ff00460f9f711fa7fbd",
+      "label": "stock dependency 00443a1c -> 00443a1c",
+      "ported_from": "0x0044407c",
+      "evidence": "func-map+pattern agree, 10/10 insns",
+      "differences": [
+        "0x4440c0: literal 0x77bab4 -> 0x780200 (map None)",
+        "0x4440c6/0x443a66: movs r0, #0xb2 vs r0, #0xb6",
+        "0x4440ca: literal 0x7a01a4 -> 0x7a84d0 (map None)",
+        "0x4440ce: literal 0x72b7a4 -> 0x724424 (map None)",
+        "0x4440d2: literal 0x7bd81c -> 0x7c9030 (map None)",
+        "0x4440ec: literal 0x74ba5c -> 0x7494c8 (map None)"
+      ]
+    },
+    {
+      "address": "0x00444868",
+      "bytes": "f0b591b006003078717850ea01200590b778f07857ea0027307957ea0047707957ea0067b079f17950ea0120317a50ea0140717a50ea01600490dff8f85a",
+      "label": "raw source/subtype in r6",
+      "ported_from": "0x0044480a",
+      "evidence": "manual: UI dispatcher; frame push5+sub 0x44 (88 B, 8-aligned) vs 2.3 56 B",
+      "differences": [
+        "0x44480a/0x444868: push {r3, r4, r5, r6, r7, lr} vs {r4, r5, r6, r7, lr}",
+        "0x44480c/0x44486a: sub sp, #0x20 vs sp, #0x44"
+      ]
+    },
+    {
+      "address": "0x004448a8",
+      "bytes": "18f0f1ff0400",
+      "label": "Ring press mode lookup, followed by mov r4,r0; preserves stock dispatcher",
+      "ported_from": "0x0044484a",
+      "evidence": "manual: dispatcher mode lookup bl 0x45d88e, same regs (r6=record)"
+    },
+    {
+      "address": "0x0044495e",
+      "bytes": "fff7e0fb",
+      "label": "Gesture state getter before new menu-off gate",
+      "ported_from": "0x00444940",
+      "evidence": "manual: REDESIGN: 2.5 moved subtype-3 (press) getter into helper 0x444122(source,ctx) returning 0=post,1=suppress,else=policy 0x444370. Hook bl 0x444122 instead; owned -> return 1",
+      "differences": [
+        "0x444940: bl 0x464826->0x444122 (map 0x464c3a)"
+      ]
+    },
+    {
+      "address": "0x00444cf6",
+      "bytes": "1ff0a0ff",
+      "label": "Gesture state getter before new menu-off gate",
+      "ported_from": "0x00444d08",
+      "evidence": "manual: subtype 0xe case: bl getter 0x464c3a"
+    },
+    {
+      "address": "0x00445166",
+      "bytes": "002011b0f0bd",
+      "label": "gesture success epilogue",
+      "ported_from": "0x00445182",
+      "evidence": "manual: movs r0,#0; add sp,#0x44; pop {r4-r7,pc}",
+      "differences": [
+        "0x445184/0x445168: add sp, #0x24 vs sp, #0x44"
+      ]
+    },
+    {
+      "address": "0x0045d88e",
+      "bytes": "002801d1002005e00168002901d0006800e040687047",
+      "label": "stock dependency 004622d6 -> 0045d88e",
+      "ported_from": "0x0045deca",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0045d8a4",
+      "bytes": "80b5002801d1002003e08069f5f774fd012002bd",
+      "label": "stock dependency 004622ec -> 0045d8a4",
+      "ported_from": "0x0045dee0",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0046614c",
+      "bytes": "dff8100c00787047",
+      "label": "stock dependency 0045cfdc -> 0046614c",
+      "ported_from": "0x00465d4c",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "address": "0x00466310",
+      "bytes": "2de9f04385b006000f001500984628001bf0a9fd0400002c32d1d7f77ef980070ed50295dff8400a0190b2200090dff83c3adff8e426dff8e4160220d7f714fcd7f76bf9c00703d4d7f767f9400707d5dff81c1a2b000a005ff00460d6f7a7fd03a8dff8101ad1e90023c0e9002303aa022140f205701bf06ef85ff0ff303ae02a00a14639004846d3f724fc1ffa88f8cdf800802b0022003100dff8dc094ef0d5fc002826d0d7f738f980070dd5dff8cc090190b9200090dff8b039dff85826dff858160220d7f7cffbd7f726f9c00703d4d7f722f9400706d5dff8a4190a005ff00060d6f763fd20001bf05efd5ff0ff3000e0002005b0bde8f083",
+      "label": "stock dependency 0045d1a0 -> 00466310",
+      "ported_from": "0x00465f10",
+      "evidence": "func-map+pattern agree, 10/10 insns",
+      "differences": [
+        "0x465f3a/0x46633a: movs r0, #0xb1 vs r0, #0xb2",
+        "0x465fc4/0x4663c4: movs r0, #0xb8 vs r0, #0xb9"
+      ]
+    },
+    {
+      "address": "0x00467690",
+      "bytes": "80b509f09ffa807a02bd",
+      "label": "stock dependency 0045e520 -> 00467690",
+      "ported_from": "0x00467290",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004680ea",
+      "bytes": "80b2000a80b2072840f03b8208f0c0fc012840f00c82032005998880059988684168012931d1d5f78bfa",
+      "label": "idle gate frame and payload loads",
+      "ported_from": "0x00467ce8",
+      "evidence": "func 0x4678a4->0x467ca4 equal",
+      "differences": [
+        "0x467cf0: bne.w 0x467fd2->0x46856c (map None)",
+        "0x467cfa: bne.w 0x467f7e->0x468518 (map None)",
+        "0x467d00/0x468102: ldr r1, [sp, #0xc] vs r1, [sp, #0x14]",
+        "0x467d04/0x468106: ldr r1, [sp, #0xc] vs r1, [sp, #0x14]",
+        "0x467d0c: bne 0x467d72->0x468174 (map None)"
+      ]
+    },
+    {
+      "address": "0x0046ac9e",
+      "bytes": "f8b584b004000d0016001f00d2f7befc800713d5300080b20390200080b20290dff8d409019076200090dff8cc39dff8c026dff8c0160420d2f74fffd2f7a6fcc00703d4d2f7a2fc40070bd5dff88c1c300080b2009023009bb20a005ff08450d2f7def80020029002200190012000903b00320092b22900200080b2fff7c8fd05b0f0bd",
+      "label": "stock dependency 0046a39e -> 0046ac9e",
+      "ported_from": "0x0046a672",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0046ae8c",
+      "bytes": "2de9f84388b005000e0090461f00dff800452068002823d1d2f7c1fb80070dd5dff8f004019090200090dff8dc3adff8d424dff8d4140120d2f758fed2f7affbc00703d4d2f7abfb400706d5dff8cc140a005ff08060d1f7ecff5ff0ff3013e1002003900c20fff79bfc03900398002830d1d2f794fb80070dd5dff8ac04019098200090dff8803adff87824dff878140120d2f72bfed2f782fbc00703d4d2f77efb400706d5dff884140a005ff08060d1f7bfff06a8dff8541ad1e90023c0e9002306aa022140f2057016f086fa5ff0ff30d9e00c210022ddf80c904846d1f7bbf8404680b20830fff75afc0399886003998868002833d1d2f751fb80070dd5dff8240401909f200090dff8fc39dff8f423dff8f4130120d2f7e8fdd2f73ffbc00703d4d2f73bfb400706d5dff8fc130a005ff08060d1f77cff04a8dff8d019d1e90023c0e9002304aa022140f2057016f043fa039816f06aff5ff0ff3093e00398076018f108000399c8800399886801210170039988680921417003998868857003998868adb22d0ac570039988680021017103998868002141710399886880f8068003998868414689b2090ac171039988681ffa88f810f10805424631002800cef7c9fd012003998880d2f7e7fa80070dd503980290dff85c030190b3200090dff82439c74ac7490420d2f77efdd2f7d5fac00703d4d2f7d1fa400707d5dff8ec15039b0a005ff08250d1f711ff4ff4fa63002203a92068d8f7b3f80400002c2ad0d2f7bbfa80070cd50294dff8c8050190b6200090dff8cc38b14ab2490220d2f753fdd2f7aafac00703d4d2f7a6fa400707d5dff8a41523000a005ff00460d1f7e6fe0399886816f0e0fe039816f0ddfe5ff0ff3006e00221dff880050068d7f7fffd002009b0bde8f083",
+      "label": "stock dependency 0046a58c -> 0046ae8c",
+      "ported_from": "0x0046a860",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "address": "0x00471698",
+      "bytes": "dff81417487000207047",
+      "label": "brightness: saved level byte getter",
+      "ported_from": "0x00470020",
+      "evidence": "pattern 12 votes"
+    },
+    {
+      "address": "0x00471ad8",
+      "bytes": "2de9f84185b004000f001600652c01d3642402e0022c00d20224fff707ff0500002000201f2c31d200203860a5f24d11a01e41430e311c20b1fbf0f707f24d173760cbf786fd80070dd5049503970294b54801904ff409700090b44b834a84490320ccf71df8cbf774fdc00703d4cbf770fd400708d5ae490195009723000a005ff04c60cbf7aff9002030e0242000fb04f0a0f215404621b0fbf1f8c7f800803560cbf756fd80070ed50495cdf80c800294a048019040f22e2000909b4b6b4a6b490320cbf7ecffcbf743fdc00703d4cbf73ffd400709d597490195cdf8008023000a005ff04c60cbf77df9002006b0bde8f0810497770000e0dd45520000004c0000003f000000f8850720a8e57100881d7a0000ef6f00a81d7a001cd97b0030b585b0f4f7a6fa01281dd0cbf711fd80070ad58148019040f236200090804b4a4a4b490220cbf7abffcbf702fdc00703d4cbf7fefc400705d57a490a005ff00060cbf740f969e000205b4c2078002802d151484468ffe7a07a01283ed1e06825692d185b2d00db5a257ff05900854200da0500cbf7ddfc80070fd5049520690390e06802906848019040f249200090634b2e4a2e490320cbf772ffcbf7c9fcc00703d4cbf7c5fc400709d55f4a019520690090e36811005ff04c60cbf703f9012056f0b6fc5a48d0e90023cde9002300956946012056f03bfd1fe0cbf7a9fc80070ad55348019040f24f2000904c4b164a17490320cbf743ffcbf79afcc00703d4cbf796fc400705d54b490a005ff04060cbf7d8f8012056f0d4fc05b030bdc81d7a0010b50400032c01d30224ffe7f4f714fac0b2012802d14048005d01e03f48005d10bd0000ac5b7300184f700060677c000d2801d3",
+      "label": "brightness: calibrated level to current/luminance conversion",
+      "ported_from": "0x00470460",
+      "evidence": "function map",
+      "differences": [
+        "+64: 0xf7cd6037 -> 0xf7cb6037 (map None)",
+        "+68: 0x780f954 -> 0x780fd86 (map None)",
+        "+96: 0xf7cd2003 -> 0xf7cc2003 (map None)",
+        "+100: 0xf7cdfbeb -> 0xf7cbf81d (map None)",
+        "+104: 0x7c0f942 -> 0x7c0fd74 (map None)",
+        "+108: 0xf7cdd403 -> 0xf7cbd403 (map None)",
+        "+112: 0x740f93e -> 0x740fd70 (map None)",
+        "+132: 0xfd86f7cc -> 0xf9aff7cb (map None)",
+        "+160: 0xf7cd6035 -> 0xf7cb6035 (map None)",
+        "+164: 0x780f924 -> 0x780fd56 (map None)",
+        "+196: 0xfbbaf7cd -> 0xffecf7cb (map None)",
+        "+200: 0xf911f7cd -> 0xfd43f7cb (map None)",
+        "+208: 0xf90df7cd -> 0xfd3ff7cb (map None)",
+        "+232: 0xfd54f7cc -> 0xf97df7cb (map None)",
+        "+244: 0x775918 -> 0x779704 (map None)",
+        "+268: 0x725ff4 -> 0x71e5a8 (map None)",
+        "+272: 0x799f78 -> 0x7a1d88 (map None)",
+        "+276: 0x70a7b4 -> 0x6fef00 (map None)",
+        "+280: 0x799f98 -> 0x7a1da8 (map None)",
+        "+284: 0x7b2b00 -> 0x7bd91c (map None)",
+        "+292: 0xfbe2f7f5 -> 0xfaa6f7f4 (map None)",
+        "+300: 0xf8dff7cd -> 0xfd11f7cb (map None)",
+        "+324: 0xf7cd2002 -> 0xf7cb2002 (map None)",
+        "+328: 0xf7cdfb79 -> 0xf7cbffab (map None)",
+        "+332: 0x7c0f8d0 -> 0x7c0fd02 (map None)",
+        "+336: 0xf7cdd403 -> 0xf7cbd403 (map None)",
+        "+340: 0x740f8cc -> 0x740fcfe (map None)",
+        "+352: 0xf7cc6000 -> 0xf7cb6000 (map None)",
+        "+356: 0xe069fd17 -> 0xe069f940 (map None)",
+        "+404: 0xf8abf7cd -> 0xfcddf7cb (map None)",
+        "+440: 0xfb40f7cd -> 0xff72f7cb (map None)",
+        "+444: 0xf897f7cd -> 0xfcc9f7cb (map None)",
+        "+452: 0xf893f7cd -> 0xfcc5f7cb (map None)",
+        "+476: 0xfcdaf7cc -> 0xf903f7cb (map None)",
+        "+480: 0xf04a2001 -> 0xf0562001 (map None)",
+        "+484: 0x485afc60 -> 0x485afcb6 (map None)",
+        "+500: 0xf04a2001 -> 0xf0562001 (map None)",
+        "+504: 0xe01ffcdb -> 0xe01ffd3b (map None)",
+        "+508: 0xf877f7cd -> 0xfca9f7cb (map None)",
+        "+532: 0xf7cd2003 -> 0xf7cb2003 (map None)",
+        "+536: 0xf7cdfb11 -> 0xf7cbff43 (map None)",
+        "+540: 0x7c0f868 -> 0x7c0fc9a (map None)",
+        "+544: 0xf7cdd403 -> 0xf7cbd403 (map None)",
+        "+548: 0x740f864 -> 0x740fc96 (map None)",
+        "+560: 0xf7cc6040 -> 0xf7cb6040 (map None)",
+        "+564: 0x2001fcaf -> 0x2001f8d8 (map None)",
+        "+568: 0xfc72f04a -> 0xfcd4f056 (map None)",
+        "+576: 0x799fb8 -> 0x7a1dc8 (map None)",
+        "+592: 0xfb50f7f5 -> 0xfa14f7f4 (map None)",
+        "+616: 0x73a46c -> 0x735bac (map None)",
+        "+620: 0x70fe40 -> 0x704f18 (map None)",
+        "+624: 0x7bb0b4 -> 0x7c6760 (map None)"
+      ]
+    },
+    {
+      "address": "0x00471db0",
+      "bytes": "b8630720",
+      "label": "brightness: settings base literal (level at +1)",
+      "ported_from": "0x00470738",
+      "evidence": "literal loaded by 2.3 0x46ffa6,0x470018,0x470020,0x47005e,0x470190,0x4701a4,0x4701e2,0x470214,0x470314,0x470324,0x4705ca (mapped loaders agree)"
+    },
+    {
+      "address": "0x00472118",
+      "bytes": "7fb52848016828480068401824490a682649096889184ff420724ff4f0734ff410744ff49075412801d34020ffe7c60700d5401ec12901d3c021ffe7ce0700d5491e0391029001950094194919480068fff76afe002004b070bd",
+      "label": "stock dependency 004708d0 -> 00472118",
+      "ported_from": "0x00470aa0",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00472f8c",
+      "bytes": "2de9f84785b005000e00170008f0bdfb0400dff834853000b8f8001080b2884233d0caf73cfb800717d52800c0b20490b8f800000390300080b20290dff82c0a019040f28b200090dff8143cdff89c29dff89c190320caf7c9fdcaf720fbc00703d4caf71cfb40070dd5dff8401bedb20195b8f800000090",
+      "label": "BLE mode and generation validation",
+      "ported_from": "0x0047bdb0",
+      "evidence": "manual: _connectParamReq_impl entry, 3 args in 2.5",
+      "differences": [
+        "insn count 46 vs 44"
+      ]
+    },
+    {
+      "address": "0x0047389c",
+      "bytes": "70867c00",
+      "label": "fast profile base pointer",
+      "ported_from": "0x0047c698",
+      "evidence": "literal loaded by 2.3 0x47ba26,0x47c304 (mapped loaders agree)"
+    },
+    {
+      "address": "0x0047fb86",
+      "bytes": "80b53a4a1068002809d139480090394b4ff492722f490320d0f73ffd15e04ff47a711068c2f75bfb002801d0012000e00020c0b2002808d1304800902e4b4ff4957223490320d0f728fd01bd",
+      "label": "stock dependency 00479482 -> 0047fb86",
+      "ported_from": "0x0047a31e",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0047fbd2",
+      "bytes": "1cb5274c2068002809d126480090284b40f231121c490320d0f719fd0ee0c3f7eefd002804d000212068c2f731fa05e00023002200212068c2f700f913bd",
+      "label": "stock dependency 004794ce -> 0047fbd2",
+      "ported_from": "0x0047a36a",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0047fd66",
+      "bytes": "dff8d847dff8042a24216020c3f707fae060e068",
+      "label": "display queue depth: display task creates its 96-message queue and stores the handle at manager+0xc",
+      "ported_from": "0x0047a4fe",
+      "evidence": "func 0x47a4fc->0x47fd64 equal"
+    },
+    {
+      "address": "0x0047ffde",
+      "bytes": "dff86005c068c3f753f9",
+      "label": "display queue depth: display task reads its messages from the handle at manager+0xc",
+      "ported_from": "0x0047a776",
+      "evidence": "func 0x47a744->0x47ffac equal"
+    },
+    {
+      "address": "0x004800fe",
+      "bytes": "0dd1002001900020009001aa69460a98f1f7e3fc009a01990a9871f00ffe",
+      "label": "brightness: display event 4 conversion/provider calling convention",
+      "ported_from": "0x0047a88e",
+      "evidence": "func 0x47a744->0x47ffac equal",
+      "differences": [
+        "0x47a88e: bne 0x47a8ac->0x48011c (map None)"
+      ]
+    },
+    {
+      "address": "0x0048048e",
+      "bytes": "2de9f0478cb004000d0016001f00ddf85080ddf85490242100220df10c0a5046bbf719fe032003900494059506960797cdf82080cdf824904ff47a73002203a91c48c068c2f79dfe00282dd0bdf7a6f880070cd5dff8900401904ff4bc700090dff88834174a17490220bdf73efbbdf795f8c00703d4bdf791f8400706d5dff86c140a005ff00060bcf7d2fc02a8dff860140a68026002aa0121dff8040400f09bff5ff0ff3000e000200cb0bde8f087",
+      "label": "stock dependency 00479d82 -> 0048048e",
+      "ported_from": "0x0047ac1e",
+      "evidence": "function map",
+      "differences": [
+        "0x47ac78/0x4804e8: mov.w r0, #0x170 vs r0, #0x178"
+      ]
+    },
+    {
+      "address": "0x00480540",
+      "bytes": "70240020",
+      "label": "display queue depth: display manager base literal shared by the queue put and the display task's read",
+      "ported_from": "0x0047acd0",
+      "evidence": "literal loaded by 2.3 0x47a454,0x47a4fe,0x47a670,0x47a6e6,0x47a776,0x47a9ac,0x47aa2e,0x47aab0,0x47ab32,0x47abb8,0x47ac5e (mapped loaders agree)"
+    },
+    {
+      "address": "0x004808fc",
+      "bytes": "bc7f0720",
+      "label": "brightness: display-task on/off flag literal",
+      "ported_from": "0x0047b08c",
+      "evidence": "literal loaded by 2.3 0x47a7cc,0x47a7f6,0x47a81a,0x47a876,0x47a886,0x47a8b4,0x47a92c,0x47acf4,0x47aef4,0x47af24 (mapped loaders agree)"
+    },
+    {
+      "address": "0x00481e76",
+      "bytes": "70b504000025824e4ff47a713068c1f740f8002809d121007f48006876f0caff05003068c1f768f80ae07b48fdf75cfc40f23a426a4963a077f005f9aff30080280070bd",
+      "label": "stock dependency 00458382 -> 00481e76",
+      "ported_from": "0x0045855e",
+      "evidence": "function map",
+      "differences": [
+        "0x458588: literal 0x799318 -> 0x7a0fe8 (map None)",
+        "0x458592: literal 0x7256f4 -> 0x71da68 (map None)",
+        "0x458594/0x481eac: adr r0, #0x134 vs r0, #0x18c"
+      ]
+    },
+    {
+      "address": "0x00481eba",
+      "bytes": "38b50400724d4ff47a712868c1f71ff8002808d121006e48006877f01cf82868c1f748f80ae06c48fdf73cfc40f246425a4953a077f0e5f8aff3008031bd",
+      "label": "stock dependency 004583c6 -> 00481eba",
+      "ported_from": "0x004585a2",
+      "evidence": "function map",
+      "differences": [
+        "0x4585c8: literal 0x799338 -> 0x7a1008 (map None)",
+        "0x4585d2: literal 0x7256f4 -> 0x71da68 (map None)",
+        "0x4585d4/0x481eec: adr r0, #0xf4 vs r0, #0x14c"
+      ]
+    },
+    {
+      "address": "0x0048230e",
+      "bytes": "10b421490968c90305d4bff34f8fbff36f8f002035e000281fd100201f490860bff34f8f1e480168c1f34e32c1f3c90343f6e07010ea421050ea83701a4c20601800431e0028f3d11000421e0028edd1bff34f8fbff36f8f12e04168026801290edb12f01f004118bff34f8f12480260203220390129f9dabff34f8fbff36f8f002010bc7047",
+      "label": "stock dependency 0047ce02 -> 0048230e",
+      "ported_from": "0x0047e316",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00482dc4",
+      "bytes": "feb504000d0016001f00c8f7b9f9002823d0baf728fc80070ed5dff81005019040f285200090dff80835dff8a823dff8a8130420baf7befebaf715fcc00703d4baf711fc400706d5dff8e8140a005ff08050baf752f800200ae0bfb2019700962b00dbb22200d2b200210020fff720fefebd",
+      "label": "stock dependency 0047d72c -> 00482dc4",
+      "ported_from": "0x0047ee0a",
+      "evidence": "func-map+pattern agree, 10/10 insns",
+      "differences": [
+        "0x47ee24: literal 0x78faa4 -> 0x79669c (map None)",
+        "0x47ee30: literal 0x7a9258 -> 0x7b26b0 (map None)",
+        "0x47ee34: literal 0x7271ac -> 0x71f9e8 (map None)",
+        "0x47ee38: literal 0x7c4d40 -> 0x7d0ec0 (map None)",
+        "0x47ee52: literal 0x76acb8 -> 0x76d278 (map None)"
+      ]
+    },
+    {
+      "address": "0x00482eb0",
+      "bytes": "feb504000d0016001f00c8f743f9002823d0baf7b2fb80070ed5dff83c04019040f299200090dff83434dff8bc22dff8bc120420baf748febaf79ffbc00703d4baf79bfb400706d5dff814140a005ff08050b9f7dcff002056e00120c046002821d1baf78afb80070cd5dff8f803019040f29d200090dff8e4339b4a9b490420baf722febaf779fbc00703d4baf775fb400706d5dff8d0130a005ff08050b9f7b6ff082030e0f8f725fe002821d0baf764fb80070cd5dff8b403019040f2a6200090dff89833884a88490420baf7fcfdbaf753fbc00703d4baf74ffb400706d5dff88c130a005ff08050b9f790ff08200ae0bfb2019700962b00dbb22200d2b200210020fff75efdfebd",
+      "label": "stock dependency 0047d808 -> 00482eb0",
+      "ported_from": "0x0047ef04",
+      "evidence": "manual: MsgPbTxByBle; BL target of settings reply 0x4b68d2 (Thai rebase agrees)"
+    },
+    {
+      "address": "0x00482fe0",
+      "bytes": "feb504000d0016001f00c8f7abf8002821d0baf71afb80070cd5dff82803019040f2b1200090dff82033634a63490420baf7b2fdbaf709fbc00703d4baf705fb400706d5dff804130a005ff08050b9f746ff002075e00120c046002820d1baf7f4fa80070cd5dff8cc02019040f2b5200090dff8d432504a50490420baf78cfdbaf7e3fac00703d4baf7dffa400705d5a9490a005ff08050b9f721ff082050e0f8f790fd00281ed0baf7cffa80070ad5a748019040f2bd200090a34b3e4a3f490420baf769fdbaf7c0fac00703d4baf7bcfa400705d59f490a005ff08050b9f7fefe08202de0f8f729fd00281ed1baf7acfa80070ad59848019040f2c2200090914b2d4a2d490420baf746fdbaf79dfac00703d4baf799fa400705d58f490a005ff08050b9f7dbfe08200ae0bfb2019700962b00dbb22200d2b201210020fff7a9fcfebd",
+      "label": "stock dependency 0047d90e -> 00482fe0",
+      "ported_from": "0x0047f024",
+      "evidence": "function map",
+      "differences": [
+        "0x47f03e: literal 0x79ba78 -> 0x7a3988 (map None)",
+        "0x47f04a: literal 0x7b3b50 -> 0x7be9e4 (map None)",
+        "0x47f04e: literal 0x7271ac -> 0x71f9e8 (map None)",
+        "0x47f050: literal 0x7c4d40 -> 0x7d0ec0 (map None)",
+        "0x47f068: literal 0x77767c -> 0x77b59c (map None)",
+        "0x47f08a: literal 0x7b3b38 -> 0x7be9cc (map None)",
+        "0x47f096: literal 0x7b3b50 -> 0x7be9e4 (map None)",
+        "0x47f09a: literal 0x7271ac -> 0x71f9e8 (map None)",
+        "0x47f09c: literal 0x7c4d40 -> 0x7d0ec0 (map None)",
+        "0x47f0b4: literal 0x79ba38 -> 0x7a3948 (map None)",
+        "0x47f0d4: literal 0x78fac8 -> 0x7966c0 (map None)",
+        "0x47f0de: literal 0x7b3b50 -> 0x7be9e4 (map None)",
+        "0x47f0e0: literal 0x7271ac -> 0x71f9e8 (map None)",
+        "0x47f0e2: literal 0x7c4d40 -> 0x7d0ec0 (map None)",
+        "0x47f0fa: literal 0x7776a8 -> 0x77b5c8 (map None)",
+        "0x47f11a: literal 0x7a9290 -> 0x7b26e8 (map None)",
+        "0x47f124: literal 0x7b3b50 -> 0x7be9e4 (map None)",
+        "0x47f126: literal 0x7271ac -> 0x71f9e8 (map None)",
+        "0x47f128: literal 0x7c4d40 -> 0x7d0ec0 (map None)",
+        "0x47f140: literal 0x7830fc -> 0x788810 (map None)"
+      ]
+    },
+    {
+      "address": "0x00483130",
+      "bytes": "3eb504000d00c8f705f800281ed0baf774fa80070ad57e48019040f2d62000907c4b114a11490420baf70efdbaf765fac00703d4baf761fa400705d576490a005ff08050b9f7a3fe002008e0adb2019500940023002201210120fff773fc3ebd",
+      "label": "stock dependency 0047da6c -> 00483130",
+      "ported_from": "0x0047f17c",
+      "evidence": "func-map+pattern agree, 10/10 insns",
+      "differences": [
+        "0x47f19e: literal 0x7271ac -> 0x71f9e8 (map None)",
+        "0x47f1a0: literal 0x7c4d40 -> 0x7d0ec0 (map None)",
+        "0x47f1b8: literal 0x75ee5c -> 0x75f764 (map None)"
+      ]
+    },
+    {
+      "address": "0x0048467c",
+      "bytes": "80b53ef03bfc002808d0fff77eff002801d0012000e00020c0b207e0fff77bff002801d0012000e00020c0b202bd",
+      "label": "stock dependency 0047efa8 -> 0048467c",
+      "ported_from": "0x004806c8",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "address": "0x00487be0",
+      "bytes": "30b40200dff86c37002000240ce093f82f10002906d093f8c3101500edb2a94200d1401c641cc8332100c9b20a29eedbc0b230bc7047",
+      "label": "keyboard: bond count by role and record stride",
+      "ported_from": "0x00483c2c",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00487c74",
+      "bytes": "2de9ff4106000f001400dff8d4562000c0b2fff7abff052845dbb5f7",
+      "label": "keyboard: five-bond eviction threshold",
+      "ported_from": "0x00483cc0",
+      "evidence": "function map",
+      "differences": [
+        "+24: 0xf7b9db45 -> 0xf7b5db45 (map None)"
+      ]
+    },
+    {
+      "address": "0x00487d6a",
+      "bytes": "0800c0b200281dd095f82f000028f5d1c8210022a8464046b4f7aff9012085f82f003000c0b276f00cf8a8713900280075f051ff85f8c340fcf723ffc5f8c400280022e0",
+      "label": "keyboard: ten total bond slots and reservation on allocation",
+      "ported_from": "0x00483db6",
+      "evidence": "func 0x483cc0->0x487c74 equal",
+      "differences": [
+        "0x483dbc: beq 0x483dfa->0x487dae (map None)",
+        "0x483dc4: bne 0x483db2->0x487d66 (map None)",
+        "0x483df8: b 0x483e40->0x487df4 (map None)"
+      ]
+    },
+    {
+      "address": "0x0048835c",
+      "bytes": "f8b50c00dff8545ac0b275f021fd07000a2601e0761ec8353000c0b2002818d095f82f000028f5d095f830000028f1d0",
+      "label": "keyboard: AppDbFindByAddr entry and address normalization",
+      "ported_from": "0x004843a8",
+      "evidence": "function map",
+      "differences": [
+        "0x4843c6: beq 0x4843fa->0x4883ae (map None)"
+      ]
+    },
+    {
+      "address": "0x0049aec0",
+      "bytes": "18b58fb071f04dfa68469c4991e81c0080e81c000121684671f058fa09a8984918229ef78ffe012109a871f094fa03a8944918229ef786fe012103a871f08bfa0121914871f087fa0121904871f083fa01218f4871f07ffa01218e4871f07bfa01210020e7f776f90121012071f01efa10b010bd",
+      "label": "RAM layout: MPU setup; attribute 0, regions 6 and 7 copied from rodata, 8-11 from .data, then enable",
+      "ported_from": "0x0048d8c8",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0049af34",
+      "bytes": "70b504000d001600310028005df058ff60606068002803d18248e4f706fcfee70120a6f7cefe20602068002803d17e48e4f7fbfbfee70020a0600020e0602661656170bd",
+      "label": "RAM layout: generic heap constructor; descriptor +4 TLSF, +0x10 size, +0x14 base",
+      "ported_from": "0x0048d93c",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0049af78",
+      "bytes": "70b506000d000024002d01d1002022e05ff0ff313068a7f769f901281ad1290070685df046ff0400002c0dd020005df0a1feb1684018b060f068b168884201d2b06800e0f068f0600023002200213068a6f721ff200070bd",
+      "label": "generic heap malloc: descriptor accounting, no per-request header (read by the debug overlay heap statistics; no longer called)",
+      "ported_from": "0x0048d980",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "address": "0x0049b096",
+      "bytes": "70b505000c00002c1dd05ff0ff312868a7f7ddf8012816d120005df01cfe0600210068685df029ffa868864203d2a868861bae6001e00020a8600023002200212868a6f799fe70bd",
+      "label": "generic heap free: descriptor accounting (read by the debug overlay heap statistics; no longer called)",
+      "ported_from": "0x0048da9e",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0049b0de",
+      "bytes": "38b55ff434321e491f48fff724ff1e4c5ff44d221e492000fff71dff1d4d4ff480621c492800fff716fffff7dafe002020760020287631bd",
+      "label": "TLSF arena setup",
+      "ported_from": "0x0048dae6",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0049b13c",
+      "bytes": "0ce47c00b4447b00cc447b00d8250020f025002048240020c02a002090a3780088877900",
+      "label": "RAM layout: MPU attribute/region table pointers used by the setup",
+      "ported_from": "0x0048db44",
+      "evidence": "pattern 7 votes"
+    },
+    {
+      "address": "0x0049b160",
+      "bytes": "e07a2920400300205c030020e0f2102078030020c4f53520",
+      "label": "TLSF arena bases and descriptors",
+      "ported_from": "0x0048db68",
+      "evidence": "pattern 3 votes"
+    },
+    {
+      "address": "0x004a66dc",
+      "bytes": "80b50023fff7b8fec0b202bd",
+      "label": "stock dependency 0049da08 -> 004a66dc",
+      "ported_from": "0x0049f1a4",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004b4d5c",
+      "bytes": "2de9f04788b007000d0090469946dff89c040078002804d0dff878643068002825d188f754fc80070dd5dff88404019045200090dff87c34dff86424dff86414012088f7ebfe88f742fcc00703d488f73efc400706d5dff860140a005ff0806088f77ff85ff0ff3008b0bde8f0873800002823d188f72bfc80070dd5dff83c0401904b200090dff82c34dff81424dff81414012088f7c2fe88f719fcc00703d488f715fc400706d5dff814140a005ff0806088f756f85ff0ff30d5e7109c142100220df10c0a504687f75ef903970495adf81440cdf81880cdf81c9088f7f7fb80070ed50295dff8dc03019057200090dff8c033dff8a823dff8a813042088f78dfe88f7e4fbc00703d488f7e0fb400707d5dff8b4132b000a005ff0825088f720f8dff8a85340f6b834210028688ef73df8002837d12300002203a930688ef7b9f9040028688ef764f8002c29d088f7befb80070ed50294dff8740301905f200090dff85033dff83823dff83813012088f754fe88f7abfbc00703d488f7a7fb400707d5dff84c1323000a005ff0886087f7e7ff63f11afd00205ff0ff310860fee7002060e788f792fb80070dd5dff82803019067200090dff8f832dff8e022dff8e012012088f729fe88f780fbc00703d488f77cfb400706d5dff800130a005ff0806087f7bdff63f1f0fc00205ff0ff310860fee7",
+      "label": "stock dependency 004b4d5c -> 004b4d5c",
+      "ported_from": "0x004a8d98",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004b9e76",
+      "bytes": "dff8380400687047",
+      "label": "stock dependency 004ac332 -> 004b9e76",
+      "ported_from": "0x004addda",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004c5ee4",
+      "bytes": "7fb504000d0002f09afb0600aaf77efc002823d177f797fb80070dd50294dff8bc0a019040f2d9400090dff8b43a154a1549022077f72efe77f785fbc00703d477f781fb400707d5dff8982c230011005ff0046076f7c1ff002007e000232a002100300080b2a5f72bfd002004b070bd",
+      "label": "stock dependency 004b5be4 -> 004c5ee4",
+      "ported_from": "0x004b8864",
+      "evidence": "function map",
+      "differences": [
+        "0x4b8888/0x4c5f08: movw r0, #0x4d4 vs r0, #0x4d9"
+      ]
+    },
+    {
+      "address": "0x004c6736",
+      "bytes": "04983230642190fbf1f5b5f5b47f01dbb5f5b47529000920fff7c9fb76f76aff",
+      "label": "filtered heading centidegree to degree ABI",
+      "ported_from": "0x004b90b6",
+      "evidence": "func 0x4b8edc->0x4c655c equal"
+    },
+    {
+      "address": "0x004c6c30",
+      "bytes": "2de9f04389b0dff89067b568dff82018dff8182812781201114449684ff47a72b1fbf2f1142d22d376f7e7fc80070ed5dff8740b019040f225600090dff86c3bdff86c2bdff86c1b012076f77dff76f7d4fcc00703d476f7d0fc400706d5dff8581b0a005ff0806076f711f91ce20400702730687268aa1a01fb020107fb05f03044c1602078c0073cd50c2100220df11808404675f70efa07fb05f030440c30017951f001010171e08807fb05f131444882208907fb05f131448882608907fb05f13144c882dff8fc0bb4f906100268d2ebc102069206a9b4f908204368d3ebc2034b60b4f90a208068d0ebc20088600323102207fb05f0304410f1340106a8fff794fe207810f03000302840f07e81dff8b48b434614f1230214f11a01dff8ac0b97f04bf910f1010f00f06f8198f84d00002800f06a8198f84600002832d00120dff88c1b0870dff8cc0498f844100170dff82c1598f845200a70dff8742bd8f838301360d8f83c305360d8f84030936098f8442007fb05f3334483f8782098f8452007fb05f3334483f879200078002802d00120c94a10700878002802d00020c649087098f83600002846d00c2100220df10c09484675f77cf907fb05f030440c30017951f008010171b8f8300007fb05f13144c883b8f8320007fb05f131440884b8f8340007fb05f13144488441f23331dff8dc2ab8f9300010fb01f310681b1a039303abb8f9320010fb01fc5068bceb000cc3f804c0b8f9340010fb01f19068091a99600323102207fb05f0304410f14c0103a8fff7f8fd98f80800002823d007fb05f030440c30017951f020010171b8f90000000407fb05f131444862b8f90200000407fb05f131448862b8f90400000407fb05f13144c862b8f90600000407fb05f13144086398f8120000282fd098f8160000282bd007fb05f030440c30017951f02001017107fb05f030440c30017951f080010171b8f90a00000407fb05f131444862b8f90c00000407fb05f131448862b8f90e00000407fb05f13144c862b8f91000000407fb05f13144086398f8200000282fd098f8240000282bd007fb05f030440c30017951f02001017107fb05f030440c30017951f080010171b8f91800000407fb05f131444862b8f91a00000407fb05f131448862b8f91c00000407fb05f13144c862b8f91e00000407fb05f13144086307fb05f03044007cc0f34010c0b2002837d004231e2207fb05f0304410f1580107fb05f030442430fff752fd07fb05f0304410f1680107fb05f030445830fff769fd07fb05f0304490ed1a0a07fb05f0304407fb05f13144c96e816607fb05f03044d0ed1c0abfee001a60ee810a07fb05f03044c0ed1b0a07fb05f0304480ed1c0a98f82c0000280dd0dff83c0bb8f9261009010160b8f9281009014160b8f92a100901816050210022404675f754f82078800742d50c210022e846404675f74bf807fb",
+      "label": "GAF decode and ring slot layout",
+      "ported_from": "0x004b95b0",
+      "evidence": "function map",
+      "differences": [
+        "+8: 0x68b567e8 -> 0x68b56790 (map None)",
+        "+12: 0x1800f8df -> 0x1820f8df (map None)",
+        "+16: 0x27f8f8df -> 0x2818f8df (map None)",
+        "+40: 0xf8b9f784 -> 0xfce7f776 (map None)",
+        "+48: 0xb54f8df -> 0xb74f8df (map None)",
+        "+52: 0xf44f9001 -> 0xf2409001 (map None)",
+        "+56: 0x900060c4 -> 0x90006025 (map None)",
+        "+60: 0x3b4cf8df -> 0x3b6cf8df (map None)",
+        "+64: 0x2b4cf8df -> 0x2b6cf8df (map None)",
+        "+68: 0x1b4cf8df -> 0x1b6cf8df (map None)",
+        "+72: 0xf7842001 -> 0xf7762001 (map None)",
+        "+76: 0xf784fb4f -> 0xf776ff7d (map None)",
+        "+80: 0x7c0f8a6 -> 0x7c0fcd4 (map None)",
+        "+84: 0xf784d403 -> 0xf776d403 (map None)",
+        "+88: 0x740f8a2 -> 0x740fcd0 (map None)",
+        "+96: 0xa1b38 -> 0xa1b58 (map None)",
+        "+104: 0xfcecf783 -> 0xf911f776 (map None)",
+        "+148: 0xfd4ef782 -> 0xfa0ef775 (map None)",
+        "+200: 0xf9b40bdc -> 0xf9b40bfc (map None)",
+        "+272: 0x8b94f8df -> 0x8bb4f8df (map None)",
+        "+288: 0xf0670b8c -> 0xf0970bac (map None)",
+        "+292: 0xf110ff2d -> 0xf110f94b (map None)",
+        "+324: 0x70081b6c -> 0x70081b8c (map None)",
+        "+340: 0xf8981510 -> 0xf898152c (map None)",
+        "+348: 0x2b54f8df -> 0x2b74f8df (map None)",
+        "+440: 0xfcbcf782 -> 0xf97cf775 (map None)",
+        "+500: 0x2abcf8df -> 0x2adcf8df (map None)",
+        "+1000: 0xf9b80b1c -> 0xf9b80b3c (map None)",
+        "+1032: 0xfb94f782 -> 0xf854f775 (map None)",
+        "+1048: 0xf7824640 -> 0xf7754640 (map None)",
+        "+1052: 0xfb07fb8b -> 0xfb07f84b (map None)"
+      ]
+    },
+    {
+      "address": "0x004c7ee6",
+      "bytes": "3eb5010000200c88002200e0521c0a2a12d2dff81439200033f8325080b2a842f4d103ebc20040680028efd0080003ebc2014968884727e00a2a25d1",
+      "label": "ten-row sensor hub dispatch",
+      "ported_from": "0x004ba842",
+      "evidence": "manual: HUB_MessageProcesser, identical 10-row loop",
+      "differences": [
+        "0x4ba878: b 0x4ba8ca->0x4c7f6e (map None)",
+        "0x4ba87c: bne 0x4ba8ca->0x4c7f6e (map None)"
+      ]
+    },
+    {
+      "address": "0x004c7f8c",
+      "bytes": "80b50100dff8640800687af715fe01bd",
+      "label": "stock dependency 004b7b28 -> 004c7f8c",
+      "ported_from": "0x004ba8e8",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004c862a",
+      "bytes": "1cb50400fff7f8ff022826d12000c0b2022822d074f7f4ff80070cd5dff8cc0701904ff4e2700090dff8c437184a3749012075f78cfa74f7e3ffc00703d474f7dfff400706d5dff8a8170a005ff0806074f720fc5ff0ff300ee0dff89807d0e90023cde900230520adf80000e4b201946846fff7c4fc002016bd",
+      "label": "stock dependency 004b80ee -> 004c862a",
+      "ported_from": "0x004baf06",
+      "evidence": "manual: HUB_Open by name",
+      "differences": [
+        "0x4baf22: literal 0x780a64 -> 0x785ea8 (map None)",
+        "0x4baf28/0x4c864c: movw r0, #0x1ab vs mov.w r0, #0x1c4",
+        "0x4baf2e: literal 0x7c44a0 -> 0x7d0614 (map None)",
+        "0x4baf32: literal 0x7258a4 -> 0x71dc18 (map None)",
+        "0x4baf34: literal 0x7c4494 -> 0x7d0608 (map None)",
+        "0x4baf4c: literal 0x75c8c8 -> 0x75d100 (map None)",
+        "0x4baf60: literal 0x7c700c -> 0x7d2ff0 (map None)"
+      ]
+    },
+    {
+      "address": "0x004c86bc",
+      "bytes": "1cb50400fff7afff022827d12000c0b2022823d074f7abff80070dd5dff84807019040f2d1100090dff84037dff840271249012075f742fa74f799ffc00703d474f795ff400706d5dff828170a005ff0806074f7d6fb5ff0ff300ee0dff81807d0e90023cde900230620adf80000e4b201946846fff77afc002016bd",
+      "label": "stock dependency 004b8160 -> 004c86bc",
+      "ported_from": "0x004baf80",
+      "evidence": "manual: HUB_Close by name (struct matcher had swapped them)"
+    },
+    {
+      "address": "0x004c8748",
+      "bytes": "3eb504000d00fff768ff022828d12000c0b2022824d074f764ff80070ed5dff8d00601904ff4ef700090dff8c836dff8b426dff8c416012075f7faf974f751ffc00703d474f74dff400706d5dff8ac160a005ff0806074f78efb5ff0ff301be02000c0b2012803d12868fdf715fb12e02000c0b2022804d169682868fdf780fb09e02000c0b2032805d0e4b2052c02d12868fdf7f6ff00203ebd",
+      "label": "stock dependency 004b81d2 -> 004c8748",
+      "ported_from": "0x004bb010",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004c8810",
+      "bytes": "606b0020",
+      "label": "sensor hub table pointer",
+      "ported_from": "0x004bb0e4",
+      "evidence": "literal loaded by HUB_MessageProcesser 0x4c7ef8 (2.3 loader 0x4ba854 at the same offset) (manual)"
+    },
+    {
+      "address": "0x004d1b8c",
+      "bytes": "10b4dff82c190a68521c0523b2fbf3f403fb14220a60dff81c29096842f82100dff8380c0168491c016010bc7047",
+      "label": "stock dependency 004bedec -> 004c1d0c",
+      "ported_from": "0x004c1d0c",
+      "evidence": "single method (c 0x4c1d0c unmatched), 12/12 insns"
+    },
+    {
+      "address": "0x004d1cf4",
+      "bytes": "0020002109e052f8210005e0dff8bc2752f821308342f6d2491c0529f6d370473eb504000b2c2dd3dff8b4592868012822d16bf780fc80070ed5",
+      "label": "stock dependency 004bef4a -> 004d1cf4",
+      "ported_from": "0x004c1e6a",
+      "evidence": "manual: BEHAVIOR CHANGE: 2.5 ring-peak lost the count<5 early return; now always max of 5 slots",
+      "differences": [
+        "insn count 22 vs 24"
+      ]
+    },
+    {
+      "address": "0x004d1f06",
+      "bytes": "38b50400dff8ec582000fff7b4ff28602000fff7c7ffdff8dc1808602868fff7deffdff85c1b086031bd",
+      "label": "stock dependency 004bf176 -> 004d1f06",
+      "ported_from": "0x004c2096",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004d221c",
+      "bytes": "7fb506000d0000200020adf80c0003a9002097f087f80400002c25d06bf7f7f980070fd50294dff8480901904ff4e4700090dff84039dff87424dff8741402206bf78cfc6bf7e3f9c00703d46bf7dff9400707d5dff82029230011005ff004606af71ffe200052e0bdf80c00dff8201a0880bdf80c402405240dbdf80c0080b2000b012111fa00f004fb00f4dff8fc09806a012825da6bf7baf980070ed5dff8f40901904ff4e9700090dff8c838dff8fc23dff8fc1302206bf750fc6bf7a7f9c00703d46bf7a3f9400706d5dff8c8190a005ff000606af7e4fd0a20b4fbf0f010e0a0fb0401dff81c2a00239af776fd00220123994205d301d8904202d35ff0ff30ffe73060fff78efc2870002004b070bd",
+      "label": "stock dependency 004bf482 -> 004d221c",
+      "ported_from": "0x004c23a2",
+      "evidence": "manual: API CHANGE: DRV_ALSReadData(u32 *value, u8 *pitch_filtered) in 2.5; pitch filter no longer folded into value"
+    },
+    {
+      "address": "0x004d5dec",
+      "bytes": "feb50500dff85c49002601e0761c30343000c0b2032880f2bd80a07d0028f5d1302100222700380066f766f92900200027f010ff4ff6ff70a081761c2674002060740120a075002084f82c00",
+      "label": "keyboard: three connection slots, stride, in-use and handle offsets",
+      "ported_from": "0x004cd2b8",
+      "evidence": "function map",
+      "differences": [
+        "0x4cd2ce: bge.w 0x4cd44c->0x4d5f80 (map None)"
+      ]
+    },
+    {
+      "address": "0x004d6750",
+      "bytes": "6c3c0720",
+      "label": "keyboard: DM connection table address",
+      "ported_from": "0x004cdc1c",
+      "evidence": "literal loaded by 2.3 0x4cd13e,0x4cd2bc,0x4cd6d4,0x4cd854,0x4cd9aa,0x4cd9cc,0x4cd9f4,0x4cdc0e (mapped loaders agree)"
+    },
+    {
+      "address": "0x004d6f28",
+      "bytes": "70b504000d001600242003f01cf800280cd019218170edb2058006710179c170447101009848007b03f01bf870bd",
+      "label": "keyboard: DmConnClose client/connection/reason ABI",
+      "ported_from": "0x004ce3f4",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004d78fa",
+      "bytes": "2de9f0410600300026f065fa0700b078262801d1357a00e00025e81980b202f029fb0400002c1bd03a0092b23100a046404662f75af9b07826280ad1bfb204eb07006060adb2716866682a00300062f74cf92100dff8a40a90f8560002f018fbbde8f08170b505002889103080b202f001fb0400002c16d0102229002600300062f733f914f1100060602a8969686568280062f72af92100dff8600a90f8560002f0f6fa09e0a878122806d1688940f66401884201d1aaf74cfe70bd70b50500",
+      "label": "keyboard: DM/ATT callback layouts, allocation sites and handler posting",
+      "ported_from": "0x004caa42",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004d83f4",
+      "bytes": "ac590720",
+      "label": "keyboard: application handler context literal",
+      "ported_from": "0x004cb53c",
+      "evidence": "literal loaded by 2.3 0x4caa96,0x4caada,0x4cab48,0x4cab72,0x4cab9a (mapped loaders agree)"
+    },
+    {
+      "address": "0x004d9134",
+      "bytes": "38b584b005000c00002c00f0c380a078801e1728",
+      "label": "keyboard: BLE dispatcher prologue and ATT event range",
+      "ported_from": "0x004cc1ec",
+      "evidence": "single method (not-in-function), 12/12 insns",
+      "differences": [
+        "0x4cc1f6: beq.w 0x4cc380->0x4d92c8 (map None)"
+      ]
+    },
+    {
+      "address": "0x004d920c",
+      "bytes": "2088002805d02088c0b2fef77cfa002805d1200080f095fc200080f0e2fc2088",
+      "label": "keyboard: central DM app/security dispatch ordering",
+      "ported_from": "0x004cc2c4",
+      "evidence": "pattern 7 votes"
+    },
+    {
+      "address": "0x004d92f8",
+      "bytes": "70b50400dff8645785f85640dff894070473c0218172dff89007dff890170860dff88c07dff88c170860dff88c670420",
+      "label": "keyboard: app handler id and SMP configuration initialization",
+      "ported_from": "0x004cc39c",
+      "evidence": "2.5 init: same ldr.w handler id / strb.w r4,[r5,#0x56] / movs r1,#0xc0 sequence (manual)"
+    },
+    {
+      "address": "0x004d9a64",
+      "bytes": "ac590720",
+      "label": "keyboard: handler id context literal",
+      "ported_from": "0x004ccae8",
+      "evidence": "literal loaded by 2.3 0x4cc110,0x4cc14c,0x4cc168,0x4cc3a0,0x4cc698,0x4cc8f6 (mapped loaders agree)"
+    },
+    {
+      "address": "0x004d9a9c",
+      "bytes": "287507204c467b005805002040137d00847d0720",
+      "label": "keyboard: SMP config and application security config literals",
+      "ported_from": "0x004ccb20",
+      "evidence": "literal pool slot holding SMP config 0x7b464c and security config 0x7d1340 (manual)"
+    },
+    {
+      "address": "0x004d9ad0",
+      "bytes": "b1094e00856a4e003b6e4e00",
+      "label": "EUS callback registration",
+      "ported_from": "0x004ccb50",
+      "evidence": "three EUS callbacks 0x4e09b1, 0x4e6a85, 0x4e6e3b (bodies identical to 2.3 0x4cd0f5, 0x4d6687, 0x4d6939) (manual)"
+    },
+    {
+      "address": "0x004d9f6e",
+      "bytes": "80b5083080b29af06aff002800d0083002bd80b508389af0b6ff01bd38b504000d002000c0b200f090f82a002100c9b200f006f801212000c0b200f077f831bd80b5",
+      "label": "keyboard: WSF allocation, free and message send APIs",
+      "ported_from": "0x004d8e76",
+      "evidence": "function map",
+      "differences": [
+        "0x4d8e8c: bl 0x54c53a->0x574ef4 (map None)"
+      ]
+    },
+    {
+      "address": "0x004dff54",
+      "bytes": "80b5002180b2faf701f802bd",
+      "label": "stock dependency 004c6fbc -> 004dff54",
+      "ported_from": "0x004c9fcc",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004dff54",
+      "bytes": "80b5002180b2faf701f802bd",
+      "label": "keyboard: ATT packet allocator",
+      "ported_from": "0x004c9fcc",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004e04e8",
+      "bytes": "2de9f84307000d0016001c00f9f786fd00213800c0b297f04bfb0100002809d00868b0f8008008688078c0f3800919f0010903e05ff000085ff00009f9f772fd404680b2002843d05ffa89f9b9f1000f35d10020ddf82090002c0cd03100c9b20b2901d0208806e04946c9b2002902d120680088401d1ffa88f880b2804514d30c20f9f700fd002822d0ffb2078080f80390867044600581002181720100ba4890f86000f9f7fdfc17e077232a0092b23100c9b23800c0b297f07ffc08e071232a0092b23100c9b23800c0b297f075fc002c02d02000f9f7dffc",
+      "label": "keyboard: ATT request validation, packet ownership and asynchronous dispatch",
+      "ported_from": "0x004ca560",
+      "evidence": "function map",
+      "differences": [
+        "0x4ca608: b 0x4ca63a->0x4e05c2 (map None)",
+        "0x4ca632: beq 0x4ca63a->0x4e05c2 (map None)"
+      ]
+    },
+    {
+      "address": "0x004e05c6",
+      "bytes": "f8b504000d0017001e000d20fff7bffc002812d0052101804580878010f1080104220a70491cf6b2009603000222290089b22000c0b2fff774fff1bd38b504000d000b20fff7a3fc0300002b16d00320188013f108000a210170401c0570401c290089b2090a0170401c002000900522290089b22000c0b2fff753ff31bd2de9f84306000f001500984615f10b0080b2fff77dfc0400002c1ed0e81c208014f1080012210170401c0770401c390089b2090a017010f10109adb22a004146484659f7adfa0020009023000922390089b23000c0b2fff725ffbde8f183",
+      "label": "keyboard: FindInfo/Read/Write request builder layouts",
+      "ported_from": "0x004ca63e",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004e0644",
+      "bytes": "2de9f84306000f001500984615f10b0080b2fff77dfc0400002c1ed0e81c208014f1080012210170401c0770401c390089b2090a017010f10109adb22a004146484659f7adfa0020009023000922390089b23000c0b2fff725ffbde8f183",
+      "label": "stock dependency 004c76ac -> 004e0644",
+      "ported_from": "0x004ca6bc",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004e06e0",
+      "bytes": "1fb504002000c0b2002840f0",
+      "label": "keyboard: indication confirmation entry",
+      "ported_from": "0x004ca758",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004e0816",
+      "bytes": "0021e4b2601e80b297f01bfb0400002c19d02068807810f01200102813d10920fff78dfb0300002b0dd02068807810f0ef00216888701e201872012220688189042095f0f4fe1fbd",
+      "label": "keyboard: indication flag clear and confirmation PDU",
+      "ported_from": "0x004ca88e",
+      "evidence": "func 0x4ca758->0x4e06e0 equal"
+    },
+    {
+      "address": "0x004e1ac0",
+      "bytes": "2de9f04385b007000d00002d03d100f043fc06206ee2100080b2082803d200f03bfc0b2066e22e003078aa2803d000f033fc0a205ee2f078002831d192b2082a2ed15bf792fd800713d5f079c0f34300c0b20290dff8c00801904ff4c8700090dff8b838dff8b828dff8b81803205cf723f85bf77afdc00703d45bf776fd40070ad5dff8a418f079c0f34303dbb20a005ff044605bf7b3f900f0fefb002029e2dff8888840469ff754fa3079012840f0c680dff87c48f078801e206020682844b0f808800022216815f10800f1f7acf981465bf74afd800710d520680290dff85408019040f2a7100090dff83038dff83028dff8301804205bf7deff5bf735fdc00703d45bf731fd400707d5dff8281823680a005ff082505bf771f95bf725fd800714d5484680b20390404680b20290dff8080801904ff4d4700090dff8dc37dff8dc27dff8dc1704205bf7b5ff5bf70cfdc00703d45bf708fd40070bd5dff8e017484680b2009043469bb20a005ff084505bf744f91ffa89f91ffa88f8c14554d13800c0b2002828d1f079c0f34010c0b200280fd0dff8ac77786800280ad0dff8a437226892b215f10801b07980b27c68a04711e0f079c0f34010c0b200280bd1dff880379868002806d0226892b215f10801b0799b6898472ee05bf7c5fc800711d53800c0b20290dff86007019040f2b5100090dff82437dff82427dff8241701205bf758ff5bf7affcc00703d45bf7abfc400708d5dff83417ffb23b000a005ff088605bf7eaf806e00123b279b1783800c0b2fff766fe00205ae13900c9b23000fff75ffb0400002c14d170793179884207d2b278b1793800c0b2fff76bfc002046e10123b279b1783800c0b2fff749fe01203de1307994f8321088423ad05bf772fc800715d57079049094f83200039030790290dff8b806019040f2cb100090dff87436dff87426dff8741601205bf701ff5bf758fcc00703d45bf754fc40070cd5dff890167079019094f83200009033790a005ff098605bf78ff82000fff7d8fb0123b279b1783800c0b2fff709fe0120fde07079411ec9b22000fff702fc00280fd070793179884203d32000fff7c0fb05e0b278b1793800c0b2fff70afc0d20e5e0f27815f10801a068638800eb0305280057f7f4fe7079411ec9b22000fff7c4fb6088f1784018608070793179884207d2b278b1793800c0b2fff7eafb0020c5e06088801e6080a0686188455a00226188a068f1f755f881465bf7f3fb800710d560880290dff8a40501904ff4f7700090dff88035dff88025dff8801504205bf787fe5bf7defbc00703d45bf7dafb400707d5dff87c1563880a005ff082505bf71af85bf7cefb800714d5484680b20390280080b20290dff85c05019040f2ef100090dff83035dff83025dff8301504205bf75efe5bf7b5fbc00703d45bf7b1fb40070bd5dff83015484680b200902b009bb20a005ff084505af7edff40469ff794f81ffa89f9adb2a94554d13800c0b2002824d1f079c0f34010c0b200280dd0dff8f8546868002808d0dff8f4346288a168b07980b26d68a8470fe0f079c0f34010c0b2002809d1dff8d0349868002804d06288a168b0799b68984726e05bf770fb800711d53800c0b20290dff8b404019040f2ff100090dff87834dff87824dff8781401205bf703fe5bf75afbc00703d45bf756fb400708d5dff88c14ffb23b000a005ff088605af795ff2000fff7defa00200ae02000fff7d9fa0123b279b1783800c0b2fff70afd012005b0bde8f083",
+      "label": "stock dependency 004cf3e8 -> 004e1ac0",
+      "ported_from": "0x004cf470",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "address": "0x004e6e3a",
+      "bytes": "1fb5040040f6470089b2814227d156f7effb800710d52000c0b20290dff86003",
+      "label": "stock dependency 004d3350 -> 004e6e3a",
+      "ported_from": "0x004d6938",
+      "evidence": "manual: fff2 (handle 0x847) ATT write callback, same prologue/stack args",
+      "differences": [
+        "insn count 14 vs 13"
+      ]
+    },
+    {
+      "address": "0x004e6e3a",
+      "bytes": "1fb5040040f6470089b2814227d156f7effb800710d52000c0b20290dff860030190a9200090dff85833dff83423dff83413032056f783fe56f7dafbc00703d456f7d6fb400708d5dff83c23e4b2230011005ff0446056f715f800202ce00799069a92b20020faf70efe0400002c1fd056f7befb80070cd50294dff80c030190af200090dff8fc32b64ab649012056f756fe56f7adfbc00703d456f7a9fb400706d5ba4923000a005ff0886055f7",
+      "label": "EUS security-handle path and ordinary ingress",
+      "ported_from": "0x004d6938",
+      "evidence": "manual: fff2 (handle 0x847) ATT write callback, same prologue/stack args",
+      "differences": [
+        "+12: 0xf766d122 -> 0xf756d127 (map None)",
+        "+16: 0x780ff02 -> 0x780fbef (map None)",
+        "+20: 0x20d50c -> 0x20d510 (map None)",
+        "+28: 0x900148b6 -> 0x360f8df (map None)",
+        "+32: 0x90002095 -> 0x20a99001 (map None)",
+        "+36: 0x4ab04bb5 -> 0xf8df9000 (map None)",
+        "+40: 0x200349b0 -> 0xf8df3358 (map None)",
+        "+44: 0xf99af767 -> 0xf8df2334 (map None)",
+        "+48: 0xfef1f766 -> 0x20031334 (map None)",
+        "+52: 0xd40307c0 -> 0xfe83f756 (map None)",
+        "+56: 0xfeedf766 -> 0xfbdaf756 (map None)",
+        "+60: 0xd5070740 -> 0xd40307c0 (map None)",
+        "+64: 0xb2e44aaf -> 0xfbd6f756 (map None)",
+        "+68: 0x110023 -> 0xd5080740 (map None)",
+        "+72: 0x6044f05f -> 0x233cf8df (map None)",
+        "+76: 0xfb36f766 -> 0x23b2e4 (map None)",
+        "+80: 0xe02a2000 -> 0xf05f0011 (map None)",
+        "+84: 0x9a069907 -> 0xf7566044 (map None)",
+        "+88: 0x2000b292 -> 0x2000f815 (map None)",
+        "+92: 0xfd6cf7f8 -> 0x9907e02c (map None)",
+        "+96: 0x2c000004 -> 0xb2929a06 (map None)",
+        "+100: 0xf766d01d -> 0xf7fa2000 (map None)",
+        "+104: 0x780fed6 -> 0x4fe0e (map None)",
+        "+108: 0x9402d50a -> 0xd01f2c00 (map None)",
+        "+112: 0x900148a4 -> 0xfbbef756 (map None)",
+        "+116: 0x9000209b -> 0xd50c0780 (map None)",
+        "+120: 0x4a9b4ba0 -> 0xf8df9402 (map None)",
+        "+124: 0x2001499b -> 0x9001030c (map None)",
+        "+128: 0xf970f767 -> 0x900020af (map None)",
+        "+132: 0xfec7f766 -> 0x32fcf8df (map None)",
+        "+136: 0xd40307c0 -> 0x49b64ab6 (map None)",
+        "+140: 0xfec3f766 -> 0xf7562001 (map None)",
+        "+144: 0xd5060740 -> 0xf756fe56 (map None)",
+        "+148: 0x23499c -> 0x7c0fbad (map None)",
+        "+152: 0xf05f000a -> 0xf756d403 (map None)",
+        "+156: 0xf7666088 -> 0x740fba9 (map None)",
+        "+160: 0x489afb0d -> 0x49bad506 (map None)",
+        "+164: 0xf9d3f782 -> 0xa0023 (map None)",
+        "+168: 0xb0042000 -> 0x6088f05f (map None)",
+        "tail bytes differ"
+      ]
+    },
+    {
+      "address": "0x004e81ec",
+      "bytes": "80b5dff8a82b1070516001f06dfb01bd10b5dff8984b002020700ff2810098f7",
+      "label": "stock dependency 004d3e18 -> 004e81ec",
+      "ported_from": "0x004d74c8",
+      "evidence": "manual: ANCS open",
+      "differences": [
+        "+28: 0xf7810081 -> 0xf7980081 (map None)"
+      ]
+    },
+    {
+      "address": "0x004e81ec",
+      "bytes": "80b5dff8a82b1070516001f06dfb01bd",
+      "label": "ANCS connection and handles base+4",
+      "ported_from": "0x004d74c8",
+      "evidence": "manual: ANCS open"
+    },
+    {
+      "address": "0x004e81fc",
+      "bytes": "10b5dff8984b002020700ff2810098f702ff4ff4407100221c34200053f764ff",
+      "label": "stock dependency 004d3e28 -> 004e81fc",
+      "ported_from": "0x004d74d8",
+      "evidence": "manual: ANCS close"
+    },
+    {
+      "address": "0x004e8910",
+      "bytes": "7cb50400dff83059608929680988884209d060892968c988884204d060892968",
+      "label": "stock dependency 004d44b8 -> 004e8910",
+      "ported_from": "0x004d7bec",
+      "evidence": "manual: ANCS gate",
+      "differences": [
+        "0x4d7bfc: beq 0x4d7c12->0x4e8936 (map None)",
+        "0x4d7c06: beq 0x4d7c12->0x4e8936 (map None)"
+      ]
+    },
+    {
+      "address": "0x004e8d98",
+      "bytes": "10640620",
+      "label": "ANCS context literal",
+      "ported_from": "0x004d8074",
+      "evidence": "literal loaded by 2.3 0x4d74ca,0x4d74da,0x4d750e,0x4d7532,0x4d75c0,0x4d7652,0x4d7696,0x4d7744,0x4d7766,0x4d77d8,0x4d7b8a,0x4d7bc8,0x4d7fd6 (mapped loaders agree)"
+    },
+    {
+      "address": "0x004e9cee",
+      "bytes": "2de9fc4104000e00170098460020042c01d3052017e0002512e0dff8c40b56f8251010eb043211610021009110233f2210eb043010f118014046adf779fc6d1ca900b942e9d3bde8f681",
+      "label": "Panel diagnostics: PIO write loads ceil(length/4) words: aligned padded packed buffer ABI",
+      "ported_from": "0x004d904a",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004e9d38",
+      "bytes": "2de9fc4706000d0014009946042e01d3052042e0a0465fea98087ff0030000fb0844002706e01aeb063adaf8140045f827007f1c47450fd2dff85cab0020009000233f221aeb063010f11c014846adf74afc0028e7d020e0002c1dd0dff8388b0020009000233f2218eb063010f11c014846adf738fc00280fd118eb0638d8f81400009005eb8700002103e06a46525c4254491ca142f9d30020bde8",
+      "label": "Panel diagnostics: PIO read stores words and trailing bytes",
+      "ported_from": "0x004d9094",
+      "evidence": "function map",
+      "differences": [
+        "+76: 0xf7b04648 -> 0xf7ad4648 (map None)",
+        "+80: 0x2800ffa0 -> 0x2800fc4a (map None)",
+        "+112: 0xf7b04648 -> 0xf7ad4648 (map None)",
+        "+116: 0x2800ff8e -> 0x2800fc38 (map None)"
+      ]
+    },
+    {
+      "address": "0x004f1d3a",
+      "bytes": "1cb5dff8c8442368002b23d14bf770fc80070dd5dff8bc040190d1200090dff82035dff8b424dff8b41401204bf707ff4bf75efcc00703d44bf75afc400706d5dff8a0140a005ff080604bf79bf85ff0ff3002e023689b69984716bd",
+      "label": "brightness: ULED brightness provider wrapper",
+      "ported_from": "0x004e3d9a",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004f215c",
+      "bytes": "e0b52a4a116800291fd14bf760fa80070ad52748019040f26b100090474b264a264901204bf7fafc4bf751fac00703d44bf74dfa400705d521490a005ff080604af78ffe5ff0ff3003e0c0b21168496b88470ebd",
+      "label": "Panel diagnostics: ULED manager loads active operations pointer from literal at 4f2208",
+      "ported_from": "0x004e41bc",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x004f2208",
+      "bytes": "10800720",
+      "label": "Panel diagnostics: Active ULED operations RAM slot = 20078010",
+      "ported_from": "0x004e4268",
+      "evidence": "literal loaded by 2.3 0x4e38f2,0x4e3a84,0x4e3af8,0x4e3b62,0x4e3bbe,0x4e3c24,0x4e3cd4,0x4e3d38,0x4e3d9c,0x4e3df8,0x4e4114,0x4e416e,0x4e41be,0x4e4212 (mapped loaders agree)"
+    },
+    {
+      "address": "0x004f2790",
+      "bytes": "38b584b00400002c02d15ff0ff3093e089b2082942dbe51d207908280ed020790a280bd0dff8bc150868002806d02a680868121a642a01d200207de020790a2803d02868dff89c1508604af726ff800712d52079039028680290dff88c0501904ff409700090dff88435dff82c25dff82c1504204bf7b8f94af70fffc00703d44af70bff400709d5dff86425207900902b6811005ff084504af749fbe078002849d1207900280ed0012813d0022818d004281dd0052822d0082827d009282cd00a2831d037e000230022032104208ff043fa30e000230022002104208ff03cfa29e000230022012104208ff035fa22e0a3796279052104208ff02efa1be0a3796279042104208ff027fa14e0002300220e2104208ff020fa0de000230022112104208ff019fa06e0002300220d2104208ff012faffe7002005b030bd",
+      "label": "R1 receiver: entry prologue, tick suppression exemptions, subtype mapping and epilogue",
+      "ported_from": "0x0047911a",
+      "evidence": "func-map+pattern agree, 10/10 insns",
+      "differences": [
+        "0x479174: literal 0x774a50 -> 0x7786b0 (map None)",
+        "0x47917a/0x4f27f0: movw r0, #0x1f9 vs mov.w r0, #0x224",
+        "0x479180: literal 0x7ba844 -> 0x7c5e8c (map None)",
+        "0x479184: literal 0x70f954 -> 0x704984 (map None)",
+        "0x479188: literal 0x7c4464 -> 0x7d05d8 (map None)",
+        "0x4791a2: literal 0x750d7c -> 0x74f9a0 (map None)"
+      ]
+    },
+    {
+      "address": "0x004fd7d8",
+      "bytes": "f8b506000f0015001620dcf7c4fb0400002c10d00420a070f6b226802775002d06d0ffb2261d3a00290030003cf7eef920007bf0b8f8f1bd",
+      "label": "keyboard: passkey response length/data copying",
+      "ported_from": "0x004e6684",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0050015a",
+      "bytes": "e0b500217c4a11600100c9b2002922d13df75efa800709d5784801906d200090774b6c4a6d4904203df7f9fc3df750fac00703d43df74cfa400705d571490a005ff080503cf78efe6f4a002140f20b1000f059fb24e0c0b2012821d13df738fa800709d56948019072200090644b594a5a4904203df7d3fc3df72afac00703d43df726fa400705d561490a005ff080503cf768fe5f4a002140f20b1000f033fb012086f0b2fd002000f001fe00200ebd",
+      "label": "stock dependency 005a8ca2 -> 0050015a",
+      "ported_from": "0x005aef32",
+      "evidence": "func-map+pattern agree, 10/10 insns"
+    },
+    {
+      "address": "0x0050020a",
+      "bytes": "1cb5002086f0a9fd002140f20b1000f0cefb0400002c24d13df702fa800709d55148019082200090504b3e4a3f4903203df79dfc3df7f4f9c00703d43df7f0f9400705d54a490a005ff040603cf732fe002000f0c7fe374800f0d4f9374800f0d1f9200016bd",
+      "label": "stock dependency 005a8d52 -> 0050020a",
+      "ported_from": "0x005aefe2",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00500270",
+      "bytes": "e0b53df7daf9800709d540480190922000903f4b2a4a2b4904203df775fc3df7ccf9c00703d43df7c8f9400705d539490a005ff080503cf70afe2d4a012140f20b1000f0d5fa012086f065fd012000f0a3fd00200ebd",
+      "label": "stock dependency 005a8db8 -> 00500270",
+      "ported_from": "0x005af048",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x005002c6",
+      "bytes": "1cb5002086f05cfd012140f20b1000f070fb0400002c21d13df7a4f9800709d522480190a0200090264b0f4a104903203df73ffc3df796f9c00703d43df792f9400705d51b490a005ff040603cf7d4fd012000f069fe0b4800f076f9200016bd",
+      "label": "stock dependency 005a8e0e -> 005002c6",
+      "ported_from": "0x005af09e",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00500860",
+      "bytes": "2de9f84384b004000d0090462800c0b2022802da4046002823d13cf7d6fe80070dd5dff800080190c1200090dff8f837dff8cc27dff8cc1701203df76df93cf7c4fec00703d43cf7c0fe400706d5dff8dc170a005ff080603cf701fb5ff0ff3077e00c26dff8c8772800c0b2704338448068002833d03cf7a8fe800712d52800c0b2704338580290dff8a8070190c8200090dff89437dff86827dff8681702203df73af93cf791fec00703d43cf78dfe40070ad5dff880172800c0b270433b580a005ff004603cf7cafa0c2100222800c0b2704307eb000948463bf7d3fb2800c0b270433c502800c0b27043384405712800c0b206fb00f607eb0600c0f808803cf763fe800711d52800c0b203900294dff828070190d2200090dff80c37dff8e026dff8e01603203df7f6f83cf74dfec00703d43cf749fe400709d5dff80017edb2009523000a005ff048603cf787fa002005b0bde8f083",
+      "label": "stock dependency 00593370 -> 00500860",
+      "ported_from": "0x00599500",
+      "evidence": "function map",
+      "differences": [
+        "0x599522: literal 0x780b54 -> 0x785f98 (map None)",
+        "0x599528/0x500888: movs r0, #0xc3 vs r0, #0xc1",
+        "0x59952c: literal 0x7ba8e4 -> 0x7c5f2c (map None)",
+        "0x599530: literal 0x72f5cc -> 0x7291b4 (map None)",
+        "0x599534: literal 0x7c44d0 -> 0x7d0644 (map None)",
+        "0x59954e: literal 0x75ca34 -> 0x75d2a0 (map None)",
+        "0x599588: literal 0x725a54 -> 0x71ddc8 (map None)",
+        "0x59958e/0x5008ee: movs r0, #0xca vs r0, #0xc8",
+        "0x599592: literal 0x7ba8e4 -> 0x7c5f2c (map None)",
+        "0x599596: literal 0x72f5cc -> 0x7291b4 (map None)",
+        "0x59959a: literal 0x7c44d0 -> 0x7d0644 (map None)",
+        "0x5995b4: literal 0x70fa50 -> 0x704a80 (map None)",
+        "0x599610: literal 0x780b7c -> 0x785fc0 (map None)",
+        "0x599616/0x500976: movs r0, #0xd4 vs r0, #0xd2",
+        "0x59961a: literal 0x7ba8e4 -> 0x7c5f2c (map None)",
+        "0x59961e: literal 0x72f5cc -> 0x7291b4 (map None)",
+        "0x599622: literal 0x7c44d0 -> 0x7d0644 (map None)",
+        "0x59963c: literal 0x768b88 -> 0x76ad58 (map None)"
+      ]
+    },
+    {
+      "address": "0x005009b8",
+      "bytes": "f8b584b007000c000c25dff8cc662000c0b2684330448068002822d13cf729fe80070dd5dff8c4060190da200090dff8c036dff87426dff8741602203df7c0f83cf717fec00703d43cf713fe400706d5dff8a02611005ff000603cf754fa002060e02000c0b268433058b8422ed03cf700fe800713d52000c0b26843305803900297dff874060190df200090dff86036dff81426dff8141602203df791f83cf7e8fdc00703d43cf7e4fd40070bd5dff84c16e4b26c43305900903b000a005ff008603cf720fa5ff0ff302be03cf7d1fd80070ed50297dff828060190e3200090dff80c36dff8c025dff8c01503203df767f83cf7befdc00703d43cf7bafd400707d5dff800163b000a005ff044603cf7faf90c210022e4b26c43344420003bf705fb002005b0f0bd",
+      "label": "stock dependency 005934c8 -> 005009b8",
+      "ported_from": "0x00599658",
+      "evidence": "function map",
+      "differences": [
+        "0x59967c: literal 0x7b2140 -> 0x7bcecc (map None)",
+        "0x599682/0x5009e2: movs r0, #0xdc vs r0, #0xda",
+        "0x599686: literal 0x7b2128 -> 0x7bceb4 (map None)",
+        "0x59968a: literal 0x72f5cc -> 0x7291b4 (map None)",
+        "0x59968e: literal 0x7c44d0 -> 0x7d0644 (map None)",
+        "0x5996a8: literal 0x78d098 -> 0x793a74 (map None)",
+        "0x5996da: literal 0x774d94 -> 0x7789f4 (map None)",
+        "0x5996e0/0x500a40: movs r0, #0xe1 vs r0, #0xdf",
+        "0x5996e4: literal 0x7b2128 -> 0x7bceb4 (map None)",
+        "0x5996e8: literal 0x72f5cc -> 0x7291b4 (map None)",
+        "0x5996ec: literal 0x7c44d0 -> 0x7d0644 (map None)",
+        "0x599706: literal 0x75116c -> 0x74fd90 (map None)",
+        "0x59972e: literal 0x7a6724 -> 0x7af8f8 (map None)",
+        "0x599734/0x500a94: movs r0, #0xe5 vs r0, #0xe3",
+        "0x599738: literal 0x7b2128 -> 0x7bceb4 (map None)",
+        "0x59973c: literal 0x72f5cc -> 0x7291b4 (map None)",
+        "0x599740: literal 0x7c44d0 -> 0x7d0644 (map None)",
+        "0x59975a: literal 0x780ba4 -> 0x785fe8 (map None)"
+      ]
+    },
+    {
+      "address": "0x00501090",
+      "bytes": "20730720",
+      "label": "Mic diagnostics: PCM app table literal = 20077320",
+      "ported_from": "0x00599d78",
+      "evidence": "literal loaded by 2.3 0x599564,0x599662,0x59979c (mapped loaders agree)"
+    },
+    {
+      "address": "0x0050253c",
+      "bytes": "80b58448006840f75ffb0120fff79bfe00207749086000207649087000207649087001bd",
+      "label": "stock dependency 00516e74 -> 0050253c",
+      "ported_from": "0x0051bc38",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x005025d2",
+      "bytes": "1fb50400092c1ddb3bf726f880070ad56e48019040f23d1000906c4b554a5549",
+      "label": "stock dependency 00516f0a -> 0051bcce",
+      "ported_from": "0x0051bcce",
+      "evidence": "single method (not-in-function), 12/12 insns"
+    },
+    {
+      "address": "0x00502670",
+      "bytes": "f0b585b006000c0015003af7d6ff800713d52800c0b204902000c0b203903000c0b20290474801904ff4a6700090464b284a294903203bf767fa3af7beffc00703d43af7baff40070dd540492800c0b201902000c0b200903300dbb20a005ff04c603af7f4fb3a4f0120387000207870be70fc703d71002078710020b8710020f871fff723ff3800fff7c0fe05b0f0bd",
+      "label": "stock dependency 00516fa8 -> 00502670",
+      "ported_from": "0x0051bd6c",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00502700",
+      "bytes": "38b504000d00fff719ff1e480168912095f7f8fa2900c9b22000fff7abfd31bd",
+      "label": "stock dependency 00517038 -> 00502700",
+      "ported_from": "0x0051bdfc",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0050c38c",
+      "bytes": "70b504000d003c480068c00701d503203ae000262ae0c9b2890011f00c011ce0607800282bd0a078e178890051eac001207951ea400160790843a179e3799b0053eac103217a53ea4103617a194310f00f0fe0d0c9b211f00f0151ea0011c9b21000c0b2fff760ff0b34761cae420ad222781000c0b20828d2db052004e00020a17a8900e3e7002070bd38b5a0b00368194a1268d20701d503202ae0ca18112a01d3052025e000241be045686d096d01027a55eac205427a55ea4205827a15436a4642f83450c5686d096d01026955ea4205027d15436a4602ebc40255601830641c8c42e1d30a0069461800fff76bff002021b030bd0000",
+      "label": "RAM layout: MPU HAL attribute encoding; region base and limit masked to 32 bytes",
+      "ported_from": "0x004e91b4",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0050d3f6",
+      "bytes": "feb505000e002c68002c10d18e4802908e4801908e4800908e4b36228e49032043f703f900205ff0ff310860fae78a4fa069b84201d36ef7dffd31002800626890470500a069b84201d36ef7e0fd2800febd",
+      "label": "stock dependency 004e644e -> 0050d3f6",
+      "ported_from": "0x004ea2ba",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0050d448",
+      "bytes": "7fb50500002d10d17a4802907f4801907a4800907e4b43227a49032043f7dcf800205ff0ff310860fae7e869002814d02c68002c11d0a06800280ed0724ea069b04201d36ef7affd29002000a2689047a069b04201d36ef7b1fd7fbd",
+      "label": "stock dependency 004e64a0 -> 0050d448",
+      "ported_from": "0x004ea30c",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0050d4a4",
+      "bytes": "2de9fe4f070091469846002f10d1624802906248019062480090674b5a226249032043f7abf800205ff0ff310860fae70e00002e10d15848029060480190584800905d4b5b225849032043f797f800205ff0ff310860fae700243d0020213000fff736ff25e0dff844a1a869504501d36ef76bfd287dc0f38000c0b2002820d000234a4631002800d5f800c0e0478346a869504501d36ef763fd5ffa8bfbbbf1000f05d0f07bc0070dd5002c00d12c00ed69002d0ad0286840f201118842d2d2fee74346dde73560012031e0002c1bd0364da069a84201d36ef737fd207dc0f38000c0b2002801d0002300e043464a46310020002768b847a069a84201d36ef72ffd3460012013e00220f080f0884000b08000203060f8683081002070810020b0810120b073f07b50f00100f0730020bde8fe8f",
+      "label": "stock dependency 004e64fc -> 0050d4a4",
+      "ported_from": "0x004ea368",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00512db4",
+      "bytes": "2de9f04f8db00400894692461d00fff7bafb44f290010022954e3700380029f787f944f2443739000022dff84882c346584629f77df902203070002070700d2070802000c0b2002805d0022800f09480c0f083809ce00320b08035722800c0b200280bd02800c0b2032807d02800c0b2092803d02800c0b20a283ad1179c2af7fafb800711d5200080b20290dff8640701904ff4d1700090dff85c37dff85c27dff85c1704202af78dfe2af7e4fbc00703d42af7e0fb400708d5dff8481723009bb20a005ff082502af71ff8200080b2002802d1032070720be0200080b2012802d10120707204e0a4b2042c01d1022070722800c0b2072801d10020b061edb2062d10d10120307795f77bff306200200090684695f779ff002804d0012086f824000098b0623a00414608a893f766fe03a808a9142226f78bfe3200984903a894f77bf9002879d12af795fb80075bd50798002848d0079847e0169c0120b080c6f808901022514616f10c003bf720fd86f86050f465d6e70220b080c6f808901022514616f10c003bf712fd3577cae7fff727fb2af76ffb800711d52000c0b20290dff8640601904ff4e5700090dff84836dff84826dff8481601202af702fe2af759fbc00703d42af755fb400708d5dff83816e4b223000a005ff0886029f794ff5ff0ff3038e0ce480290ce4801904ff4e8700090dff80036dff80026dff8001601202af7defd2af735fbc00703d42af731fb40070cd50798002801d0079b00e0c04bdff8cc140a005ff0886029f76cfffff7d6fa7ff002000ee0069b9bb24246e02101206ff7f1ff0400fff7c9fa002c01d0200000e000200db0bde8f08f",
+      "label": "stock dependency 004ebad2 -> 00512db4",
+      "ported_from": "0x004ef958",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x0051b1d6",
+      "bytes": "0020dff81c1908607047",
+      "label": "stock dependency 004f3d76 -> 0051b1d6",
+      "ported_from": "0x004f7cde",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00559270",
+      "bytes": "feb504000e0015002868002812d001aa022128682ff7f4f8020000280ad00120a871012028729df804102000c0b252f000fd38e0f6b2002e35d0dff8246a3068007810f00100e871e879002811d0286800280ed12000c0b27df761ff07002000c0b27df753ff01223900c0b22ef7cafc28600020e872306887782000c0b27df745ff012801d157f0020701202872ffb2009730684378306802783068c1782000c0b252f0acfcf7bd",
+      "label": "keyboard: per-connection security setup, existing key and new bond paths",
+      "ported_from": "0x0051c7e4",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x005595f0",
+      "bytes": "80b50a0000215171002191710021d17100211172dff8c816096809790088c0b2fff72efe01bd",
+      "label": "keyboard: connection security flags initialization",
+      "ported_from": "0x0051cb64",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00559b4e",
+      "bytes": "80b500218278272a05d08278282a02d08278402a10d10288002a0dd00288002a0ad00288042a07dadff8d025038844214b4302eb030144398278202a14d0242a18d0252a19d0262a1ad0272a1bd0282a1cd0372a1dd0402a1ed04a2a0ad04b2a0bd04c2a0cd01ae0ff20dff82c1581f89d0014e0fff740fc11e0fff744fc0ee0fff7f8fc0be0fff7f9fc08e0fff7fcfc05e0fff761fe02e0fff77bffffe701bd",
+      "label": "keyboard: AppMasterProcDmMsg dispatch",
+      "ported_from": "0x0051d0c2",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00559bee",
+      "bytes": "80b5002182783f2a13d08278792a10d00288002a0dd00288002a0ad00288042a07dadff83425038844214b4302eb030144398278272a16d0282a19d02a2a1cd02b2a1fd02c2a22d02d2a25d02f2a28d0322a2bd03a2a33d03b2a36d03f2a2ad0792a37d037e0002901d0fff7cafc32e0002901d0fff7d8fc2de0002901d0fff739fd28e0002901d0fff7fdfd23e0002901d0fff700fe1ee00088c0b28af710f819e0002901d0fff714fd14e0002901d0fff7c2fc0fe0002901d0fff7e4fc0ae0002901d0fff7e9fc05e0002901d0fff7f3fc00e0ffe701bddff8200490f896007047",
+      "label": "keyboard: AppMasterSecProcDmMsg dispatch",
+      "ported_from": "0x0051d162",
+      "evidence": "single method (not-in-function), 12/12 insns"
+    },
+    {
+      "address": "0x00559cd4",
+      "bytes": "2de9ff410e0017001c003b003200d2b20100c9b2032052f02bf805002800c0b2002800f0c380",
+      "label": "keyboard: AppMasterConnOpen calling convention",
+      "ported_from": "0x0051d248",
+      "evidence": "function map",
+      "differences": [
+        "0x51d26a: beq.w 0x51d3f4->0x559e80 (map None)"
+      ]
+    },
+    {
+      "address": "0x00559e48",
+      "bytes": "bf492a00d2b24420424301eb0200b0f1440888f80450002c07d020002df74afe002802d0c8f8004006e039003000c0b22ef770fac8f800002800c0b204b0bde8",
+      "label": "keyboard: app connection slot setup and DB lookup",
+      "ported_from": "0x0051d3bc",
+      "evidence": "func 0x51d248->0x559cd4 equal",
+      "differences": [
+        "+28: 0xfbb6f766 -> 0xfe4af72d (map None)",
+        "+48: 0xffdcf766 -> 0xfa70f72e (map None)"
+      ]
+    },
+    {
+      "address": "0x0055a148",
+      "bytes": "80380720",
+      "label": "keyboard: app connection context table base",
+      "ported_from": "0x0051d6bc",
+      "evidence": "literal loaded by 2.3 0x51d0ea,0x51d184,0x51d3bc,0x51d552 (mapped loaders agree)"
+    },
+    {
+      "address": "0x0055dfec",
+      "bytes": "2de9fe4f04000d0016001f00002016f1050816f1050916f1030a16f1040b009001aa31002000fff7a9ff00990843002850d19df80410002910d002297cd04bd3042900f00b81c0f0b880062900f09381c0f05581072900f0a781e3e129786a78120252fa81f13980a978ea7812025118798029796a7912025118b980a979ea7912025118f98001213972297a327812025118f9847178b278120251183985f1783279120251187985012187f82c1098f80010c1f3410187f82d1098f80010c1f3c201491e87f82e10012187f82f10012187f84d10bde8fe8f29786a78120252fa81f17981a978ea7812025118b98129796a7912025118f981a979ea791202511839820121b974297a32781202511839867178b278120251187986f178327912025118b98698f80010c1f3801187f83610012187f84d10cde729786a78120252fa81f13983a978ea7812025118798329796a7912025118b983a979ea7912025118f983012187f82010297a32781202511839867178b278120251187986f178327912025118b98698f80010c1f3801187f8361098f80010c1f3410187f82d1098f80010c1f3c201491e87f82e10012187f82f10012187f84d108ce7a17c890707d4f178327912025118b9820121b97507e0f1783279120251187984012187f8241099f80010c1f3411187f84b10012187f84c1029786a78120252fa81f1aa7811eb0241ea7811eb0261b96329796a7912025118aa7911eb0241ea7911eb0261f963297a327812025118727811eb0241b27811eb0261396499f80010c1f3410187f8441099f80010c1f3c10187f84510012187f84610002187f84d103be7a979ea79120251183986297a32781202511879867178b27812025118b98698f80010c1f3801187f8361029786a78120252fa81f1f984a978ea7812025118398529796a79120251187985012187f82c1098f80010c1f3410187f82d1098f80010c1f3c201491e87f82e10012187f82f109af8001011f00f0187f847109af80010c9b2090987f848109bf80010c9b2090987f84910012187f84a10012187f84d10eae629786a78120252fa81f1f984a978ea7812025118398529796a79120251187985012187f82c1098f80010c1f3410187f82d1098f80010c1f3c201491e87f82e10012187f82f109af8001011f00f0187f847109af80010c9b2090987f848109bf80010c9b2090987f84910012187f84a10012187f84d10aee6a979ea79120251183986297a32781202511879867178b27812025118b98698f80010c1f3801187f83610012187f84d1095e629786a78120252fa81f1aa7811eb0241ea7811eb0261b96329796a7912025118aa7911eb0241ea7911eb0261f963297a327812025118727811eb0241b27811eb0261396499f80010c1f3410187f8441099f80010c1f3c10187f84510012187f8461099f80010c1f3411187f84b10012187f84c10002187f84d1057e65ff0ff3054e6",
+      "label": "stock dependency 0051c484 -> 0055dfec",
+      "ported_from": "0x00521530",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00571764",
+      "bytes": "70b505000e00162068f7fffb0400002c11d02800c0b22080f6b2002e02d01620a07005e00c2221002800c0b23ef068fc200007f0f2f870bd0100c87b8a7b120210184a7b10eb0240097b10eb01600849b0fbf1f201fb12007047",
+      "label": "keyboard: numeric comparison reply and display value derivation",
+      "ported_from": "0x00550238",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00571da6",
+      "bytes": "38b584b004000d002000c0b2002840f0b5807ff7f0fc002837d00322b5a1dff87c05dcf604fe00282fd1cbf62bfc800713d52800c0b203902000c0b20290dff8800501904ff419700090dff87835dff85825b4a10120cbf6bcfecbf613fcc00703d4cbf60ffc40070ed5cbf614fc00280ad0dff84c25edb20095e4b2230011005ff09060cbf648f876e07ff7b4fc00281ed0dff8080504220100dcf6c8fd002816d1cbf6effb800711d5edb20395e4b20294dff80c0501904ff419700090dff80435dff8e42497a10220cbf682fe53e07ff791fc00281fd00422dff8d014dff8bc04dcf6a4fd002816d1cbf6cbfb800711d5edb20395e4b20294dff8c40401904ff419700090dff8bc34dff89c2485a10320cbf65efe2fe07ff76dfc002816d0cbf6b0fb800711d5edb20395e4b20294dff8900401904ff419700090dff88834dff8682478a10420cbf643fe14e07ff752fc002806d003229ca172a0dcf667fd002809d0edb22b00e4b22200dff85414dff82c04faf739fc0020b8e02000c0b265f720f900280bd0dff81014e4b2c020444301eb0400edb2ad012844c038a6e07ff729fc002832d0032251a1dff8f003dcf63dfd00282ad1cbf664fb800710d52000c0b20290dff8000401904ff41b700090dff8f033dff8d02352a10120cbf6f8fdcbf64ffbc00703d4cbf64bfb40070cd5cbf650fb002808d0dff8cc13e4b223000a005ff08860caf686ff6ee07ff7f2fb00281cd0dff8840304220100dcf606fd002814d1cbf62dfb80070fd5e4b20294dff8940301904ff41b700090dff88433dff8642337a10220cbf6c2fd4de07ff7d1fb00281dd00422dff85013dff83c03dcf6e4fc002814d1cbf60bfb80070fd5e4b20294dff8500301904ff41b700090dff84033dff8202326a10320cbf6a0fd2be07ff7affb002814d0cbf6f2fa80070fd5e4b20294dff8200301904ff41b700090dff81033dff8f0221aa10420cbf687fd12e07ff796fb002806d003223ea114a0dcf6abfc002807d0e4b22200dff8e812dff8b802faf77ffb002005b030bd",
+      "label": "stock dependency 0054ac28 -> 00571da6",
+      "ported_from": "0x00550864",
+      "evidence": "function map",
+      "differences": [
+        "0x550882: literal 0x7c5514 -> 0x7d1710 (map None)",
+        "0x5508a2: literal 0x7620a8 -> 0x762e08 (map None)",
+        "0x5508a8/0x571dea: mov.w r0, #0x25c vs r0, #0x264",
+        "0x5508ae: literal 0x7bd02c -> 0x7c8b00 (map None)",
+        "0x5508b2: literal 0x7008a8 -> 0x6f4188 (map None)",
+        "0x5508b6/0x571df8: adr r1, #0x2d4 vs r1, #0x2d0",
+        "0x5508d6: literal 0x7620a8 -> 0x762e08 (map None)",
+        "0x5508f6: literal 0x7c5514 -> 0x7d1710 (map None)",
+        "0x550916: literal 0x7620a8 -> 0x762e08 (map None)",
+        "0x55091c/0x571e5e: mov.w r0, #0x25c vs r0, #0x264",
+        "0x550922: literal 0x7bd02c -> 0x7c8b00 (map None)",
+        "0x550926: literal 0x7008a8 -> 0x6f4188 (map None)",
+        "0x55092a/0x571e6c: adr r1, #0x260 vs r1, #0x25c",
+        "0x55093e: literal 0x7c551c -> 0x7d1718 (map None)",
+        "0x550942: literal 0x7c5514 -> 0x7d1710 (map None)",
+        "0x55095e: literal 0x7620a8 -> 0x762e08 (map None)",
+        "0x550964/0x571ea6: mov.w r0, #0x25c vs r0, #0x264",
+        "0x55096a: literal 0x7bd02c -> 0x7c8b00 (map None)",
+        "0x55096e: literal 0x7008a8 -> 0x6f4188 (map None)",
+        "0x550972/0x571eb4: adr r1, #0x218 vs r1, #0x214",
+        "0x550994: literal 0x7620a8 -> 0x762e08 (map None)",
+        "0x55099a/0x571edc: mov.w r0, #0x25c vs r0, #0x264",
+        "0x5509a0: literal 0x7bd02c -> 0x7c8b00 (map None)",
+        "0x5509a4: literal 0x7008a8 -> 0x6f4188 (map None)",
+        "0x5509bc/0x571efe: adr r1, #0x268 vs r1, #0x270",
+        "0x5509be/0x571f00: adr r0, #0x1cc vs r0, #0x1c8",
+        "0x5509d0: literal 0x7620a8 -> 0x762e08 (map None)",
+        "0x5509d4: literal 0x7c5514 -> 0x7d1710 (map None)",
+        "0x550a0e/0x571f50: adr r1, #0x148 vs r1, #0x144",
+        "0x550a10: literal 0x7c5514 -> 0x7d1710 (map None)",
+        "0x550a2a: literal 0x7ab708 -> 0x7b5264 (map None)",
+        "0x550a30/0x571f72: mov.w r0, #0x264 vs r0, #0x26c",
+        "0x550a36: literal 0x7bd02c -> 0x7c8b00 (map None)",
+        "0x550a3a: literal 0x7008a8 -> 0x6f4188 (map None)",
+        "0x550a3e/0x571f80: adr r1, #0x14c vs r1, #0x148",
+        "0x550a5e: literal 0x7ab708 -> 0x7b5264 (map None)",
+        "0x550a7a: literal 0x7c5514 -> 0x7d1710 (map None)",
+        "0x550a96: literal 0x7ab708 -> 0x7b5264 (map None)",
+        "0x550a9c/0x571fde: mov.w r0, #0x264 vs r0, #0x26c",
+        "0x550aa2: literal 0x7bd02c -> 0x7c8b00 (map None)",
+        "0x550aa6: literal 0x7008a8 -> 0x6f4188 (map None)",
+        "0x550aaa/0x571fec: adr r1, #0xe0 vs r1, #0xdc",
+        "0x550abe: literal 0x7c551c -> 0x7d1718 (map None)",
+        "0x550ac2: literal 0x7c5514 -> 0x7d1710 (map None)",
+        "0x550ada: literal 0x7ab708 -> 0x7b5264 (map None)",
+        "0x550ae0/0x572022: mov.w r0, #0x264 vs r0, #0x26c",
+        "0x550ae6: literal 0x7bd02c -> 0x7c8b00 (map None)",
+        "0x550aea: literal 0x7008a8 -> 0x6f4188 (map None)",
+        "0x550aee/0x572030: adr r1, #0x9c vs r1, #0x98",
+        "0x550b0c: literal 0x7ab708 -> 0x7b5264 (map None)",
+        "0x550b12/0x572054: mov.w r0, #0x264 vs r0, #0x26c",
+        "0x550b18: literal 0x7bd02c -> 0x7c8b00 (map None)",
+        "0x550b1c: literal 0x7008a8 -> 0x6f4188 (map None)",
+        "0x550b34/0x572076: adr r1, #0xf0 vs r1, #0xf8",
+        "0x550b36/0x572078: adr r0, #0x54 vs r0, #0x50",
+        "0x550b44: literal 0x7ab708 -> 0x7b5264 (map None)",
+        "0x550b48: literal 0x7c5514 -> 0x7d1710 (map None)"
+      ]
+    },
+    {
+      "address": "0x00574b76",
+      "bytes": "38b504000d002000c0b262f79ffc1149ca682b00dbb206214b4302eb03010979c0b2884201d2002005e02900c9b22000c0b2fff7caff32bd",
+      "label": "stock dependency 005426ea -> 00574b76",
+      "ported_from": "0x00548326",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00576cd0",
+      "bytes": "38b50400a078212824d1217a2088c0b2fbf761f80500002803d1606863f748f9",
+      "label": "stock dependency 0054d8f4 -> 0055353c",
+      "ported_from": "0x0055353c",
+      "evidence": "single method (not-in-function), 12/12 insns"
+    },
+    {
+      "address": "0x00577130",
+      "bytes": "70b50500e879012818d1a8680088083080b268f707ff0400002c08d0a86802880832a96826003000c2f644fd09e07022291d95f8290000f0aafe32e0ac680020a86014f10900a979062909d1801c698a0170401c698a89b2090a0170401c0fe0698a0170401c698a89b2090a0170401ca98a0170401ca98a89b2090a0170401c142085f82200dff8cc090068817915f1180063f7fff823002288a97b286868f7c7fe70bd",
+      "label": "keyboard: continuing request sender including Read Blob offset",
+      "ported_from": "0x0054cf8c",
+      "evidence": "pattern 12 votes"
+    },
+    {
+      "address": "0x00577436",
+      "bytes": "80b5dff8241b827951f82210884701bd",
+      "label": "keyboard: ATT send request table dispatch",
+      "ported_from": "0x0054d292",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00577f60",
+      "bytes": "d8297200",
+      "label": "keyboard: ATT request table literal",
+      "ported_from": "0x0054ddbc",
+      "evidence": "literal loaded by 2.3 0x54d294 (mapped loaders agree)"
+    },
+    {
+      "address": "0x00581620",
+      "bytes": "00f748fd012000f784fd022014f734fc0400002c04d02100dff84c05fef68ff819f74dfd36f0ecf9",
+      "label": "RAM layout: boot enables the caches, then creates the heaps and the MPU regions",
+      "ported_from": "0x0055ed74",
+      "evidence": "func 0x55ed58->0x581604 equal"
+    },
+    {
+      "address": "0x00588014",
+      "bytes": "f8b506000f0015001c00002d01d0002c02d15ff0ff3017e0002028800020208039003000fff7d9fc002802d05ff0ff300ae039003000fff77afd288039003000fff7b2ff20800020f2bd",
+      "label": "stock dependency 005ab2f0 -> 00588014",
+      "ported_from": "0x005b1580",
+      "evidence": "manual: service_algo_process: same (pcm,bytes,&ssr,&angle) ABI; 2.5 adds null checks, -1 on failure"
+    },
+    {
+      "address": "0x0058ff28",
+      "bytes": "f8b50120dff8701708600020dff86c170860022038f775fb002802d05ff0ff3030e04ff47a7002900520039002a9022038f7f6fb002802d05ff0ff3022e0adf660fb80070ed5dff8380701904ff4cc700090dff83037dff89426dff894160320adf6f6fdadf64dfbc00703d4adf649fb400706d5dff810170a005ff04060acf68aff002005b000bd",
+      "label": "stock dependency 0055d4d6 -> 0058ff28",
+      "ported_from": "0x0056311a",
+      "evidence": "function map",
+      "differences": [
+        "0x563160: literal 0x7a4280 -> 0x7acbcc (map None)",
+        "0x563166/0x58ff74: mov.w r0, #0x148 vs r0, #0x198",
+        "0x56316c: literal 0x7b8db4 -> 0x7c4230 (map None)",
+        "0x563170: literal 0x7242b4 -> 0x71bf68 (map None)",
+        "0x563174: literal 0x7c001c -> 0x7cbc90 (map None)",
+        "0x56318e: literal 0x772270 -> 0x775480 (map None)"
+      ]
+    },
+    {
+      "address": "0x0058ffb0",
+      "bytes": "e0b50020dff8e81608600020dff8e4160860022038f77afb002824d0adf62dfb80070ed5dff8dc06019040f2a1100090dff8d436dff82c26dff82c160120adf6c3fdadf61afbc00703d4adf616fb400706d5dff8b8160a005ff08060acf657ff5ff0ff3000e000200ebd",
+      "label": "stock dependency 0055d55e -> 0058ffb0",
+      "ported_from": "0x005631a2",
+      "evidence": "function map",
+      "differences": [
+        "0x5631c6: literal 0x78ab0c -> 0x790e04 (map None)",
+        "0x5631cc/0x58ffda: movw r0, #0x151 vs r0, #0x1a1",
+        "0x5631d2: literal 0x7b8dc8 -> 0x7c4244 (map None)",
+        "0x5631d6: literal 0x7242b4 -> 0x71bf68 (map None)",
+        "0x5631da: literal 0x7c001c -> 0x7cbc90 (map None)",
+        "0x5631f4: literal 0x75a94c -> 0x75a6f4 (map None)"
+      ]
+    },
+    {
+      "address": "0x005aba96",
+      "bytes": "2de9f84306000f001500984615f10b0080b234f754fa0400002c1ed0e81c208014f1080052210170401c0770401c390089b2090a017010f10109adb22a00414648468ef684f80020009023000a22390089b23000c0b234f7fcfcbde8f183",
+      "label": "keyboard: Write Command request builder",
+      "ported_from": "0x00556c42",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x005abaf4",
+      "bytes": "00200de0514960220300dbb201eb43031a8230220300dbb201eb43018a82401c0100c9b20229eddb49490020c87447480a7b0273002202760020c8737047f8b505000c0017001e000e202ef716fa00282cd01021817005710022002313e05ff0010c1cfa02fc2900c9b211ea0c0f09d01900c9b2795c9c465ffa8cfc84448cf805105b1c521c1100c9b2082903da1900c9b20229e3db0799069ac47102814181067301002a48007b2ef7f5f9f1bd80b504202ef7e2f9002806d01121817001002348007b2ef7e7f9",
+      "label": "keyboard: scan state/parameters, bounded scan and message builder",
+      "ported_from": "0x00579bd4",
+      "evidence": "function map",
+      "differences": [
+        "0x579c8c: beq 0x579c9c->0x5abbbc (map None)"
+      ]
+    },
+    {
+      "address": "0x005abc40",
+      "bytes": "c86f072060720720",
+      "label": "keyboard: scan and DM control block addresses",
+      "ported_from": "0x00579d20",
+      "evidence": "literal loaded by 2.3 0x579bd8,0x579c02,0x579cb2 (mapped loaders agree)"
+    },
+    {
+      "address": "0x005b3e02",
+      "bytes": "44f741ff0298019c2418dff8f05940f67440070044f774ff0600f619",
+      "label": "RAM layout: EvenHub usage report takes the heap total from an immediate",
+      "ported_from": "0x0059e04e",
+      "evidence": "func 0x59e008->0x5b3dbc equal",
+      "differences": [
+        "0x59e058/0x5b3e0c: movs.w r5, #0x70800 vs ldr.w r5, [pc, #0x9f0]"
+      ]
+    },
+    {
+      "address": "0x005c7492",
+      "bytes": "78b587b004000d0016006846dff8501b1c2272f6aefb8df8094003960595dff8440c00680690684604f09cfc08b070bd",
+      "label": "Panel diagnostics: JBD PIO command writer; (opcode, aligned packed bytes, byte count)",
+      "ported_from": "0x005b208a",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x005c7502",
+      "bytes": "78b587b004000d0016006846dff8781b1c2272f676fb8df8094003960595dff8d40b00680690684604f016fc0028ffd108b070bd",
+      "label": "Panel diagnostics: JBD normal PIO reader; (opcode, aligned destination, byte count)",
+      "ported_from": "0x005b20fa",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x005c7536",
+      "bytes": "f0b587b004000d0016001f006846dff8b81b1c2272f65bfb01978df8094003960595dff89c0b00680690684604f0fafb0028ffd107b0f0bd",
+      "label": "Panel diagnostics: JBD addressed PIO reader; fourth arg address, OTP address<<8 includes dummy",
+      "ported_from": "0x005b212e",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x005c7ba6",
+      "bytes": "10b58ab00c980024b0f5207f02db40f27f200c900d98b0f5f07f02db40f2df100d9003a8dff8f4191c2272f618f8dff8a80400680890dff818050068099003a804f0a8f9002831d100200290002202a99720fff74bfc0443002c01d1002422e075f610fd80070ed5dff8a009019040f219200090dff8303bdff8ec24dff8ec14012075f6a6ff75f6fdfcc00703d475f6f9fc400706d5dff878190a005ff0806075f63af9012402207af628ff20000ab010bd",
+      "label": "Panel diagnostics: JBD full frame DMA then SYNC; six geometry args, registered buffer",
+      "ported_from": "0x005b279e",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x005c80f8",
+      "bytes": "04800720",
+      "label": "Panel diagnostics: JBD MSPI handle RAM slot = 20078004",
+      "ported_from": "0x005b2cf0",
+      "evidence": "literal loaded by 2.3 0x5b1ff6,0x5b2040,0x5b20a8,0x5b20e6,0x5b2118,0x5b2150,0x5b27d4,0x5b2c48,0x5b2c8a (mapped loaders agree)"
+    },
+    {
+      "address": "0x005c839c",
+      "bytes": "f8b50020039000200290a9f673f903aa02a9a9f693fbfff76bfe75f638f980070cd5dff81804019040f219300090dff810347d4a7d49032075f6d0fb75f627f9c00703d475f623f9400706d5dff8f4130a005ff0406074f664fd0120ecf668fcfff7fafd75f613f980070cd5dff8d803019040f21d300090dff8c4336a4a6b49032075f6abfb75f602f9c00703d475f6fef8400706d5dff8b4130a005ff0406074f63ffdfff795f875f6f1f880070cd5dff89c03019040f21f300090dff88033594a5a49032075f689fb75f6e0f8c00703d475f6dcf8400706d5dff878130a005ff0406074f61dfd0120ecf621fc4ff4f07001904ff4207000900023002200210020fff782fb0120ecf612fc029a03990020fff7d3fb05b000bd",
+      "label": "Panel diagnostics: JBD stock status recovery: power cycle, configure, refresh, calibrated brightness",
+      "ported_from": "0x005b2f94",
+      "evidence": "function map",
+      "differences": [
+        "0x5b2fbc/0x5c83c4: mov.w r0, #0x318 vs movw r0, #0x319",
+        "0x5b3006/0x5c840e: mov.w r0, #0x31c vs movw r0, #0x31d",
+        "0x5b304a/0x5c8452: movw r0, #0x31e vs r0, #0x31f"
+      ]
+    },
+    {
+      "address": "0x005cbc16",
+      "bytes": "f8b504000d001600002c01d0002d00d118e0182100222f00380070f658fae0682860207c2874606968610020687100206874ae712078e8716068a860207a2873607ae881f1bd",
+      "label": "Panel diagnostics: Common MSPI request to HAL PIO descriptor",
+      "ported_from": "0x005b97ae",
+      "evidence": "function map"
+    },
+    {
+      "address": "0x00607ad0",
+      "bytes": "70b505000e000122012195f83d00cff605fd022085f83f002800aaf79df940206df7acf928630f2070f73bff0400002c25d014f1080001210170401cab490a6812790270401c32790270401c72790270401c096889790170401cb1790170401cf1790170401c072214f1080115f12006300032f64ff82100280070f74afe70bd",
+      "label": "keyboard: master Pairing Request I/O capability hook and saved request",
+      "ported_from": "0x00600900",
+      "evidence": "pattern 5 votes"
+    },
+    {
+      "address": "0x00607dbc",
+      "bytes": "58050020",
+      "label": "keyboard: Pairing Request pSmpCfg literal",
+      "ported_from": "0x00600bec",
+      "evidence": "pattern 6 votes"
+    },
+    {
+      "address": "0x00608456",
+      "bytes": "f8b505000c0015f1270002210170401cae490a6812790270401c22790270401c62790270401c096889790170401ca1790170401ce1790170401ca44e6a460df101012800d6f8f0309847",
+      "label": "keyboard: Pairing Response I/O capability hook and local parameters",
+      "ported_from": "0x00601286",
+      "evidence": "unique exact byte match"
+    },
+    {
+      "address": "0x00608720",
+      "bytes": "58050020",
+      "label": "keyboard: Pairing Response pSmpCfg literal",
+      "ported_from": "0x00601550",
+      "evidence": "pattern 4 votes"
+    },
+    {
+      "address": "0x00613638",
+      "bytes": "7cb5164c21000022154d2e00300028f64dfd21002800e5f6d1fb",
+      "label": "RAM layout: EvenHub arena clear and TLSF creation share one base and one size",
+      "ported_from": "0x0060c3a0",
+      "evidence": "EvenHub heap init: memset(base,size) then TLSF create from literals 0x613698/0x613694 (manual)"
+    },
+    {
+      "address": "0x00613698",
+      "bytes": "e0c21d2078870720",
+      "label": "RAM layout: EvenHub arena base and TLSF pointer literals",
+      "ported_from": "0x0060c3fc",
+      "evidence": "EvenHub base literal and TLSF pointer literal (manual)"
+    },
+    {
+      "address": "0x006e76a4",
+      "bytes": "4b00000039366100",
+      "label": "RAM layout: EvenHub heap creation is a boot auto-init entry",
+      "ported_from": "0x006f4228",
+      "evidence": "auto-init entry {0x4b, 0x613639} (manual)"
+    },
+    {
+      "address": "0x007229d8",
+      "bytes": "00000000d5715700317157003171570031715700fd70570031715700fd70570031715700fd705700477357007b735700fd705700",
+      "label": "keyboard: ATT request table includes Read Blob (index 6)",
+      "ported_from": "0x00729f34",
+      "evidence": "pattern 7 votes"
+    },
+    {
+      "address": "0x00724a40",
+      "bytes": "fd735c00597d5c0025745c0059745c00f57f5c008d805c00597c5c00ad7f5c0029815c004d785c00a77b5c00597a5c0011855c00cd855c000000000000000000",
+      "label": "Panel diagnostics: JBD operations vtable for exact selected-backend guard",
+      "ported_from": "0x0072bd7c",
+      "evidence": "manual: JBD ops vtable: 10 of 14 entries map to the 2.3 entries via function map",
+      "differences": [
+        "0x72bd7c/0x724a40: subs r5, r6, #7 vs strb r5, [r7, #0xf]",
+        "0x72bd7e/0x724a42: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bd80/0x724a44: cmp r1, #0x4f vs ldrb r1, [r3, #0x15]",
+        "0x72bd82/0x724a46: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bd84/0x724a48: movs r0, #0x1d vs strb r5, [r4, #0x10]",
+        "0x72bd86/0x724a4a: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bd88/0x724a4c: movs r0, #0x51 vs strb r1, [r3, #0x11]",
+        "0x72bd8a/0x724a4e: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bd8c/0x724a50: cmp r3, #0xed vs ldrb r5, [r6, #0x1f]",
+        "0x72bd8e/0x724a52: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bd90/0x724a54: cmp r4, #0x85 vs strh r5, [r1, #4]",
+        "0x72bd92/0x724a56: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bd94/0x724a58: cmp r0, #0x51 vs ldrb r1, [r3, #0x11]",
+        "0x72bd96/0x724a5a: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bd98/0x724a5c: cmp r3, #0xa5 vs ldrb r5, [r5, #0x1e]",
+        "0x72bd9a/0x724a5e: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bd9c/0x724a60: cmp r5, #0x21 vs strh r1, [r5, #8]",
+        "0x72bd9e/0x724a62: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bda0/0x724a64: movs r4, #0x45 vs ldrb r5, [r1, #1]",
+        "0x72bda2/0x724a66: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bda4/0x724a68: movs r7, #0x9f vs ldrb r7, [r4, #0xe]",
+        "0x72bda6/0x724a6a: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bda8/0x724a6c: movs r6, #0x51 vs ldrb r1, [r3, #9]",
+        "0x72bdaa/0x724a6e: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bdac/0x724a70: adds r1, #9 vs strh r1, [r2, #0x28]",
+        "0x72bdae/0x724a72: lsls r3, r3, #1 vs r4, r3, #1",
+        "0x72bdb0/0x724a74: adds r1, #0xc5 vs strh r5, [r1, #0x2e]",
+        "0x72bdb2/0x724a76: lsls r3, r3, #1 vs r4, r3, #1"
+      ]
+    },
+    {
+      "address": "0x00798520",
+      "bytes": "8303e8ffa8100700187d0020e4582500e0f2102000000000",
+      "label": "RAM layout: startup zero-init covers 2010f2e0 + 2558e4, the arenas and the gap",
+      "ported_from": "0x007914f0",
+      "evidence": "startup zero-init entry: 0x2010f2e0 + 0x2558e4 covers the arenas and the gap (manual)"
+    },
+    {
+      "address": "0x007a8a48",
+      "bytes": "00000000000000000100000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000010000000000000001000000000000000000000001000000000000000100000000000000010000000000000000000000",
+      "label": "Panel diagnostics: JBD command/data/read/addressed-read request templates",
+      "ported_from": "0x007a071c",
+      "evidence": "unique exact byte match"
+    },
+    {
+      "address": "0x007b44b4",
+      "bytes": "06000000e0f2102000010100dfc21d20000000000100000007000000c4f5352000010100c3f935200000000001000000",
+      "label": "RAM layout: MPU regions 6 (exactly the stock LVGL arena) and 7",
+      "ported_from": "0x007aa9e8",
+      "evidence": "pattern 12 votes"
+    },
+    {
+      "address": "0x007b464c",
+      "bytes": "b80b0000030710030100000000fa000000fa000002000000",
+      "label": "keyboard: unchanged SMP config including NoInputNoOutput",
+      "ported_from": "0x007aab68",
+      "evidence": "unique exact byte match"
+    },
+    {
+      "address": "0x007c8670",
+      "bytes": "000000000c0018000000580205000000",
+      "label": "fast profile layout",
+      "ported_from": "0x007bcb9c",
+      "evidence": "unique exact byte match"
+    },
+    {
+      "address": "0x007ce40c",
+      "bytes": "000100010000000100000000",
+      "label": "RAM layout: MPU attribute 0 = normal memory, outer and inner non-cacheable",
+      "ported_from": "0x007c24d8",
+      "evidence": "unique exact byte match"
+    },
+    {
+      "address": "0x007d1340",
+      "bytes": "090001000000",
+      "label": "keyboard: unchanged application security flags/key distribution",
+      "ported_from": "0x007c5184",
+      "evidence": "pattern 11 votes"
+    }
+  ],
+  "patch_sites": [
+    {
+      "address": "0x004d7918",
+      "old": "02f029fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x004d7968",
+      "old": "02f001fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x00607b0e",
+      "old": "0a681279",
+      "write_size": 4
+    },
+    {
+      "address": "0x00608468",
+      "old": "0a681279",
+      "write_size": 4
+    },
+    {
+      "address": "0x004d9134",
+      "old": "38b584b0",
+      "write_size": 4
+    },
+    {
+      "address": "0x004f2790",
+      "old": "38b584b0",
+      "write_size": 4
+    },
+    {
+      "address": "0x004e9a02",
+      "old": "15e0",
+      "write_size": 2
+    },
+    {
+      "address": "0x004e99fc",
+      "old": "fef788ff",
+      "write_size": 4
+    },
+    {
+      "address": "0x004e9a18",
+      "old": "fef7e8fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x004e9a2a",
+      "old": "fef7e7fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x004d9ad8",
+      "old": "3b6e4e00",
+      "write_size": 4
+    },
+    {
+      "address": "0x004672de",
+      "old": "fff717f8",
+      "write_size": 4
+    },
+    {
+      "address": "0x0046743a",
+      "old": "fef769ff",
+      "write_size": 4
+    },
+    {
+      "address": "0x004694a8",
+      "old": "fcf732ff",
+      "write_size": 4
+    },
+    {
+      "address": "0x004e6ea0",
+      "old": "faf70efe",
+      "write_size": 4
+    },
+    {
+      "address": "0x004e8090",
+      "old": "f9f716fd",
+      "write_size": 4
+    },
+    {
+      "address": "0x004dfac0",
+      "old": "7c205070",
+      "write_size": 2
+    },
+    {
+      "address": "0x007c8674",
+      "old": "0c0018000000580205000000",
+      "write_size": 4
+    },
+    {
+      "address": "0x00472f92",
+      "old": "05000e00",
+      "write_size": 2
+    },
+    {
+      "address": "0x00473404",
+      "old": "fff718fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x0049b0e0",
+      "old": "5ff43432",
+      "write_size": 4
+    },
+    {
+      "address": "0x0049b0ee",
+      "old": "5ff44d22",
+      "write_size": 4
+    },
+    {
+      "address": "0x00613698",
+      "old": "e0c21d20",
+      "write_size": 4
+    },
+    {
+      "address": "0x00613694",
+      "old": "00b80b00",
+      "write_size": 4
+    },
+    {
+      "address": "0x005b4800",
+      "old": "00b80b00",
+      "write_size": 4
+    },
+    {
+      "address": "0x007b44c0",
+      "old": "dfc21d20",
+      "write_size": 4
+    },
+    {
+      "address": "0x004b68d2",
+      "old": "ccf7edfa",
+      "write_size": 4
+    },
+    {
+      "address": "0x004b5fa4",
+      "old": "f0f79afb",
+      "write_size": 4
+    },
+    {
+      "address": "0x0046816a",
+      "old": "02f098fd",
+      "write_size": 4
+    },
+    {
+      "address": "0x0046822a",
+      "old": "02f038fd",
+      "write_size": 4
+    },
+    {
+      "address": "0x004680f6",
+      "old": "08f0c0fc",
+      "write_size": 4
+    },
+    {
+      "address": "0x004448a8",
+      "old": "18f0f1ff",
+      "write_size": 4
+    },
+    {
+      "address": "0x0044495e",
+      "old": "fff7e0fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x0044498a",
+      "old": "20f056f9",
+      "write_size": 4
+    },
+    {
+      "address": "0x00444cf6",
+      "old": "1ff0a0ff",
+      "write_size": 4
+    },
+    {
+      "address": "0x004ae098",
+      "old": "2de9f847",
+      "write_size": 4
+    },
+    {
+      "address": "0x0047fff6",
+      "old": "f2f78ff8",
+      "write_size": 4
+    },
+    {
+      "address": "0x0048013a",
+      "old": "f1f7edff",
+      "write_size": 4
+    },
+    {
+      "address": "0x004b9f28",
+      "old": "daf77fff",
+      "write_size": 4
+    },
+    {
+      "address": "0x004b9f86",
+      "old": "daf750ff",
+      "write_size": 4
+    },
+    {
+      "address": "0x004c6d52",
+      "old": "97f04bf9",
+      "write_size": 4
+    },
+    {
+      "address": "0x004c674e",
+      "old": "fff7c9fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x004c4c2a",
+      "old": "00210170",
+      "write_size": 4
+    }
+  ],
+  "retired": [
+    {
+      "old": "0x0045f01a",
+      "reason": "Mode call deleted in 2.3.0; idle forwarding shares 0x467cf4 gate hook."
+    },
+    {
+      "old": "0x0045e6e8",
+      "reason": "Removed idle-mode dependency."
+    },
+    {
+      "old": "0x004448e0",
+      "reason": "Faceclaw/38: the idle policy's busy check is no longer read; head-tilt records are forwarded from the UI dispatcher hook, which gates on the head-up switch only."
+    },
+    {
+      "old": "0x0048c1e8",
+      "reason": "Faceclaw/40: no CFW allocation uses the generic heap coordinator; message and zlib buffers moved from the LVGL arena to the EvenHub heap. The stock bytes stay guarded because the debug overlay still interprets descriptors this code maintains."
+    },
+    {
+      "old": "0x0048c306",
+      "reason": "Faceclaw/40: no CFW allocation uses the generic heap coordinator; message and zlib buffers moved from the LVGL arena to the EvenHub heap. The stock bytes stay guarded because the debug overlay still interprets descriptors this code maintains."
+    },
+    {
+      "old": "0x005dbf9a",
+      "reason": "stock zlib 1.1.4 inflate is not in 2.5.0.14; the CFW carries zlib 1.3.1 inflate (zlib_inflate.c)."
+    },
+    {
+      "old": "0x005dbfd6",
+      "reason": "stock zlib 1.1.4 inflate is not in 2.5.0.14; the CFW carries zlib 1.3.1 inflate (zlib_inflate.c)."
+    },
+    {
+      "old": "0x005dc0a4",
+      "reason": "stock zlib 1.1.4 inflate is not in 2.5.0.14; the CFW carries zlib 1.3.1 inflate (zlib_inflate.c)."
+    },
+    {
+      "old": "0x007c5ee4",
+      "reason": "stock zlib 1.1.4 inflate is not in 2.5.0.14; the CFW carries zlib 1.3.1 inflate (zlib_inflate.c)."
+    },
+    {
+      "old": "0x00509fcc",
+      "reason": "2.3.0.24 TLSF-tail scan false positive; 2.5.0.14 has its own reviewed list (patch_compress.TAIL_REF_FALSE_POSITIVES)."
+    }
+  ],
+  "assembly_targets": {
+    "gesture_press": {
+      "stock_helper": "0x00444123",
+      "suppress_result": 1
+    },
+    "gesture_release": {
+      "resume": "0x00445167",
+      "stock_getter": "0x00464c3b"
+    },
+    "gesture_short_long": {
+      "resume": "0x00445167",
+      "stock_getter": "0x00464c3b"
+    },
+    "headup_gate": {
+      "stock_gate": "0x00470a7b",
+      "message_slot": "[sp,#0x1c] after the shim push"
+    },
+    "faceclaw_evenai_display_entry": {
+      "resume": "0x004ae09d",
+      "replayed": "push.w {r3-r10,lr}"
+    },
+    "faceclaw_ring_receive": {
+      "resume": "0x004f2795",
+      "replayed": "push {r3,r4,r5,lr}; sub sp,#16"
+    },
+    "keyboard_dispatch_entry": {
+      "resume": "0x004d9139",
+      "replayed": "push {r3-r5,lr}; sub sp,#16"
+    }
+  },
+  "previous_patch_sites": [
+    {
+      "address": "0x004caa60",
+      "old": "0ef009fa",
+      "write_size": 4
+    },
+    {
+      "address": "0x004caab0",
+      "old": "0ef0e1f9",
+      "write_size": 4
+    },
+    {
+      "address": "0x0060093e",
+      "old": "0a681279",
+      "write_size": 4
+    },
+    {
+      "address": "0x00601298",
+      "old": "0a681279",
+      "write_size": 4
+    },
+    {
+      "address": "0x004cc1ec",
+      "old": "38b584b0",
+      "write_size": 4
+    },
+    {
+      "address": "0x0047911a",
+      "old": "38b584b0",
+      "write_size": 4
+    },
+    {
+      "address": "0x004d8cde",
+      "old": "15e0",
+      "write_size": 2
+    },
+    {
+      "address": "0x004d8cd8",
+      "old": "fef788ff",
+      "write_size": 4
+    },
+    {
+      "address": "0x004d8cf4",
+      "old": "fef7e8fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x004d8d06",
+      "old": "fef7e7fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x004ccb58",
+      "old": "39694d00",
+      "write_size": 4
+    },
+    {
+      "address": "0x00466ede",
+      "old": "fff717f8",
+      "write_size": 4
+    },
+    {
+      "address": "0x0046703a",
+      "old": "fef769ff",
+      "write_size": 4
+    },
+    {
+      "address": "0x00468e70",
+      "old": "fdf74ef8",
+      "write_size": 4
+    },
+    {
+      "address": "0x004d6994",
+      "old": "f8f76cfd",
+      "write_size": 4
+    },
+    {
+      "address": "0x004c9b3c",
+      "old": "7c205070",
+      "write_size": 2
+    },
+    {
+      "address": "0x007bcba0",
+      "old": "0c0018000000580205000000",
+      "write_size": 4
+    },
+    {
+      "address": "0x0047bdb4",
+      "old": "05000f00f9f722fb",
+      "write_size": 2
+    },
+    {
+      "address": "0x0047c1e4",
+      "old": "fff754fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x0048dae8",
+      "old": "5ff43432",
+      "write_size": 4
+    },
+    {
+      "address": "0x0048daf6",
+      "old": "5ff44d22",
+      "write_size": 4
+    },
+    {
+      "address": "0x0060c3fc",
+      "old": "9c212020",
+      "write_size": 4
+    },
+    {
+      "address": "0x0060c3a2",
+      "old": "5ff4e121",
+      "write_size": 4
+    },
+    {
+      "address": "0x0060c3b2",
+      "old": "5ff4e121",
+      "write_size": 4
+    },
+    {
+      "address": "0x0059e058",
+      "old": "5ff4e125",
+      "write_size": 4
+    },
+    {
+      "address": "0x007aa9f4",
+      "old": "9b212020",
+      "write_size": 4
+    },
+    {
+      "address": "0x004aa8dc",
+      "old": "d4f712fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x004a9fdc",
+      "old": "f5f7e2f8",
+      "write_size": 4
+    },
+    {
+      "address": "0x00467d68",
+      "old": "02f083fc",
+      "write_size": 4
+    },
+    {
+      "address": "0x00467e28",
+      "old": "02f023fc",
+      "write_size": 4
+    },
+    {
+      "address": "0x00467cf4",
+      "old": "07f085fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x0044484a",
+      "old": "19f03efb",
+      "write_size": 4
+    },
+    {
+      "address": "0x00444940",
+      "old": "1ff071ff",
+      "write_size": 4
+    },
+    {
+      "address": "0x0044499c",
+      "old": "1ff043ff",
+      "write_size": 4
+    },
+    {
+      "address": "0x00444d08",
+      "old": "1ff08dfd",
+      "write_size": 4
+    },
+    {
+      "address": "0x004f9196",
+      "old": "7fb50600",
+      "write_size": 4
+    },
+    {
+      "address": "0x0047a78e",
+      "old": "f6f787f9",
+      "write_size": 4
+    },
+    {
+      "address": "0x0047a8ca",
+      "old": "f6f7e9f8",
+      "write_size": 4
+    },
+    {
+      "address": "0x004ade92",
+      "old": "d9f7d0fd",
+      "write_size": 4
+    },
+    {
+      "address": "0x004adef6",
+      "old": "d9f79efd",
+      "write_size": 4
+    },
+    {
+      "address": "0x004b96d2",
+      "old": "67f02dff",
+      "write_size": 4
+    },
+    {
+      "address": "0x004b90ce",
+      "old": "fff7c9fb",
+      "write_size": 4
+    },
+    {
+      "address": "0x004b75be",
+      "old": "00210170",
+      "write_size": 4
+    }
+  ],
+  "keyboard_review": {
+    "evidence": "docs/keyboard-abi.md (2.3.0.24); 2.5.0.14 addresses ported by function match, guards below",
+    "scope": "Experimental keyboard bridge, dormant before private settings commands; five reviewed 4-byte hooks, no boot or capacity changes",
+    "date": "2026-12-14",
+    "hardware_tested": false
+  },
+  "ram_layout_review": {
+    "evidence": "patches/ram_layout.h, patches/patch_compress.py (RAM LAYOUT)",
+    "scope": "Boot-time change: LVGL arena 0xcd000 -> 0x86000, EvenHub arena base 0x201dc2e0 -> 0x2020bae0 and size 0xbb800 -> 0x8c000 (two size literals), MPU region 6 limit 0x201dc2df -> 0x201952df, primary TLSF 0x2d000 -> 0x2cc00. Fixed CFW screen buffer and resource cache occupy the gap. No stock pc-relative literal load points into the gap or the reserved tail other than the three arena bases.",
+    "date": "2026-12-14",
+    "hardware_tested": false
+  }
+}

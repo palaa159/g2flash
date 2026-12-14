@@ -17,11 +17,11 @@ and its Renode build are found:
 
     cd ../g2-firmware-emulator
     .venv/bin/python ../g2flash/patches/host/emulator_boot_check.py \\
-        ../g2flash/g2_2.3.0.24_cfw.bin generated/validation/boot-check-1
+        ../g2flash/g2_2.5.0.14_cfw.bin generated/validation/boot-check-1
 
 The output directory must not exist. It receives report.json, the firmware's
 UART log, the Renode transcript and a dump of RAM. Pass --stock-heaps to check
-an image built before the layout change (LVGL 0xcd000, EvenHub 0x70800) as a
+an image built before the layout change (LVGL 0xcd000, EvenHub 0xbb800 on 2.5.0.14) as a
 control. Exit status is 0 only if every check passes.
 """
 import argparse

@@ -1,4 +1,4 @@
-"""Fail closed if a stock dependency or patch footprint escapes the 2.3.0 audit.
+"""Fail closed if a stock dependency or patch footprint escapes the 2.5.0 audit.
 
 The JSON is reviewed evidence, not an automatically discovered offset map.
 Generation intentionally never updates it. Run after editing C sources to catch
@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 PATCHES = Path(__file__).resolve().parent
-AUDIT = PATCHES / 'stock_abi_230.json'
+AUDIT = PATCHES / 'stock_abi_250.json'
 
 
 def source_literals(directory=PATCHES):
@@ -33,9 +33,9 @@ def source_literals(directory=PATCHES):
 def validate_stock(img):
     audit = json.loads(AUDIT.read_text())
     if hashlib.sha256(img).hexdigest() != audit['base_sha256']:
-        raise ValueError('stock ABI audit requires the exact G2 2.3.0.24 donor')
+        raise ValueError('stock ABI audit requires the exact G2 2.5.0.14 donor')
     if source_literals() != audit['source_literals']:
-        raise ValueError('firmware address inventory changed: review stock_abi_230.json before building')
+        raise ValueError('firmware address inventory changed: review stock_abi_250.json before building')
     delta = int(audit['file_delta'], 16)
     for guard in audit['guards']:
         off = int(guard['address'], 16) - delta
@@ -62,4 +62,4 @@ def validate_footprint(img, in_place, audit):
     if any(a[1] > b[0] for a, b in zip(spans, spans[1:])):
         raise ValueError('overlapping live firmware patches')
     if actual != audit['patch_sites']:
-        raise ValueError('live patch footprint changed: review stock_abi_230.json before building')
+        raise ValueError('live patch footprint changed: review stock_abi_250.json before building')

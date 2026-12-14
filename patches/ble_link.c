@@ -4,9 +4,9 @@
  * ble_link.c -- "already fast" test for the forced fast connection profile.
  *
  * patch_compress.py rewrites the stock fast profile to min = max = 7.5 ms and
- * forces every connection-parameter request in _connectParamReq_impl (2.3.0.24
- * 0x47bdb0) to fast (0xa3). Before it sends anything, the fast branch asks the
- * stock link classifier (0x47b890, `bl` at 0x47c1e4) whether the LIVE link is
+ * forces every connection-parameter request in _connectParamReq_impl (2.5.0.14
+ * 0x472f8c) to fast (0xa3). Before it sends anything, the fast branch asks the
+ * stock link classifier (0x472a38, `bl` at 0x473404) whether the LIVE link is
  * already fast: stock answers 0xa3 when the connection record's interval
  * (+0x18, 1.25 ms units) is below 25 (31.25 ms) and its latency (+0x1a) equals
  * the fast profile's (0), and a 0xa3 verdict ends the request without sending
@@ -31,8 +31,8 @@
 #define BLE_CONN_LATENCY           0x1au   /* connection record: peripheral latency */
 #define BLE_FAST_ENOUGH_INTERVAL   9u      /* 9 x 1.25 ms = 11.25 ms */
 
-/* Replaces `bl 0x47b890` at 0x47c1e4; r0 is the connection record the stock
- * branch loads from 0x200775f8. Returns 0xa3 ("already fast": no request) or
+/* Replaces `bl 0x472a38` at 0x473404; r0 is the connection record the stock
+ * branch loads from 0x20077d2c. Returns 0xa3 ("already fast": no request) or
  * 0xa4 (send the fast profile). Stock dereferences the record unconditionally;
  * a missing record is treated as "nothing to request". */
 __attribute__((used, noinline)) uint32_t ble_classify_link(const uint8_t *conn) {

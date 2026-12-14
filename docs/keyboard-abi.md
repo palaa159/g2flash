@@ -6,7 +6,7 @@ Runtime code address minus `0x379bf5` is the donor file offset. Callable address
 in C have bit zero set for Thumb. The tables below use even code addresses.
 
 These are static disassembly findings, not a hardware verification. Byte ranges
-are pinned in `patches/stock_abi_230.json` with labels beginning `keyboard:`.
+are pinned in `patches/stock_abi_250.json` with labels beginning `keyboard:`.
 `audit_stock.py` checks the donor hash, every guard, the executable source address
 inventory, and the ordered live patch footprint. Do not infer these addresses
 for another firmware version.
