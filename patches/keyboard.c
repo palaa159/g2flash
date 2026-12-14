@@ -5,28 +5,28 @@
 _Static_assert(sizeof(kb_hdr)==4 && sizeof(kb_att)==16, "Cordio event ABI");
 _Static_assert(offsetof(kb_advert,addr)==12, "Cordio advertising ABI");
 
-/* Exact 2.3.0.24 Cordio ABI. Guarded in stock_abi_230.json; evidence and donor
+/* Exact 2.5.0.14 Cordio ABI. Guarded in stock_abi_250.json; evidence and donor
  * layouts are recorded in docs/keyboard-abi.md. No stack/controller limits,
  * global pairing configuration, ring singleton, or boot initialization changes. */
-#define KB_ALLOC_MSG ((void *(*)(uint16_t))0x004d8e77u)
-#define KB_SEND_MSG ((void (*)(uint8_t,void *))0x004d8e93u)
-#define KB_APP_HANDLER (*(volatile uint8_t *)(0x20073e64u+0x56u))
-#define KB_APP_CONN ((uint8_t *)0x20073908u)
-#define KB_CCB ((volatile uint8_t *)0x20073c30u)
-#define KB_SCAN_STATE (*(volatile uint8_t *)(0x200769b4u+0x18u))
-#define KB_DB_FIND ((void *(*)(uint8_t,const uint8_t *))0x004843a9u)
-#define KB_DB_COUNT ((uint8_t (*)(uint8_t))0x00483c2du)
-#define KB_APP_OPEN ((uint8_t (*)(uint8_t,uint8_t,const uint8_t *,void *))0x0051d249u)
-#define KB_DM_CLOSE ((void (*)(uint8_t,uint8_t,uint8_t))0x004ce3f5u)
-#define KB_SEC_START ((void (*)(uint8_t,uint8_t,void *))0x0051c7e5u)
-#define KB_AUTH_RSP ((void (*)(uint8_t,uint8_t,const uint8_t *))0x004e6685u)
-#define KB_COMPARE_RSP ((void (*)(uint8_t,uint8_t))0x00550239u)
-#define KB_SCAN_START ((void (*)(uint8_t,uint8_t,const uint8_t *,uint8_t,uint16_t,uint16_t))0x00579c13u)
-#define KB_MASTER_DM ((void (*)(void *))0x0051d0c3u)
-#define KB_MASTER_SEC ((void (*)(void *))0x0051d163u)
-#define KB_ATT_ALLOC ((uint8_t *(*)(uint16_t))0x004c9fcdu)
-#define KB_ATT_REQUEST ((void (*)(uint8_t,uint16_t,uint8_t,void *,uint8_t))0x004ca561u)
-#define KB_ATT_CONFIRM ((void (*)(uint8_t))0x004ca759u)
+#define KB_ALLOC_MSG ((void *(*)(uint16_t))0x004d9f6fu)
+#define KB_SEND_MSG ((void (*)(uint8_t,void *))0x004d9f8bu)
+#define KB_APP_HANDLER (*(volatile uint8_t *)(0x200759acu+0x56u))
+#define KB_APP_CONN ((uint8_t *)0x20073880u)
+#define KB_CCB ((volatile uint8_t *)0x20073c6cu)
+#define KB_SCAN_STATE (*(volatile uint8_t *)(0x20076fc8u+0x18u))
+#define KB_DB_FIND ((void *(*)(uint8_t,const uint8_t *))0x0048835du)
+#define KB_DB_COUNT ((uint8_t (*)(uint8_t))0x00487be1u)
+#define KB_APP_OPEN ((uint8_t (*)(uint8_t,uint8_t,const uint8_t *,void *))0x00559cd5u)
+#define KB_DM_CLOSE ((void (*)(uint8_t,uint8_t,uint8_t))0x004d6f29u)
+#define KB_SEC_START ((void (*)(uint8_t,uint8_t,void *))0x00559271u)
+#define KB_AUTH_RSP ((void (*)(uint8_t,uint8_t,const uint8_t *))0x004fd7d9u)
+#define KB_COMPARE_RSP ((void (*)(uint8_t,uint8_t))0x00571765u)
+#define KB_SCAN_START ((void (*)(uint8_t,uint8_t,const uint8_t *,uint8_t,uint16_t,uint16_t))0x005abb33u)
+#define KB_MASTER_DM ((void (*)(void *))0x00559b4fu)
+#define KB_MASTER_SEC ((void (*)(void *))0x00559befu)
+#define KB_ATT_ALLOC ((uint8_t *(*)(uint16_t))0x004dff55u)
+#define KB_ATT_REQUEST ((void (*)(uint8_t,uint16_t,uint8_t,void *,uint8_t))0x004e04e9u)
+#define KB_ATT_CONFIRM ((void (*)(uint8_t))0x004e06e1u)
 
 static uint32_t kb_now(void) { return FW_MS_TICK; }
 static void kb_kick(kb_state *s) {
@@ -197,8 +197,8 @@ __attribute__((naked)) void keyboard_dispatch_entry(void) {
         "bne 1f\n"
         "push {r3-r5,lr}\n"
         "sub sp,#16\n"
-        "movw r12,#0xc1f1\n"
-        "movt r12,#0x004c\n"
+        "movw r12,#0x9139\n" /* 0x004d9139: dispatcher body after the prologue | Thumb */
+        "movt r12,#0x004d\n"
         "bx r12\n"
         "1: bx lr\n"
     );

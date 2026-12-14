@@ -24,7 +24,7 @@ typedef struct {
 } cfw_cached_image;
 
 
-/* Stock LVGL font ABI (firmware 2.3.0.24, Thumb entry points). After building
+/* Stock LVGL font ABI (firmware 2.5.0.14, Thumb entry points). After building
  * the background chain, the font manager dereferences its private 12-byte
  * wrapper and publishes the live 20 px lv_font_t root in this SRAM slot.
  * Using lv_font_get_glyph_dsc with letter_next preserves each font's stock
@@ -34,10 +34,10 @@ typedef int (*cfw_font_dsc_fn)(const void *font, void *dsc,
 typedef const uint8_t *(*cfw_font_bitmap_fn)(void *dsc, void *draw_buf);
 typedef void (*cfw_font_release_fn)(void *dsc);
 
-#define CFW_FONT_GET_DSC ((cfw_font_dsc_fn)0x004ea369U)
-#define CFW_FONT_GET_BITMAP ((cfw_font_bitmap_fn)0x004ea2bbU)
-#define CFW_FONT_RELEASE ((cfw_font_release_fn)0x004ea30dU)
-#define CFW_FONT20_ROOT (*(const uint8_t * volatile *)0x20077a54U)
+#define CFW_FONT_GET_DSC ((cfw_font_dsc_fn)0x0050d4a5U)
+#define CFW_FONT_GET_BITMAP ((cfw_font_bitmap_fn)0x0050d3f7U)
+#define CFW_FONT_RELEASE ((cfw_font_release_fn)0x0050d449U)
+#define CFW_FONT20_ROOT (*(const uint8_t * volatile *)0x2007821cU)
 
 /* The stock build uses the embedded ARM short-enum ABI. Keep this opaque so
  * our compiler's enum-size flags cannot silently change the layout.

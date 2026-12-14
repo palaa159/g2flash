@@ -4,7 +4,7 @@
  * startup page, from whatever display state they were in, and ACK.
  *
  * The phone used to do this with a stock sid-0xe0 Cmd=0 CreateStartUpPage, which
- * the stock parser (evenhub_data_parser, 0x4f01a4) only answers when it actually
+ * the stock parser (evenhub_data_parser, 0x513608) only answers when it actually
  * starts a page. On the master lens it branches three ways:
  *   - EvenHub not running: REQUEST_DISPLAY_START_UP(0xe0, pb); the EvenHub UI
  *     replies after creating the page.
@@ -23,12 +23,12 @@
  * The stock reply, when there is one, carries magic 99. Faceclaw allocates
  * magics from 100..255 and ignores replies outside that range. */
 #define EVENHUB_ENTER_APP_ID 0xe0u
-#define EVENHUB_ENTER_SIDE ((uint32_t (*)(void))0x00465d4du) /* FUN_00465d4c: 1=right (master), 2=left */
-/* FUN_00465f10 SendUserDataToThreadPool(app_id, data, len, event): copies data,
+#define EVENHUB_ENTER_SIDE ((uint32_t (*)(void))0x0046614du) /* FUN_0046614c: 1=right (master), 2=left */
+/* FUN_00466310 SendUserDataToThreadPool(app_id, data, len, event): copies data,
  * then a worker calls the app's common_data_handler(event, copy, len). Event 0
  * is data from the phone, which evenhub_common_data_handler passes to the parser. */
 #define EVENHUB_ENTER_SUBMIT \
-    ((int (*)(uint32_t, const uint8_t *, uint32_t, uint16_t))0x00465f11u)
+    ((int (*)(uint32_t, const uint8_t *, uint32_t, uint16_t))0x00466311u)
 
 /* EvenHub{Cmd=0, MagicRandom=99, CreateMessage{ContainerTotalNum=1,
  * TextObject{x=0, y=0, w=576, h=288, ContainerID=1, ContainerName="dashboard",
@@ -67,8 +67,8 @@ int evenhub_enter_control(const uint8_t *src, uint32_t len) {
  * has run. Queued separately, the two could run out of order: the stock thread
  * pool has eight workers on one queue (openCFW worker_thread.c). So one pool
  * job runs both, in order, through the dispatcher every pool job uses
- * (0x44407c: the registry row's data handler(event, data, len); stock
- * SendUserDataToThreadPool queues 0x465eb4, which calls it, then frees the
+ * (0x443a1c: the registry row's data handler(event, data, len); stock
+ * SendUserDataToThreadPool queues 0x4662b4, which calls it, then frees the
  * copy). Each handler gets a copy on the worker's stack, as stock hands it a
  * heap copy, so it may write to its input. Event 0 is data from the phone.
  *
@@ -77,13 +77,13 @@ int evenhub_enter_control(const uint8_t *src, uint32_t len) {
 #define SESSION_START_MODE 34u
 #define SESSION_START_DASHBOARD_APP_ID 0x01u
 #define SESSION_START_EVENT_FROM_PHONE 0u
-/* FUN_004a8d98 thread_pool submit(fn, a, b, c, event): queues {fn, a, event, b, c};
+/* FUN_004b4d5c thread_pool submit(fn, a, b, c, event): queues {fn, a, event, b, c};
  * a worker calls fn(a, b, c, event). 0 when queued (3 s timeout). */
 #define SESSION_START_POOL_SUBMIT \
-    ((int (*)(void (*)(uint32_t, uint32_t, uint32_t, uint32_t), uint32_t, uint32_t, uint32_t, uint32_t))0x004a8d99u)
-/* FUN_0044407c: find app_id's UI registry row and call its data handler(event, data, len). */
+    ((int (*)(void (*)(uint32_t, uint32_t, uint32_t, uint32_t), uint32_t, uint32_t, uint32_t, uint32_t))0x004b4d5du)
+/* FUN_00443a1c: find app_id's UI registry row and call its data handler(event, data, len). */
 #define SESSION_START_DISPATCH \
-    ((void (*)(uint32_t, uint8_t *, uint32_t, uint32_t))0x0044407du)
+    ((void (*)(uint32_t, uint8_t *, uint32_t, uint32_t))0x00443a1du)
 
 /* DashboardDataPackage{1: 2, magic: 98, 4: {3: {2: {2: {1: 0, 2: 0}}}}}: the
  * phone's BleProtocol PRELUDE_F5872_PAYLOAD apart from the magic. */

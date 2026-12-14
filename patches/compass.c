@@ -2,13 +2,13 @@
 #include "cfw_context.h"
 #include "protobuf.h"
 
-/* 2.3.0.24: capture the GAF output before DRV_IMUDataParserCallback clears it.
+/* 2.5.0.14: capture the GAF output before DRV_IMUDataParserCallback clears it.
  * The stock parser can select GRV, GMRV, or RV into the same quaternion slot.
  * Keep a timestamp-keyed sidecar for each of its 20 records; sampling and report
  * selection both run on the sensor-hub task. Never infer the source later from
  * a global that may already describe a newer sample.
  *
- * Replace the heading-report call at 0x4b90ce, preserving its stock UI event,
+ * Replace the heading-report call at 0x4c674e, preserving its stock UI event,
  * and send one sid-8 command-15 notification directly. This replaces the old
  * CFW global-display forwarding hook (it must not also emit a second heading).
  * Stock Navigation remains untouched. The sender copies its stack payload.
@@ -25,21 +25,21 @@
  * Magnetic flags otherwise carry the driver's last known values.
  */
 #ifndef COMPASS_HOST_TEST
-#define COMPASS_DECODE ((int (*)(void *, const void *, const void *, uint8_t *))0x00521531U)
-#define COMPASS_STOCK_EVENT ((int (*)(uint32_t, int32_t))0x004b8865U)
-/* Thread_MsgPbNotifyByBle, as called by stock navigation at 0x59f58c.
- * MsgPbTxByBle (0x47ef04, used by ALS replies) gives the wrong frame flag. */
-#define COMPASS_SEND ((int (*)(int, int, const uint8_t *, unsigned))0x0047f025U)
-#define COMPASS_SIDE ((int (*)(void))0x00465d4dU)
-#define COMPASS_RING ((volatile uint8_t *)0x20066650U)
-#define COMPASS_MAG_SEEN (*(volatile uint8_t *)0x20078473U)
-#define COMPASS_ACCURACY (*(volatile uint8_t *)0x20078475U)
-#define COMPASS_ANOMALIES (*(volatile uint8_t *)0x20078474U)
+#define COMPASS_DECODE ((int (*)(void *, const void *, const void *, uint8_t *))0x0055dfedU)
+#define COMPASS_STOCK_EVENT ((int (*)(uint32_t, int32_t))0x004c5ee5U)
+/* Thread_MsgPbNotifyByBle, as called by stock navigation at 0x5b52e0.
+ * MsgPbTxByBle (0x482eb0, used by ALS replies) gives the wrong frame flag. */
+#define COMPASS_SEND ((int (*)(int, int, const uint8_t *, unsigned))0x00482fe1U)
+#define COMPASS_SIDE ((int (*)(void))0x0046614dU)
+#define COMPASS_RING ((volatile uint8_t *)0x20066d70U)
+#define COMPASS_MAG_SEEN (*(volatile uint8_t *)0x20078cf0U)
+#define COMPASS_ACCURACY (*(volatile uint8_t *)0x20078cf2U)
+#define COMPASS_ANOMALIES (*(volatile uint8_t *)0x20078cf1U)
 #endif
 
-/* DRV_IMUSetSensorParameters, 2.3.0.24, at 0x4b75be:
+/* DRV_IMUSetSensorParameters, 2.5.0.14, at 0x4c4c2a:
  *   movs r1,#0; strb r1,[r0]
- * r0 points at the driver's magnetic accuracy byte (0x20078475). The next
+ * r0 points at the driver's magnetic accuracy byte (0x20078cf2). The next
  * instructions reload it into r2 and call the vendor bias-restoration API
  * with the driver's cached bias. That API restores covariance as well as bias.
  *

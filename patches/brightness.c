@@ -1,15 +1,15 @@
 #include "brightness.h"
 
-/* Donor 2.3.0.24: use the complete calibrated stock brightness sequence,
+/* Donor 2.5.0.14: use the complete calibrated stock brightness sequence,
  * including display enable and SYNC. Revision 31's register-only writer could
  * leave the panel dark: matching brightness registers do not establish that
  * scan/display is enabled. Keep the known-working revision-30 hardware path.
  * This bypasses the persistent setting and ALS learning, and runs after DMA. */
 #ifndef BRIGHTNESS_CONVERT
-#define BRIGHTNESS_CONVERT ((void (*)(uint32_t,uint32_t *,uint32_t *))0x00470461u)
-#define BRIGHTNESS_APPLY ((void (*)(uint32_t,uint32_t,uint32_t))0x004e3d9bu)
-#define BRIGHTNESS_STOCK_LEVEL (*(volatile uint8_t *)0x20075e09u)
-#define BRIGHTNESS_DISPLAY_ON (*(volatile uint32_t *)0x20077818u)
+#define BRIGHTNESS_CONVERT ((void (*)(uint32_t,uint32_t *,uint32_t *))0x00471ad9u)
+#define BRIGHTNESS_APPLY ((void (*)(uint32_t,uint32_t,uint32_t))0x004f1d3bu)
+#define BRIGHTNESS_STOCK_LEVEL (*(volatile uint8_t *)0x200763b9u)
+#define BRIGHTNESS_DISPLAY_ON (*(volatile uint32_t *)0x20077fbcu)
 #endif
 
 #define BRIGHTNESS_RELEASE 0x80000000u

@@ -18,15 +18,15 @@
  * fused with the compass + IMU heading it already receives) itself.
  *
  * STOCK PIPELINE (openCFW recovery of the original g2_2.2.6.10 image; every
- * callable entry below was re-matched against g2_2.3.0.24 by its complete
+ * callable entry below was re-matched against g2_2.5.0.14 by its complete
  * normalized function body). The behavior is pinned by the manifests in
  * evenRealities-openCFW/g2/tools/manifests/g2-service-audio-*.tsv,
  * g2-service-algo-*.tsv, and g2-production-mic-*.tsv, with the narrative in
  * g2/docs/research/g2-service-audio-recovery.md, g2-service-algo-recovery.md,
  * and g2-production-mic-recovery.md):
- *   service_audio.c          0x00599288...             two PCM app slots + LC3
- *   service_algo_process     0x005b1580                per-frame SSR + TDOA angle
- *   production mic init      0x005aef32...0x005A8E6E codec/PDM, mono/stereo
+ *   service_audio.c          0x005005e8...             two PCM app slots + LC3
+ *   service_algo_process     0x00588014                per-frame SSR + TDOA angle
+ *   production mic init      0x0050015a...0x005DD2B0 codec/PDM, mono/stereo
  *   drv_pdm_production.c      follows service_audio    Ambiq PDM capture driver
  * The stock two-channel capture already exists (codec front end, stereo callback,
  * source slot 0), and service_algo_process already returns a signed
@@ -90,7 +90,7 @@
  * 16-bit input). CHANNEL LAYOUT: the payload is the slot-0 dispatch buffer
  * verbatim, which is INTERLEAVED stereo s16 (ch0, ch1, ch0, ch1, ...): the stock
  * empty-slot fallback hands that same buffer to service_algo_process, whose
- * preprocessing (2.3.0.24 0x5b0f56) reads ch0 = pcm[4i], ch1 = pcm[4i+2] for
+ * preprocessing (2.5.0.14 0x5879ee) reads ch0 = pcm[4i], ch1 = pcm[4i+2] for
  * 800 frames (3200 bytes, 50 ms at 16 kHz). Which physical mic is ch0 is not yet
  * confirmed on hardware. A PDM session forwards the slot-1 dispatch buffer
  * instead, whose layout has not been checked.
@@ -133,9 +133,9 @@
 typedef void (*mic_sel_fn)(uint32_t selector);
 typedef void (*mic_void_fn)(void);
 /* SVC_PcmAppRegister(owner_id, slot, callback) — one callback per PCM source
- * slot; SVC_PcmAppProcessData (2.3.0.24 0x599780) dispatches to it as
+ * slot; SVC_PcmAppProcessData (2.5.0.14 0x500ae0) dispatches to it as
  * cb(slot, pcm, bytes) INSTEAD of the stock mono-average fallback. Confirmed by
- * disassembly (2.3.0.24): register rejects slot >= 2 and stores {owner, slot, cb};
+ * disassembly (2.5.0.14): register rejects slot >= 2 and stores {owner, slot, cb};
  * re-registering an occupied slot overwrites it. Unregister(owner_id, slot)
  * returns 0 when it clears the slot or the slot is already empty, and -1 on an
  * owner mismatch. */
@@ -143,24 +143,24 @@ typedef int  (*pcm_register_fn)(uint32_t owner_id, uint32_t slot, void *cb);
 typedef int  (*pcm_unregister_fn)(uint32_t owner_id, uint32_t slot);
 /* service_algo_process(interleaved2ch16, bytes, &ssr, &angle) — "preprocesses
  * one frame and returns SSR and angle results through two shorts". Four
- * arguments, confirmed from the stock fallback call site (2.3.0.24 0x599812);
+ * arguments, confirmed from the stock fallback call site (2.5.0.14 0x500b6c);
  * it rejects bytes > 3200 or not a multiple of 4. */
 typedef void (*algo_process_fn)(const void *pcm, uint32_t bytes, int16_t *ssr, int16_t *angle);
-/* Thread_MsgStreamingNotifyByBle @ 0x0047f17c — the facade the stock fallback
+/* Thread_MsgStreamingNotifyByBle @ 0x00483130 — the facade the stock fallback
  * path forwards its completed LC3 packet through ("transport-one subtype-one
  * wrapper"). ABI inferred as (buf, len). */
 typedef int  (*audio_notify_fn)(const void *buf, uint32_t len);
 typedef uint32_t (*lens_side_fn2)(void);
 
-#define FW_CODEC_MIC_INIT    ((mic_sel_fn)0x005aef33U)      /* production_codec_mic_func_init  */
-#define FW_CODEC_MIC_DEINIT  ((mic_void_fn)0x005aefe3U)     /* production_codec_mic_func_deinit */
-#define FW_PDM_MIC_INIT      ((mic_sel_fn)0x005af049U)      /* production_pdm_mic_func_init    */
-#define FW_PDM_MIC_DEINIT    ((mic_void_fn)0x005af09fU)     /* production_pdm_mic_func_deinit  */
-#define FW_PCM_REGISTER      ((pcm_register_fn)0x00599501U) /* SVC_PcmAppRegister   */
-#define FW_PCM_UNREGISTER    ((pcm_unregister_fn)0x00599659U)/* SVC_PcmAppUnregister */
-#define FW_ALGO_PROCESS      ((algo_process_fn)0x005b1581U) /* service_algo_process */
-#define FW_AUDIO_NOTIFY      ((audio_notify_fn)0x0047f17dU) /* streaming notify     (ABI inferred) */
-#define FW_MIC_SIDE          ((lens_side_fn2)0x00465d4dU)   /* 1 = right temple, 2 = left temple */
+#define FW_CODEC_MIC_INIT    ((mic_sel_fn)0x0050015bU)      /* production_codec_mic_func_init  */
+#define FW_CODEC_MIC_DEINIT  ((mic_void_fn)0x0050020bU)     /* production_codec_mic_func_deinit */
+#define FW_PDM_MIC_INIT      ((mic_sel_fn)0x00500271U)      /* production_pdm_mic_func_init    */
+#define FW_PDM_MIC_DEINIT    ((mic_void_fn)0x005002c7U)     /* production_pdm_mic_func_deinit  */
+#define FW_PCM_REGISTER      ((pcm_register_fn)0x00500861U) /* SVC_PcmAppRegister   */
+#define FW_PCM_UNREGISTER    ((pcm_unregister_fn)0x005009b9U)/* SVC_PcmAppUnregister */
+#define FW_ALGO_PROCESS      ((algo_process_fn)0x00588015U) /* service_algo_process */
+#define FW_AUDIO_NOTIFY      ((audio_notify_fn)0x00483131U) /* streaming notify     (ABI inferred) */
+#define FW_MIC_SIDE          ((lens_side_fn2)0x0046614dU)   /* 1 = right temple, 2 = left temple */
 /* Future validation-gate seam, unused until its ABI is confirmed: on-device LC3
  * (SVC_Lc3EncodeMono, "encodes one or more mono or interleaved PCM
  * frames through liblc3") would let codec=LC3 honor mic_bitrate_100. */
@@ -196,23 +196,23 @@ typedef uint32_t (*lens_side_fn2)(void);
  * first 400 frames (25 ms) and flags the frame truncated. Interleaving keeps the
  * truncated payload a valid stereo buffer. */
 #define MIC_STREAM_MAX_PAY   1600u
-/* PCM app slots, one per front end (2.3.0.24): the codec capture dispatches
- * into slot 0 (0x5596fe), whose empty-slot fallback is the stock mono-average
- * LC3 path; PDM capture dispatches into slot 1 (0x55973a). The production
+/* PCM app slots, one per front end (2.5.0.14): the codec capture dispatches
+ * into slot 0 (0x586a96), whose empty-slot fallback is the stock mono-average
+ * LC3 path; PDM capture dispatches into slot 1 (0x586ad2). The production
  * inits register their stock callback in the same slot, and the tap takes it
  * over. */
 #define MIC_PCM_SLOT_CODEC   0u
 #define MIC_PCM_SLOT_PDM     1u
-/* Owner id the stock production mic inits register under (2.3.0.24 0x5aef7e
- * codec: SVC_PcmAppRegister(0x10B, 0, cb); 0x5af086 PDM: (0x10B, 1, cb)). The
+/* Owner id the stock production mic inits register under (2.5.0.14 0x5001a6
+ * codec: SVC_PcmAppRegister(0x10B, 0, cb); 0x5002ae PDM: (0x10B, 1, cb)). The
  * tap reuses it so the stock deinits' SVC_PcmAppUnregister(0x10B, slot) still
  * matches: on an owner mismatch the codec deinit returns early and leaves the
  * hardware running. */
 #define MIC_PCM_OWNER_ID     0x10Bu
-/* SVC_PcmAppRegister's table (2.3.0.24, literal at 0x599d78): two 12-byte
+/* SVC_PcmAppRegister's table (2.5.0.14, literal at 0x501090): two 12-byte
  * entries {owner u32, slot u8 @4, callback @8}, indexed by slot. Read only, for
  * diagnostics. */
-#define FW_PCM_APP_TABLE     ((volatile const uint8_t *)0x20076d4cU)
+#define FW_PCM_APP_TABLE     ((volatile const uint8_t *)0x20077320U)
 #define FW_PCM_APP_ENTRY     12u
 /* Diagnostic result byte for a firmware call that has not happened yet. */
 #define MIC_RET_NONE         127

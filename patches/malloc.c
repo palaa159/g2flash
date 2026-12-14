@@ -32,11 +32,11 @@ __attribute__((noinline)) static void *cfw_malloc(uint32_t size) {
 #define CFW_HEAP_READ32(addr) (*(volatile uint32_t *)(uintptr_t)(addr))
 #endif
 
-/* Stock mapping_search (0x49c626) rounds requests up to a TLSF bin;
- * mapping_insert (0x49c5f8) rounds free blocks down. There are 32 bins per
+/* Stock mapping_search (0x4f86a2) rounds requests up to a TLSF bin;
+ * mapping_insert (0x4f8674) rounds free blocks down. There are 32 bins per
  * power of two, with 4-byte bins below 128 bytes. A request above the lower
  * edge of the largest occupied bin skips that bin, even if its block fits.
- * Generic heap malloc (0x48d980) adds no per-request header of its own. */
+ * Generic heap malloc (0x49af78) adds no per-request header of its own. */
 static uint32_t tlsf_max_request(uint32_t block_size) {
     uint32_t step = 4u;
     for (uint32_t n = block_size; n >= 256u; n >>= 1) step <<= 1;

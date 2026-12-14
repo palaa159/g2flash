@@ -1,17 +1,17 @@
 #include "panel.h"
 
-/* G2 2.3.0.24 only. ABIs recovered from the actual donor, including the PIO
- * word load at 0x4d9068: buffers must be word-aligned/padded, even for one byte.
- * Request templates and all callees are pinned in stock_abi_230.json. */
+/* G2 2.5.0.14 only. ABIs recovered from the actual donor, including the PIO
+ * word load at 0x4e9d0c: buffers must be word-aligned/padded, even for one byte.
+ * Request templates and all callees are pinned in stock_abi_250.json. */
 #ifndef PANEL_READ
-#define PANEL_READ ((int (*)(uint32_t, void *, uint32_t))0x005b20fbu)
-#define PANEL_READ_ADDRESS ((int (*)(uint32_t, void *, uint32_t, uint32_t))0x005b212fu)
-#define PANEL_WRITE ((int (*)(uint32_t, const void *, uint32_t))0x005b208bu)
-#define PANEL_REFRESH ((int (*)(uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,uint32_t))0x005b279fu)
-#define PANEL_RECOVER ((void (*)(void))0x005b2f95u)
-#define PANEL_DELAY ((void (*)(uint32_t))0x00442b2bu)
-#define PANEL_BACKEND (*(volatile uint32_t *)0x20077868u == 0x0072bd7cu && \
-                       *(volatile uint32_t *)0x2007785cu != 0)
+#define PANEL_READ ((int (*)(uint32_t, void *, uint32_t))0x005c7503u)
+#define PANEL_READ_ADDRESS ((int (*)(uint32_t, void *, uint32_t, uint32_t))0x005c7537u)
+#define PANEL_WRITE ((int (*)(uint32_t, const void *, uint32_t))0x005c7493u)
+#define PANEL_REFRESH ((int (*)(uint32_t,uint32_t,uint32_t,uint32_t,uint32_t,uint32_t))0x005c7ba7u)
+#define PANEL_RECOVER ((void (*)(void))0x005c839du)
+#define PANEL_DELAY ((void (*)(uint32_t))0x00442aa3u)
+#define PANEL_BACKEND (*(volatile uint32_t *)0x20078010u == 0x00724a40u && \
+                       *(volatile uint32_t *)0x20078004u != 0)
 #endif
 
 static uint32_t panel_u32(const uint8_t *b) {

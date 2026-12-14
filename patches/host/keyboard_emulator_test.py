@@ -2,7 +2,7 @@
 """Execute the committed keyboard ARM code with g2-firmware-emulator.
 
 Requires its Python package; no Renode, physical BLE, or vendor image download.
-Stock imports are explicit deterministic shims for the 2.3.0.24 ABI. Unknown
+Stock imports are explicit deterministic shims for the 2.5.0.14 ABI. Unknown
 imports fail closed. See docs/keyboard-emulator.md for scope and invocation.
 """
 import argparse
@@ -41,30 +41,30 @@ class KeyboardMachine:
         self.stock_dispatches = 0
         self.timer_active = self.in_timer = False
         hook = self.h.hook_import
-        hook(0x45855f, lambda h, c: self.alloc.allocate(h, c.args[0], "malloc"))
-        hook(0x4585a3, lambda h, c: self.alloc.free(h, c.args[0]))
-        hook(0x465d4d, lambda h, c: self.side)
-        hook(0x442b65, self.timer_new)
-        hook(0x442c4d, self.timer_start)
-        hook(0x442cf3, lambda h, c: 0)
-        hook(0x4d8e77, lambda h, c: 0 if self.fail_wsf else self.buf(bytes(c.args[0])))
-        hook(0x4d8e93, self.post)
-        hook(0x47f025, self.notify)
-        hook(0x4843a9, lambda h, c: self.bond)
-        hook(0x483c2d, lambda h, c: self.db_counts[c.args[0]])
-        hook(0x51d249, self.open)
-        hook(0x4ce3f5, lambda h, c: self.closes.append(c.args[:3]))
-        hook(0x51c7e5, lambda h, c: self.security.append(c.args[:3]))
-        hook(0x51d0c3, lambda h, c: self.master.append(self.read(c.args[0], 4)))
-        hook(0x51d163, lambda h, c: self.master.append(self.read(c.args[0], 4)))
-        hook(0x4e6685, lambda h, c: self.auths.append((c.args[:2], self.read(c.args[2], 3))))
-        hook(0x550239, lambda h, c: self.compares.append(c.args[:2]))
-        hook(0x579c13, lambda h, c: self.scans.append((c.args[:2], self.read(c.args[2], 1), c.args[3], c.stack_words[:2])))
-        hook(0x4c9fcd, lambda h, c: 0 if self.fail_att else self.buf(bytes(c.args[0])))
-        hook(0x4ca561, self.request)
-        hook(0x4ca759, lambda h, c: self.confirms.append(c.args[0]))
-        hook(0x4cc1f1, self.stock_dispatch)
-        self.h.uc.mem_write(0x20073eba, b"\x07")
+        hook(0x481e77, lambda h, c: self.alloc.allocate(h, c.args[0], "malloc"))
+        hook(0x481ebb, lambda h, c: self.alloc.free(h, c.args[0]))
+        hook(0x46614d, lambda h, c: self.side)
+        hook(0x442add, self.timer_new)
+        hook(0x442bc5, self.timer_start)
+        hook(0x442c6b, lambda h, c: 0)
+        hook(0x4d9f6f, lambda h, c: 0 if self.fail_wsf else self.buf(bytes(c.args[0])))
+        hook(0x4d9f8b, self.post)
+        hook(0x482fe1, self.notify)
+        hook(0x48835d, lambda h, c: self.bond)
+        hook(0x487be1, lambda h, c: self.db_counts[c.args[0]])
+        hook(0x559cd5, self.open)
+        hook(0x4d6f29, lambda h, c: self.closes.append(c.args[:3]))
+        hook(0x559271, lambda h, c: self.security.append(c.args[:3]))
+        hook(0x559b4f, lambda h, c: self.master.append(self.read(c.args[0], 4)))
+        hook(0x559bef, lambda h, c: self.master.append(self.read(c.args[0], 4)))
+        hook(0x4fd7d9, lambda h, c: self.auths.append((c.args[:2], self.read(c.args[2], 3))))
+        hook(0x571765, lambda h, c: self.compares.append(c.args[:2]))
+        hook(0x5abb33, lambda h, c: self.scans.append((c.args[:2], self.read(c.args[2], 1), c.args[3], c.stack_words[:2])))
+        hook(0x4dff55, lambda h, c: 0 if self.fail_att else self.buf(bytes(c.args[0])))
+        hook(0x4e04e9, self.request)
+        hook(0x4e06e1, lambda h, c: self.confirms.append(c.args[0]))
+        hook(0x4d9139, self.stock_dispatch)
+        self.h.uc.mem_write(0x20075a02, b"\x07")
 
     def read(self, ptr, size):
         return bytes(self.h.uc.mem_read(ptr, size))
@@ -164,7 +164,7 @@ class KeyboardMachine:
         self.control(1)
         # Two occupied CCBs leave the third slot for the keyboard.
         for i in range(2):
-            self.h.uc.mem_write(0x20073c30 + i * 0x30 + 0x16, b"\x01")
+            self.h.uc.mem_write(0x20073c6c + i * 0x30 + 0x16, b"\x01")
         self.control(4, b"\x01\x06\x05\x04\x03\x02\x01")
         assert self.opens == [((1, 1), bytes.fromhex("060504030201"), 0)]
         self.event(0x27)
@@ -195,7 +195,7 @@ def dormant(m):
 def pairing_and_routing(m):
     m.connected(encrypted=False)
     m.control(6, epoch=1)
-    assert m.security == [(3, 1, 0x20073990)]
+    assert m.security == [(3, 1, 0x20073908)]
     m.event(0x2e, body=b"\x00\x01" + bytes(30))
     m.control(7, (123456).to_bytes(3, "little"), epoch=1)
     assert m.auths == [((3, 3), (123456).to_bytes(3, "little"))]
@@ -293,7 +293,7 @@ def fragments_overflow_and_oom(m):
     inputs = [p for p in m.packets if p[3] == 3]
     assert len(inputs) == 32
     previous = int.from_bytes(inputs[-1][4:8], "little")
-    m.h.write_u32(0x20077e4c, 1000)
+    m.h.write_u32(0x200786ec, 1000)
     m.drain()
     heartbeat = m.packets[-1]
     assert heartbeat[3] == 1 and int.from_bytes(heartbeat[30:34], "little") == 1
@@ -315,7 +315,7 @@ def timeout_and_disable(m):
     m.connected()
     m.watch()
     m.control(10, bytes.fromhex("25000000"), epoch=1)
-    m.h.write_u32(0x20077e4c, 30001)
+    m.h.write_u32(0x200786ec, 30001)
     m.drain()
     assert m.closes == [(3, 3, 0x13)]
     assert any(p[3] == 1 and p[12:14] == b"\x08\x00" for p in m.packets)
@@ -328,17 +328,17 @@ def timeout_and_disable(m):
     m.drain()
     assert not m.timer_active
     count = len(m.packets)
-    m.h.write_u32(0x20077e4c, 40001)
+    m.h.write_u32(0x200786ec, 40001)
     m.drain()
     assert len(m.packets) == count
 
 
 def scan_and_capacity(m):
     m.control(1)
-    m.h.uc.mem_write(0x200769cc, b"\x01")
+    m.h.uc.mem_write(0x20076fe0, b"\x01")
     m.control(3)
     assert not m.scans
-    m.h.uc.mem_write(0x200769cc, b"\x00")
+    m.h.uc.mem_write(0x20076fe0, b"\x00")
     m.control(3)
     assert m.scans == [((1, 0), b"\x01", 1, (5000, 0))]
     advert = b"\x02\x01\x06"
@@ -356,7 +356,7 @@ def scan_and_capacity(m):
 def allocation_failure(m):
     m.alloc.fail_after = 0
     m.control(1)
-    assert not m.timers and not m.messages and m.h.read_u32(0x2029f59c) == 0
+    assert not m.timers and not m.messages and m.h.read_u32(0x202c46e0) == 0
     m.alloc.fail_after = None
     m.fail_timer = True
     m.control(1)
@@ -379,9 +379,9 @@ def main():
     executable = image[layout.executable_container_offset:layout.injection_container_offset + len(layout.appended_bytes)]
     # Verify all five actual patch sites, including B.W entries which the
     # upstream canonical manifest symbol-name parser does not recognize.
-    sites = {0x4caa60: "keyboard_dm_alloc_entry", 0x4caab0: "keyboard_att_alloc_entry",
-             0x60093e: "keyboard_io_cap_entry", 0x601298: "keyboard_io_cap_entry",
-             0x4cc1ec: "keyboard_dispatch_entry"}
+    sites = {0x4d7918: "keyboard_dm_alloc_entry", 0x4d7968: "keyboard_att_alloc_entry",
+             0x607b0e: "keyboard_io_cap_entry", 0x608468: "keyboard_io_cap_entry",
+             0x4d9134: "keyboard_dispatch_entry"}
     for site, name in sites.items():
         branch = decode_thumb_branch(site, executable[site - 0x438000:site - 0x438000 + 4])
         assert branch.target == symbols[name]
@@ -411,7 +411,7 @@ def main():
               "emulator_sources": emulator_sources, "unicorn_version": unicorn.__version__,
               "python_version": sys.version.split()[0],
               "injected_sha256": layout.appended_sha256, "hook_sites_verified": len(sites),
-              "scope": "isolated ARM execution with explicit synthetic 2.3.0.24 stock imports; not boot/radio/iOS qualification",
+              "scope": "isolated ARM execution with explicit synthetic 2.5.0.14 stock imports; not boot/radio/iOS qualification",
               "results": results}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")

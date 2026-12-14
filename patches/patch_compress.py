@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build a CFW image for g2_2.3.0.24 with:
+Build a CFW image for g2_2.5.0.14 with:
   (1) private SID-f0 message reconstruction and ACKs, and
   (2) custom image/control dispatch (zlib+RLE, keepalive kick + buzzer), and
   (3) a CFW capability-advertisement field (protobuf field 100) plus a private,
@@ -28,8 +28,9 @@ Build a CFW image for g2_2.3.0.24 with:
       custom image traffic; the "already fast" test only accepts a live link of
       <= 11.25 ms with latency 0 (ble_link.c), so 15/30 ms links get the request.
 
-REBASED 2.2.9.22 -> 2.3.0.24 (2026-09-19). See docs/firmware-rebase-2.3.0.md
-and stock_abi_230.json for the complete site inventory and behavior review.
+REBASED 2.3.0.24 -> 2.5.0.14 (2026-12-14). See docs/firmware-rebase-2.5.0.md
+and stock_abi_250.json for the site inventory and behavior review. (Earlier:
+2.2.9.22 -> 2.3.0.24, docs/firmware-rebase-2.3.0.md.)
 Every executable absolute dependency and assembly continuation was audited.
 Two things to remember for future rebases:
   * a patch site's offset within its host function is NOT stable -- Even inserts code, so
@@ -37,7 +38,7 @@ Two things to remember for future rebases:
     including decoding displaced `bl` targets and reviewing their calling conventions;
   * hardcoded RAM addresses moved with several DIFFERENT deltas, and some old
     addresses still exist in the new image as unrelated variables. They were re-derived
-    through the instructions that load them; witnesses are in stock_abi_230.json.
+    through the instructions that load them; witnesses are in stock_abi_250.json.
 
 PLACEMENT MODEL — APPEND, don't overwrite. The injected code blobs
 (zlib glue, settings wrapper, gesture_fwd) are APPENDED to
@@ -45,7 +46,7 @@ the tail of the main-app component (ota/s200_firmware_ota.bin) rather than being
 squeezed into a reclaimed dead function. The bootloader XIP-programs the whole
 main-app payload to 0x00438000, so a byte at payload offset K lands at MRAM
 0x438000 + K - 0x20; appended blobs therefore load into MRAM immediately after the
-current app image (0x007cda60 on 2.3.0.24), with bounded headroom before the
+current app image (0x007d9b54 on 2.5.0.14), with bounded headroom before the
 OTA flag at 0x007fe000. This removes the old ~2 KB dead-region ceiling.
 
 Appending changes the image size, so this script fixes up every size/offset field
@@ -64,7 +65,7 @@ check_mainapp_fits_mram) refuses an oversized image.
 import sys, os, struct, zlib, json, subprocess, hashlib
 from audit_stock import validate_stock, validate_footprint
 
-DELTA = 0x379BF5  # file_off = ghidra_addr - DELTA  (OTA mainApp component, 2.3.0.24)
+DELTA = 0x378D13  # file_off = ghidra_addr - DELTA  (OTA mainApp component, 2.5.0.14)
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def g2f(addr):
@@ -80,31 +81,35 @@ APP_MAX_END   = 0x007F0000   # conservative ceiling: leave the top ~56 KB for NV
 BLOB_ALIGN    = 4            # 4-byte-align each appended blob (Thumb literal pools)
 
 # BLE policy was hardware-tested on 2.2.9 with sustained 2,000-byte/window-3
-# transfers (~41 KiB/s) and a day of battery use. 2.3.0 needs hardware validation. These are Apollo host changes, not EM9305 ROM edits.
+# transfers (~41 KiB/s) and a day of battery use. 2.3.0 and 2.5.0 need hardware
+# validation. These are Apollo host changes, not EM9305 ROM edits.
 # Startup Set Local Feature (vendor opcode 0xfff2): byte 1 bit 0 is LE 2M.
-BLE_2M_SITE = (0x4c9b3c, "7c205070")  # movs r0,#0x7c; strb r0,[r2,#1]
+BLE_2M_SITE = (0x4dfac0, "7c205070")  # movs r0,#0x7c; strb r0,[r2,#1]
 # Fast profile min/max intervals (1.25 ms units), then latency/timeout/retries.
-BLE_FAST_INTERVAL_SITE = (0x7bcba0, "0c0018000000580205000000")
-# _connectParamReq_impl saves mode in r5 and the new generation argument in r7.
+BLE_FAST_INTERVAL_SITE = (0x7c8674, "0c0018000000580205000000")
+# _connReqExec (2.3.0.24: _connectParamReq_impl) saves mode in r5; 2.5.0.14
+# adds a third argument, so the generation moved from r7 to r6 (r7 = new arg).
 # Force 0xa3 (fast), including when the delayed 0xa4 (slow) request arrives.
 # Keep the normal connection validation and deferral logic.
 # This intentionally applies while idle too; Android can still negotiate another
 # interval, and the phone must request 2M PHY to use the newly exposed feature.
-BLE_FORCE_FAST_SITE = (0x47bdb4, "05000f00f9f722fb")
+BLE_FORCE_FAST_SITE = (0x472f92, "05000e00")  # movs r5,r0; movs r6,r1
 # The fast branch's "already fast" test (stock: interval < 31.25 ms and latency
 # 0) ends the request without sending it, so a 15/30 ms link was never asked for
 # 7.5 ms. ble_link.c's classifier only accepts <= 11.25 ms with latency 0.
-BLE_CLASSIFY_BL_SITE = (0x47c1e4, "fff754fb")  # bl 0x47b890 link classifier
+# 2.5.0.14 adds a path that forces a request for intervals < 200; it only sends
+# more requests, never fewer.
+BLE_CLASSIFY_BL_SITE = (0x473404, "fff718fb")  # bl 0x472a38 link classifier
 
 # Reserve the final 1 KiB of the stock primary TLSF arena for CFW-owned fixed
-# state. Stock initializes [0x2027299c,0x2029f99c) with size 0x2d000 at
-# 0x0048dae8. 0x2cc00 is the closest smaller value encodable by the existing
+# state. Stock initializes [0x20297ae0,0x202c4ae0) with size 0x2d000 at
+# 0x0049b0e0. 0x2cc00 is the closest smaller value encodable by the existing
 # four-byte Thumb modified-immediate instruction, leaving
-# [0x2029f59c,0x2029f99c) outside the allocator. The next stock object starts at
-# exactly 0x2029f99c. CFW_CTX_SLOT in cfw_context.h uses the first reserved word.
-PRIMARY_TLSF_SIZE_SITE = (0x48dae8, "5ff43432")  # movs.w r2,#0x2d000
+# [0x202c46e0,0x202c4ae0) outside the allocator. CFW_CTX_SLOT in cfw_context.h
+# uses the first reserved word.
+PRIMARY_TLSF_SIZE_SITE = (0x49b0e0, "5ff43432")  # movs.w r2,#0x2d000
 PRIMARY_TLSF_CFW_SIZE  = "5f f4 33 32"              # movs.w r2,#0x2cc00
-PRIMARY_TLSF_ARENA     = 0x2027299c
+PRIMARY_TLSF_ARENA     = 0x20297ae0
 PRIMARY_TLSF_STOCK_LEN = 0x2d000
 PRIMARY_TLSF_CFW_LEN   = 0x2cc00
 CFW_RESERVED_BASE      = PRIMARY_TLSF_ARENA + PRIMARY_TLSF_CFW_LEN
@@ -113,70 +118,73 @@ CFW_RESERVED_END       = PRIMARY_TLSF_ARENA + PRIMARY_TLSF_STOCK_LEN
 # RAM LAYOUT. The screen buffer and resource cache used to be EvenHub-heap
 # allocations, which a fragmented heap could refuse. They now have fixed
 # addresses in a gap opened between the LVGL and EvenHub arenas; ram_layout.h
-# has the map and repeats these numbers for the C side. Stock code:
-#   0x48dae6  creates the primary and LVGL heaps (size immediates, base literals)
-#   0x60c3a0  clears and creates the EvenHub heap (base literal 0x60c3fc; the
-#             same size immediate is the memset length and the pool size)
-#   0x59e058  the EvenHub heap's size again, as the total in a usage log line
-#   0x48d8c8  MPU setup: region 6 (table at 0x7aa9e8) makes exactly the LVGL
-#             arena non-cacheable, because the GPU reads and writes it
+# has the map and repeats these numbers for the C side. Stock 2.5.0.14 code:
+#   0x49b0de  creates the primary and LVGL heaps (size immediates, base literals)
+#   0x613638  clears and creates the EvenHub heap. Unlike 2.3.0.24 its base and
+#             size are literal-pool words (0x613698, 0x613694); the one size
+#             literal is both the memset length and the pool size
+#   0x5b3e0c  loads the EvenHub heap's size again (literal 0x5b4800), as the
+#             total in a usage log line
+#   MPU setup: region 6 (limit word 0x7b44c0, base word 8 bytes before it)
+#             makes exactly the LVGL arena non-cacheable, because the GPU
+#             reads and writes it
 # The LVGL arena keeps its base and loses its top; the EvenHub arena keeps its
 # end and loses its bottom. Region 6 must end with the LVGL arena: the buffers
 # in the gap are only touched by the CPU and belong in cached RAM, and no part
 # of the GPU pool may become cached. The HAL masks a region's base and limit to
-# 32 bytes, so the first buffer starts on the next 32-byte boundary.
-# No stock code holds a pointer into the range other than the three arena
-# bases (tests/test_ram_layout.py repeats that scan).
-LVGL_ARENA            = 0x2013519c
+# 32 bytes; the shrunk LVGL top is already 32-byte aligned.
+# No stock code loads a pointer into the gap or the reserved tail other than the
+# three arena bases: every pc-relative literal load in the 2.5.0.14 app was
+# checked (two hits are data, not code: 0x614720 is inside a literal pool and
+# 0x619e22 is the second half of an mvn).
+LVGL_ARENA            = 0x2010f2e0
 LVGL_STOCK_LEN        = 0xcd000
 LVGL_CFW_LEN          = 0x86000
-SCREEN_BUFFER_ADDR    = 0x201bb1a0
+SCREEN_BUFFER_ADDR    = 0x201952e0
 SCREEN_BUFFER_LEN     = 0x25800
-RESOURCE_CACHE_ADDR   = 0x201e09a0
+RESOURCE_CACHE_ADDR   = 0x201baae0
 RESOURCE_CACHE_LEN    = 0x50800
-EVENHUB_STOCK_ARENA   = 0x2020219c
-EVENHUB_STOCK_LEN     = 0x70800
-EVENHUB_CFW_ARENA     = 0x2023199c
-EVENHUB_CFW_LEN       = 0x41000
+EVENHUB_STOCK_ARENA   = 0x201dc2e0
+EVENHUB_STOCK_LEN     = 0xbb800
+EVENHUB_CFW_ARENA     = 0x2020bae0
+EVENHUB_CFW_LEN       = 0x8c000
 MPU_REGION_ALIGN      = 32
-LVGL_SIZE_SITE        = (0x48daf6, "5ff44d22")   # movs.w r2,#0xcd000
-EVENHUB_BASE_SITE     = (0x60c3fc, "9c212020")   # literal 0x2020219c
+LVGL_SIZE_SITE        = (0x49b0ee, "5ff44d22")   # movs.w r2,#0xcd000
+EVENHUB_BASE_SITE     = (0x613698, "e0c21d20")   # literal 0x201dc2e0
 EVENHUB_SIZE_SITES    = (
-    (0x60c3a2, "5ff4e121", "EvenHub arena clear length"),   # movs.w r1,#0x70800
-    (0x60c3b2, "5ff4e121", "EvenHub TLSF pool size"),       # movs.w r1,#0x70800
-    (0x59e058, "5ff4e125", "EvenHub heap total in the stock usage log"),  # movs.w r5
+    (0x613694, "00b80b00", "EvenHub arena clear length and TLSF pool size"),  # literal 0xbb800
+    (0x5b4800, "00b80b00", "EvenHub heap total in the stock usage log"),      # literal 0xbb800
 )
-MPU_LVGL_LIMIT_SITE   = (0x7aa9f4, "9b212020")   # region 6 limit, 0x2020219b
+MPU_LVGL_LIMIT_SITE   = (0x7b44c0, "dfc21d20")   # region 6 limit, 0x201dc2df
 
-# A bytewise scan for absolute pointers into the reserved tail also interprets every
-# four-byte Thumb instruction as a little-endian integer. In 2.3.0.24 these reviewed
-# instruction sites happen to spell values in [CFW_RESERVED_BASE, CFW_RESERVED_END):
-# mostly `ldr/str ..., [rN, r9, lsl #2]` or `[rN,#0x29]`. The odd hit at
-# 0x509fd1 spans ldr.w r2,[pc,#0x9f8] / movs r1,#0x20 (see ABI guard).
-# Keep the conservative
-# every-alignment scan, but exempt only these exact decoded instruction bytes/sites.
+# A bytewise scan for absolute pointers into the reserved tail also interprets
+# every four bytes of code and data as a little-endian integer. In 2.5.0.14 these
+# reviewed sites happen to spell values in [CFW_RESERVED_BASE, CFW_RESERVED_END):
+# 0x4a7dea spans ldr r2,[pc,#0x270] / movs r0,#0x2c; the rest are ASCII text
+# ("GH, ", "NG, ", "UI, ", "SI, ", "AI, ", "4H, "), including two in components
+# before the main app. Keep the conservative every-alignment scan, but exempt
+# only these exact bytes/sites.
 TAIL_REF_FALSE_POSITIVES = {
-    0x509fd1: "f8f82920",
-    0x526240: "81f82920",
-    0x526368: "81f82920",
-    0x5264fe: "81f82920",
-    0x54d8fe: "94f82920",
-    0x54d94a: "94f82920",
-    0x586d90: "80f82920",
-    0x587a92: "90f82920",
-    0x5c863c: "56f82920",
-    0x5e36b8: "50f82920",
-    0x613f72: "58f82920",
-    0x613f94: "56f82920",
-    0x613f9c: "56f82920",
-    0x613fda: "56f82920",
-    0x614000: "52f82920",
-    0x61401a: "52f82920",
-    0x614022: "56f82920",
-    0x61403c: "57f82920",
-    0x61404a: "52f82920",
-    0x61a0b4: "51f82920",
-    0x61a0ba: "41f82920",
+    0x38e25c: "47482c20",
+    0x40f5b4: "4e472c20",
+    0x4a7dea: "9c4a2c20",
+    0x6da762: "34482c20",
+    0x71763f: "4e472c20",
+    0x72be40: "55492c20",
+    0x739883: "4e472c20",
+    0x742bad: "4e472c20",
+    0x75466d: "4e472c20",
+    0x75a3a4: "55492c20",
+    0x760bd4: "55492c20",
+    0x761bf5: "53492c20",
+    0x76b7fa: "4e472c20",
+    0x76b82a: "4e472c20",
+    0x76c634: "41492c20",
+    0x77d905: "4e472c20",
+    0x7833c9: "55492c20",
+    0x7866b7: "4e472c20",
+    0x78a6dd: "53492c20",
+    0x7a2b14: "41492c20",
 }
 
 def mram_addr(payload_off):
@@ -187,31 +195,38 @@ def align_up(x, a):
     return (x + a - 1) & ~(a - 1)
 
 # ---- call-site redirects (ghidra addr -> stock bytes we expect there) --------
-# fff2 ATT write callback, before any TPL reconstruction or SID dispatch.
+# ATT write callbacks, before any TPL reconstruction or SID dispatch.
 # r0=pipe(0), r1=borrowed ATT value, r2=uint16 length; r0 returns status.
-MESSAGE_RX_BL_SITE = (0x4d6994, "f8f76cfd")  # bl TPL_ReceivePacket
+# 2.5.0.14 has a second caller of TPL_ReceivePacket (0x4e1ac0) for handle 0x8c2
+# with the same arguments; hook both so private packets are probed whichever
+# characteristic carries them.
+MESSAGE_RX_BL_SITES = (
+    (0x4e6ea0, "faf70efe"),  # fff2 callback (handle 0x847): bl TPL_ReceivePacket
+    (0x4e8090, "f9f716fd"),  # handle 0x8c2 callback: bl TPL_ReceivePacket
+)
 MESSAGE_BRIDGE_BL_SITES = (
-    (0x466ede, "fff717f8"),
-    (0x46703a, "fef769ff"),
-    (0x468e70, "fdf74ef8"),
+    (0x4672de, "fff717f8"),
+    (0x46743a, "fef769ff"),
+    (0x4694a8, "fcf732ff"),
 )
 
-# All 2.3.0.24 addresses. Unchanged hosts/sites were found with normalized
-# instruction-window match, unique across the image) and then confirmed by decoding the
+# All 2.5.0.14 addresses. Sites were ported from 2.3.0.24 by function matching
+# (structural and by __func__ name strings), normalized instruction-window
+# match (unique across the image), and then confirmed by decoding the
 # `bl` at the new address and checking it lands on the expected callee -- the bytes below
 # are the stock encodings read straight out of the image, so apply_patches' old-byte
 # check is a third, independent guard.
 #
-SETTINGS_BL_SITE       = (0x4aa8dc, "d4f712fb")  # bl FUN_0047ef04 (aa21 send) -> wrapper
+SETTINGS_BL_SITE       = (0x4b68d2, "ccf7edfa")  # bl FUN_00482eb0 (aa21 send) -> wrapper
 # nanopb decode in pb_service_setting's inbound parser. The wrapper scans raw
 # unknown field 101 before the stock decoder discards it, then tail-calls decode.
-SETTINGS_DECODE_BL_SITE = (0x4a9fdc, "f5f7e2f8") # bl FUN_0049f1a4 -> settings_decode_wrapper
+SETTINGS_DECODE_BL_SITE = (0x4b5fa4, "f0f79afb") # bl FUN_004a66dc (pb_decode) -> settings_decode_wrapper
 # The two REQUEST_DISPLAY_START_UP(1) sites in the display thread's idle touch
 # policy: sub-event 1 (double tap) and sub-event 6 (IMU head-up). Both must defer
 # or the peer lens can still flash; each reports its own field-102 event code.
 DISPLAY_START_BL_SITES = {
-    0x467d68: ("02f083fc", "faceclaw_display_start"),
-    0x467e28: ("02f023fc", "faceclaw_display_start_headup"),
+    0x46816a: ("02f098fd", "faceclaw_display_start"),
+    0x46822a: ("02f038fd", "faceclaw_display_start_headup"),
 }
 # The stock idle gate call in that same touch branch: SVC_Settings_AppLaunchCheck,
 # which fails only for OTA, silent mode or product test. Wrap it: the stock
@@ -220,44 +235,46 @@ DISPLAY_START_BL_SITES = {
 # call). Head-tilt records only reach this dispatcher with no page up; with a
 # page up they go through the UI dispatcher (GESTURE_RING_PRESS_SITE below),
 # which forwards head up / head down as sys events 12 / 15 (Faceclaw/38).
-HEADUP_GATE_BL_SITE = (0x467cf4, "07f085fb")  # bl FUN_0046f402 -> headup_gate
+HEADUP_GATE_BL_SITE = (0x4680f6, "08f0c0fc")  # bl FUN_00470a7a -> headup_gate
 # Menu remains tap-then-long-press. Plain subtype 3 posts UI event 8;
-# subtype 0xe posts release event 0x4a; the new subtype 0x11 starts at 0x44499c.
+# subtype 0xe posts release event 0x4a; subtype 0x11 starts at 0x44498a.
 # r6 holds the raw input record at all three sites. Hook the state getter before
-# the new press/release menu-off guards, preserving the complete stock path when
-# unowned and exiting through the stock success epilogue when owned.
-GESTURE_PRESS_SITE      = (0x444940, "1ff071ff") # menu state getter -> gesture_press
-GESTURE_SHORT_LONG_SITE = (0x44499c, "1ff043ff") # bl FUN_00464826 -> gesture_short_long
-GESTURE_RELEASE_SITE    = (0x444d08, "1ff08dfd") # menu state getter -> gesture_release
-GESTURE_RING_PRESS_SITE = (0x44484a, "19f03efb") # mode lookup, r6=input -> ring press observer
+# the press/release menu-off guards, preserving the complete stock path when
+# unowned and exiting through the stock early return when owned. On 2.5.0.14
+# plain press calls the getter inside helper 0x444122(source, ctx), so the press
+# hook replaces that call instead and returns the helper's "suppress" result.
+GESTURE_PRESS_SITE      = (0x44495e, "fff7e0fb") # bl 0x444122 press helper -> gesture_press
+GESTURE_SHORT_LONG_SITE = (0x44498a, "20f056f9") # bl FUN_00464c3a -> gesture_short_long
+GESTURE_RELEASE_SITE    = (0x444cf6, "1ff0a0ff") # menu state getter -> gesture_release
+GESTURE_RING_PRESS_SITE = (0x4448a8, "18f0f1ff") # mode lookup, r6=input -> ring press observer
 # Wakeword ("Hey Even") capture. The old patch unconditionally changed the
 # op==START branch in even_ai_display_ctrl, which also broke the official Even
 # app. Replace the first four bytes with a B.W trampoline: the injected entry
-# reproduces the overwritten push/mov and suppresses START only under Faceclaw's
-# volatile lease; with no lease it resumes at 0x4f919a byte-for-byte stock.
-EVENAI_ENTRY_SITE      = (0x4f9196, "7fb50600")
+# reproduces the overwritten push.w and suppresses START only under Faceclaw's
+# volatile lease; with no lease it resumes at 0x4ae09c byte-for-byte stock.
+EVENAI_ENTRY_SITE      = (0x4ae098, "2de9f847")
 # The display task copies the composed 576x288 A4 buffer into the physical
 # 640x480 framebuffer at two switch cases. Redirect both calls through
 # display_copy_hook: ordinary refreshes pass through, while a pending Faceclaw
 # present is drawn into the framebuffer there instead, immediately before panel
 # refresh, in place of the stock compositor copy.
 DISPLAY_COPY_BL_SITES = {
-    0x47a78e: "f6f787f9",   # queue message type 3 -> bl FUN_00470aa0
-    0x47a8ca: "f6f7e9f8",   # queue message type 6 -> bl FUN_00470aa0
+    0x47fff6: "f2f78ff8",   # queue message type 3 -> bl FUN_00472118
+    0x48013a: "f1f7edff",   # queue message type 6 -> bl FUN_00472118
 }
 # The stock wear handler calls its onboarding-only transmitter in both branches.
 # Redirect those calls to our lifecycle-independent sender instead.
 WEAR_NOTIFY_BL_SITES = {
-    0x4ade92: "d9f7d0fd",  # ON_HEAD:  bl 0x487a36
-    0x4adef6: "d9f79efd",  # OFF_HEAD: bl 0x487a36
+    0x4b9f28: "daf77fff",  # ON_HEAD:  bl 0x494e2a
+    0x4b9f86: "daf750ff",  # OFF_HEAD: bl 0x494e2a
 }
 # Capture the selected GAF source before the parser clears it, then attach the
 # matching record diagnostics at the sensor-hub heading report call.
-COMPASS_DECODE_BL_SITE = (0x4b96d2, "67f02dff")  # bl GAF decode, before output is cleared
-COMPASS_REPORT_BL_SITE = (0x4b90ce, "fff7c9fb")  # bl DRV_IMUSendUIEvent(9,heading)
+COMPASS_DECODE_BL_SITE = (0x4c6d52, "97f04bf9")  # bl GAF decode, before output is cleared
+COMPASS_REPORT_BL_SITE = (0x4c674e, "fff7c9fb")  # bl DRV_IMUSendUIEvent(9,heading)
 # Inline accuracy reset immediately before the stock cached-mag-bias setter.
 # The helper returns the accuracy pointer in r0; the following ldrb supplies r2.
-COMPASS_ACCURACY_RESET_SITE = (0x4b75be, "00210170")
+COMPASS_ACCURACY_RESET_SITE = (0x4c4c2a, "00210170")
 
 def enc_bl(pc, target):
     """Encode a Thumb-2 BL (T1) from instruction address `pc` to `target`."""
@@ -298,6 +315,10 @@ def ram_layout_patches():
     lvgl_end = LVGL_ARENA + LVGL_CFW_LEN
     uncached_end = align_up(lvgl_end, MPU_REGION_ALIGN)   # what the MPU really covers
     evenhub_end = EVENHUB_STOCK_ARENA + EVENHUB_STOCK_LEN
+    if any(bytes.fromhex(old) != struct.pack("<I", EVENHUB_STOCK_LEN)
+           for _, old, _ in EVENHUB_SIZE_SITES) or \
+            bytes.fromhex(EVENHUB_BASE_SITE[1]) != struct.pack("<I", EVENHUB_STOCK_ARENA):
+        raise ValueError("EvenHub heap literals disagree with the stock layout")
     if not (LVGL_ARENA + LVGL_STOCK_LEN == EVENHUB_STOCK_ARENA
             and evenhub_end == PRIMARY_TLSF_ARENA
             and EVENHUB_CFW_ARENA + EVENHUB_CFW_LEN == evenhub_end
@@ -313,9 +334,9 @@ def ram_layout_patches():
          "LVGL arena size 0xcd000 -> 0x86000 (fixed CFW buffers follow it)"),
         (g2f(EVENHUB_BASE_SITE[0]), EVENHUB_BASE_SITE[1],
          struct.pack("<I", EVENHUB_CFW_ARENA).hex(),
-         "EvenHub arena base 0x2020219c -> 0x2023199c"),
-        *[(g2f(site), old, enc_movs_imm(old, EVENHUB_CFW_LEN),
-           f"{what} 0x70800 -> 0x41000")
+         f"EvenHub arena base {EVENHUB_STOCK_ARENA:#x} -> {EVENHUB_CFW_ARENA:#x}"),
+        *[(g2f(site), old, struct.pack("<I", EVENHUB_CFW_LEN).hex(),
+           f"{what} {EVENHUB_STOCK_LEN:#x} -> {EVENHUB_CFW_LEN:#x}")
           for site, old, what in EVENHUB_SIZE_SITES],
         (g2f(MPU_LVGL_LIMIT_SITE[0]), MPU_LVGL_LIMIT_SITE[1],
          struct.pack("<I", lvgl_end - 1).hex(),
@@ -367,14 +388,14 @@ def find_mainapp(img):
     raise SystemExit("main-app component (ota/s200_firmware_ota.bin) not found")
 
 def validate_ring_battery_stock(img):
-    """Pin the read-only stock ABI used by ring_battery.c (2.3.0.24 only)."""
+    """Pin the read-only stock ABI used by ring_battery.c (2.5.0.14 only)."""
     for address, expected, description in (
-        (0x517b48, "0200d2b2652a00db6420384a1070c9b2002901d0012000e0002050707047334890f90000c0b27047304840787047", "cache setter and accessors"),
-        (0x517c34, "7e830720", "cache address literal"),
-        (0x4806c8, "80b535f0f7f8002808d0fff77eff002801d0012000e00020c0b207e0fff77bff002801d0012000e00020c0b202bd", "dashboard connection predicate"),
-        (0x4805d2, "1a480078c0f30010c0b2704717480078c0f34010c0b27047", "connection-bit getters"),
-        (0x48063c, "04850720", "connection-bit address literal"),
-        (0x4ab556, "80b56cf005fb02bd", "dashboard battery getter"),
+        (0x553774, "0200d2b2652a00db6420384a1070c9b2002901d0012000e0002050707047334890f90000c0b27047304840787047", "cache setter and accessors"),
+        (0x553860, "c48b0720", "cache address literal"),
+        (0x48467c, "80b53ef03bfc002808d0fff77eff002801d0012000e00020c0b207e0fff77bff002801d0012000e00020c0b202bd", "dashboard connection predicate"),
+        (0x484586, "1a480078c0f30010c0b2704717480078c0f34010c0b27047", "connection-bit getters"),
+        (0x4845f0, "b88d0720", "connection-bit address literal"),
+        (0x4b7558, "80b59cf01af902bd", "dashboard battery getter"),
     ):
         expected = bytes.fromhex(expected)
         if bytes(img[g2f(address):g2f(address) + len(expected)]) != expected:
@@ -383,22 +404,22 @@ def validate_ring_battery_stock(img):
 def validate_message_transport_stock(img):
     """Pin ingress/bridge call sites, fallback entries and copying TX APIs."""
     for address, expected in (
-        (0x4d6938, "1fb5040040f6470089b2814222d166f702ff"),
-        (0x4cf470, "2de9f04385b007000d00002d"),
-        (0x466ed2, "a388e28814f10801bfb23800fff717f8"),
-        (0x46702e, "a388e28814f10801bfb23800fef769ff"),
-        (0x468e62, "2569a96848888b88ca88083180b2fdf74ef8"),
-        (0x465f10, "2de9f04385b006000f00150098462800f2f71dfb"),
-        (0x46a860, "2de9f84388b005000e0090461f00dff800452068002823d1"),
-        (0x46aa10, "039988681ffa88f810f10805424631002800cff7dff80120"),
-        (0x47ee0a, "feb504000d0016001f00cbf7feff002823d0"),
-        (0x47ee64, "bfb2019700962b00dbb22200d2b200210020fff7f6fd"),
-        (0x47ec2c, "04980772049880f80980049880f80a90049810f10b051ffa8bfb5a4621002800baf7caff"),
-        (0x465d4c, "dff8100c00787047"),
-        (0x442ef6, "70b505000026fff761fc0028"),
-        (0x442f90, "f8b506000c0075086d0016f0"),
-        (0x442ff6, "70b505006c08640015f00105"),
-        (0x443048, "38b5040064086400fff7b7fb"),
+        (0x4e6e3a, "1fb5040040f6470089b2814227d156f7effb"),
+        (0x4e1ac0, "2de9f04385b007000d00002d"),
+        (0x4672d2, "a388e28814f10801bfb23800fff717f8"),
+        (0x46742e, "a388e28814f10801bfb23800fef769ff"),
+        (0x46949a, "2569a96848888b88ca88083180b2fcf732ff"),
+        (0x466310, "2de9f04385b006000f001500984628001bf0a9fd"),
+        (0x46ae8c, "2de9f84388b005000e0090461f00dff800452068002823d1"),
+        (0x46b03c, "039988681ffa88f810f10805424631002800cef7c9fd0120"),
+        (0x482dc4, "feb504000d0016001f00c8f7b9f9002823d0"),
+        (0x482e1e, "bfb2019700962b00dbb22200d2b200210020fff720fe"),
+        (0x482be6, "04980772049880f80980049880f80a90049810f10b051ffa8bfb5a4621002800b6f7edff"),
+        (0x46614c, "dff8100c00787047"),
+        (0x442e6e, "70b505000026fff713fc0028"),
+        (0x442f08, "f8b506000c0075086d0016f0"),
+        (0x442f6e, "70b505006c08640015f00105"),
+        (0x442fc0, "38b5040064086400fff769fb"),
 
     ):
         expected = bytes.fromhex(expected)
@@ -410,9 +431,9 @@ def validate_compass_calibration_stock(img):
     """Pin the inline hook ABI, cached bias/accuracy, and vendor restore code."""
     for address, expected in (
         # Prologue saves LR and keeps SP 8-byte aligned at the injected call.
-        (0x4b6d98, "2de9f04fcdb0"),
-        (0x4b75ba, "dff8fc0a002101700278dff8f41a280069f052fc04430df18d03"),
-        (0x4b80b8, "758407205c720720"),
+        (0x4c440c, "2de9f04fcdb0"),
+        (0x4c4c26, "dff8080b002101700278dff8001b280098f07afe04430df18d03"),
+        (0x4c5730, "f28c0720ec780720"),
     ):
         expected = bytes.fromhex(expected)
         if bytes(img[g2f(address):g2f(address) + len(expected)]) != expected:
@@ -421,8 +442,8 @@ def validate_compass_calibration_stock(img):
     # scaled internal bias. The FIFO block updates the cached bias/accuracy
     # together and still owns anomaly/ready handling. Neither is patched.
     for address, size, digest in (
-        (0x520e72, 190, "ddcdc7b2c82e92c65bc200de218dfea0fb94bd5398f3b34353c957d6fd331428"),
-        (0x4b96e8, 110, "7cf6f5e136d46e64e6f85c3117ab4bec0eed627983cf603cfb5baf93e66715e3"),
+        (0x55d92e, 190, "ddcdc7b2c82e92c65bc200de218dfea0fb94bd5398f3b34353c957d6fd331428"),
+        (0x4c6d68, 110, "26273062b0e2c82a848eb295423d9cee632c9d652385966954078d8f69ff863c"),
     ):
         if hashlib.sha256(img[g2f(address):g2f(address) + size]).hexdigest() != digest:
             raise ValueError(f"compass calibration stock ABI mismatch at {address:#x}")
@@ -523,39 +544,39 @@ def layout(img):
 
     # --- in-place live-code edits + bl retargets (targets are the appended addrs) ---
     in_place = [
-        (g2f(0x4caa60), "0ef009fa",
-         enc_bl(0x4caa60, base + _fn(built, "keyboard_dm_alloc_entry")["offset"]),
+        (g2f(0x4d7918), "02f029fb",
+         enc_bl(0x4d7918, base + _fn(built, "keyboard_dm_alloc_entry")["offset"]),
          "DM callback allocation: retain keyboard lifecycle on queue exhaustion"),
-        (g2f(0x4caab0), "0ef0e1f9",
-         enc_bl(0x4caab0, base + _fn(built, "keyboard_att_alloc_entry")["offset"]),
+        (g2f(0x4d7968), "02f001fb",
+         enc_bl(0x4d7968, base + _fn(built, "keyboard_att_alloc_entry")["offset"]),
          "ATT callback allocation: expose lost keyboard events as relay gaps"),
         *[(g2f(site), "0a681279", enc_bl(site, base + _fn(built, "keyboard_io_cap_entry")["offset"]),
            "SMP Pairing I/O capability: KeyboardDisplay only for owned keyboard")
-          for site in (0x60093e, 0x601298)],
-        (g2f(0x4cc1ec), "38b584b0",
-         enc_bw(0x4cc1ec, base + _fn(built, "keyboard_dispatch_entry")["offset"]),
+          for site in (0x607b0e, 0x608468)],
+        (g2f(0x4d9134), "38b584b0",
+         enc_bw(0x4d9134, base + _fn(built, "keyboard_dispatch_entry")["offset"]),
          "BLE app dispatcher: isolate explicitly enabled keyboard connection"),
-        (g2f(0x47911a), "38b584b0",
-         enc_bw(0x47911a, base + _fn(built, "faceclaw_ring_receive")["offset"]),
+        (g2f(0x4f2790), "38b584b0",
+         enc_bw(0x4f2790, base + _fn(built, "faceclaw_ring_receive")["offset"]),
          "ring receiver entry: timestamped unfiltered reports under framebuffer lease"),
         # Stock profile_ancc_process_msg branches both WRITE_RSP (9) and
-        # WRITE_CMD_RSP (10) to 0x4d8cde, which formerly skipped the gate.
+        # WRITE_CMD_RSP (10) to 0x4e9a02, which formerly skipped the gate.
         # Redirect that two-byte branch to the existing r0=event / BL gate path.
-        (g2f(0x4d8cde), "15e0", "fae7", "route ANCS write completions through relay event hook"),
+        (g2f(0x4e9a02), "15e0", "fae7", "route ANCS write completions through relay event hook"),
         *[(g2f(site), old, enc_bl(site, base + _fn(built, name)["offset"]), name)
           for site, old, name in [
-            (0x4d8cd8, "fef788ff", "cfw_ancs_event"),
-            (0x4d8cf4, "fef7e8fb", "cfw_ancs_open"),
-            (0x4d8d06, "fef7e7fb", "cfw_ancs_close")]],
-        (g2f(0x4ccb58), "39694d00",
+            (0x4e99fc, "fef788ff", "cfw_ancs_event"),
+            (0x4e9a18, "fef7e8fb", "cfw_ancs_open"),
+            (0x4e9a2a, "fef7e7fb", "cfw_ancs_close")]],
+        (g2f(0x4d9ad8), "3b6e4e00",
          struct.pack("<I", base + _fn(built, "cfw_ancs_write")["offset"] + 1).hex(),
          "connection-bound ANCS EUS write callback"),
         *[(g2f(site), old, enc_bl(site, message_bridge_addr),
            "bl faceclaw_input_bridge_received (ring relay and ordered private transport before worker pool)")
           for site, old in MESSAGE_BRIDGE_BL_SITES],
-        (g2f(MESSAGE_RX_BL_SITE[0]), MESSAGE_RX_BL_SITE[1],
-         enc_bl(MESSAGE_RX_BL_SITE[0], message_rx_addr),
-         "bl cfw_receive_packet (private SID-f0 probe before TPL reassembly)"),
+        *[(g2f(site), old, enc_bl(site, message_rx_addr),
+           "bl cfw_receive_packet (private SID-f0 probe before TPL reassembly)")
+          for site, old in MESSAGE_RX_BL_SITES],
         (g2f(BLE_2M_SITE[0]), BLE_2M_SITE[1], "7d 20",
          "Set Local Feature: enable LE 2M bit 8"),
         (g2f(BLE_FAST_INTERVAL_SITE[0]), BLE_FAST_INTERVAL_SITE[1], "06 00 06 00",
@@ -645,8 +666,8 @@ def build_patch_ops(img):
     checksum fixups collapse to just the (changed) main-app component."""
     # ANCS uses fixed stock SRAM and Cordio ABIs as well as patched call sites.
     # Authenticate the complete base, not just four-byte hook instructions.
-    if hashlib.sha256(img).hexdigest() != "187ccf2bcc5c17a212106e8a376745511e8289c4232b634a7ea94b9bf25a0979":
-        raise ValueError("ANCS relay requires the exact audited G2 2.3.0.24 image")
+    if hashlib.sha256(img).hexdigest() != "f6a55cd1826634830cf054897c9e8dbfa56705054db7e71bafaef1af608b652e":
+        raise ValueError("ANCS relay requires the exact audited G2 2.5.0.14 image")
     append, in_place, (idx, comp_off, old_ps) = layout(img)
 
     data = bytearray(img)
@@ -715,8 +736,8 @@ def build_patch_ops(img):
     return bytes(data), ops
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else "g2_2.3.0.24.bin"
-    dst = sys.argv[2] if len(sys.argv) > 2 else "g2_2.3.0.24_cfw.bin"
+    src = sys.argv[1] if len(sys.argv) > 1 else "g2_2.5.0.14.bin"
+    dst = sys.argv[2] if len(sys.argv) > 2 else "g2_2.5.0.14_cfw.bin"
     print("compiling injected blobs (build.py):")
     img = open(src, "rb").read()
     data, ops = build_patch_ops(img)

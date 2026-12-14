@@ -4,11 +4,11 @@ typedef void *(*malloc_fn)(uint32_t);
 typedef void (*free_fn)(void *);
 
 /* Stock mutex-protected EvenHub TLSF wrappers. Both load the arena pointer
- * from 0x20077ed0. Every CFW allocation comes from this heap (see ram_layout.h
+ * from 0x20078778. Every CFW allocation comes from this heap (see ram_layout.h
  * for its bounds). Nothing of ours lives in the LVGL arena, which is not cached
  * and so is slow for buffers that only the CPU touches. */
-#define FW_MALLOC  ((malloc_fn)0x0045855fU)         /* FUN_0045855e malloc(size) */
-#define FW_FREE    ((free_fn)0x004585a3U)           /* FUN_004585a2 free(ptr) */
+#define FW_MALLOC  ((malloc_fn)0x00481e77U)         /* FUN_00481e76 malloc(size) */
+#define FW_FREE    ((free_fn)0x00481ebbU)           /* FUN_00481eba free(ptr) */
 
 static void *cfw_malloc(uint32_t size);
 typedef struct {

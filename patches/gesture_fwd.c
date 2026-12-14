@@ -1,15 +1,16 @@
 /* Source-qualified gestures while Faceclaw owns the EvenHub framebuffer.
- * 2.3.0.24 dispatcher 0x44480a keeps source at r6[0], subtype at r6[2..5].
- * Its new menu-off checks discard press/release BEFORE the UI poster. Hook
- * each first state getter instead: owned events exit through 0x445182;
- * unowned events replay that getter and retain every stock guard and action.
- * All three sites have dead r1/r2 and a saved, eight-byte-aligned stock frame.
+ * 2.5.0.14 dispatcher 0x444868 keeps source at r6[0], subtype at r6[2..5].
+ * Its menu-off checks discard press/release BEFORE the UI poster. Hook each
+ * first state getter (press: the helper that wraps it) instead: owned events
+ * exit through the stock early return; unowned events replay the displaced
+ * call and retain every stock guard and action. All three sites have a saved,
+ * eight-byte-aligned stock frame.
  */
 typedef int *(*gesture_modelookup_t)(void *g);
 typedef int (*gesture_sysevt_t)(int, int, int, int, int, int);
-#define GESTURE_FW_MODE ((gesture_modelookup_t)0x0045decbu)
-#define GESTURE_FW_SYSEVT ((gesture_sysevt_t)0x004ef959u)
-#define GESTURE_UI_CTX (*(void *volatile *)0x200777fcu)
+#define GESTURE_FW_MODE ((gesture_modelookup_t)0x0045d88fu)
+#define GESTURE_FW_SYSEVT ((gesture_sysevt_t)0x00512db5u)
+#define GESTURE_UI_CTX (*(void *volatile *)0x20077f94u)
 #define GESTURE_APP_EVENHUB 0xe0
 #define GESTURE_ET_HEAD_UP 12   /* IMU sub-event 6 */
 #define GESTURE_ET_RING_PRESS 14 /* 13 was used by an experimental temple edge */
@@ -18,9 +19,9 @@ typedef int (*gesture_sysevt_t)(int, int, int, int, int, int);
 #define GESTURE_SUBTYPE_HEAD_UP    6u
 #define GESTURE_SUBTYPE_HEAD_DOWN  7u
 typedef unsigned (*headup_switch_t)(void);
-#define HEADUP_FW_SWITCH ((headup_switch_t)0x00467291u) /* FUN_00467290: settings->head_up_switch */
+#define HEADUP_FW_SWITCH ((headup_switch_t)0x00467691u) /* FUN_00467690: settings->head_up_switch */
 
-/* Wrap the dispatcher's mode lookup at 0x44484a. r6 holds the full input
+/* Wrap the dispatcher's mode lookup at 0x4448a8. r6 holds the full input
  * record: u16 source at +0, unaligned u32 subtype at +2. The return value is
  * still the original mode pointer, and stock dispatch continues.
  *
@@ -68,10 +69,17 @@ __attribute__((used, noinline)) static int faceclaw_gesture_event(
     return 0;
 }
 
-/* BL sites: press 0x444940, release 0x444d08, tap-long 0x44499c.
- * Preserve an aligned shim frame, and restore it on either exit. The stock
- * success epilogue returns zero and unwinds the caller's 56-byte frame.
- * The unchanged path calls the displaced no-argument getter at 0x464826. */
+/* Owned events leave through the stock success epilogue at 0x445166
+ * (`movs r0,#0; add sp,#0x44; pop {r4-r7,pc}`), which unwinds the caller's
+ * 88-byte frame. r6 still holds the input record on 2.5.0.14. */
+#define GESTURE_SUCCESS_EPILOGUE_LO "0x5167" /* 0x00445167 | Thumb */
+#define GESTURE_SUCCESS_EPILOGUE_HI "0x0044"
+#define GESTURE_GETTER_LO "0x4c3b"           /* 0x00464c3b | Thumb */
+#define GESTURE_GETTER_HI "0x0046"
+
+/* BL sites: release 0x444cf6, tap-long 0x44498a. Both call the no-argument
+ * getter at 0x464c3a with r1/r2 dead. Preserve an aligned shim frame, and
+ * restore it on either exit; the unchanged path replays the getter. */
 #define GESTURE_ENTRY(name, event) \
 __attribute__((naked)) int name(void) { \
     __asm volatile( \
@@ -82,23 +90,50 @@ __attribute__((naked)) int name(void) { \
         "cmp r0, #0\n\t" \
         "beq 1f\n\t" \
         "add sp, #8\n\t" \
-        "movw r0, #0x5183\n\t" \
-        "movt r0, #0x0044\n\t" /* 0x00445183: success epilogue | Thumb */ \
+        "movw r0, #" GESTURE_SUCCESS_EPILOGUE_LO "\n\t" \
+        "movt r0, #" GESTURE_SUCCESS_EPILOGUE_HI "\n\t" \
         "bx r0\n" \
         "1:\n\t" \
-        "movw r3, #0x4827\n\t" \
-        "movt r3, #0x0046\n\t" /* 0x00464827: stock getter | Thumb */ \
+        "movw r3, #" GESTURE_GETTER_LO "\n\t" \
+        "movt r3, #" GESTURE_GETTER_HI "\n\t" \
         "blx r3\n\t" \
         "pop {r3, pc}" \
         ::: "memory"); \
 }
-GESTURE_ENTRY(gesture_press, "9")
 GESTURE_ENTRY(gesture_release, "10")
 GESTURE_ENTRY(gesture_short_long, "11")
 #undef GESTURE_ENTRY
 
+/* Press: 2.5.0.14 moved the subtype-3 getter into the helper
+ * 0x444122(source, ctx), called by `bl` at 0x44495e. Its result is
+ * 0 = post, 1 = return 0 from the dispatcher (suppress), else stock policy.
+ * The shim replaces that BL: owned events return 1, so the dispatcher takes
+ * its own early exit; unowned events tail-call the helper with r0/r1 intact. */
+#define GESTURE_PRESS_HELPER_LO "0x4123" /* 0x00444123 | Thumb */
+#define GESTURE_PRESS_HELPER_HI "0x0044"
+#define GESTURE_PRESS_SUPPRESS "1" /* helper result: dispatcher returns 0 */
+__attribute__((naked)) int gesture_press(void)
+{
+    __asm volatile(
+        "push {r0, r1, r2, lr}\n\t"
+        "mov r0, r6\n\t"
+        "movs r1, #9\n\t"
+        "bl faceclaw_gesture_event\n\t"
+        "cmp r0, #0\n\t"
+        "beq 1f\n\t"
+        "add sp, #12\n\t"
+        "movs r0, #" GESTURE_PRESS_SUPPRESS "\n\t"
+        "pop {pc}\n"
+        "1:\n\t"
+        "pop {r0, r1, r2, lr}\n\t"
+        "movw r12, #" GESTURE_PRESS_HELPER_LO "\n\t"
+        "movt r12, #" GESTURE_PRESS_HELPER_HI "\n\t"
+        "bx r12"
+        ::: "memory");
+}
+
 /* Idle-input forwarding at the display thread's type-7 input dispatcher: the
- * `bl SVC_Settings_AppLaunchCheck` at 0x467cf4 (FUN_0046f402, which fails only
+ * `bl SVC_Settings_AppLaunchCheck` at 0x4680f6 (FUN_00470a7a, which fails only
  * for OTA, silent mode or product test). The stock result passes through
  * unchanged; when it is 1 the record (u16 source at +2, u32 subtype at +4) is
  * handed to faceclaw_idle_input_forward before the stock idle policy acts on
@@ -117,16 +152,16 @@ int headup_gate_impl(int stock_result, const unsigned char *message)
     return stock_result;
 }
 
-/* Replaces `bl FUN_0046f402` at 0x467cf4. r4 is dead at the site but is
+/* Replaces `bl FUN_00470a7a` at 0x4680f6. r4 is dead at the site but is
  * preserved anyway; after our two-word push the caller's message slot
- * ([sp, #0xc] at the BL) sits at [sp, #0x14]. */
+ * ([sp, #0x14] at the BL on 2.5.0.14) sits at [sp, #0x1c]. */
 __attribute__((naked)) int headup_gate(void)
 {
     __asm volatile(
         "push {r4, lr}\n\t"
-        "ldr r4, [sp, #0x14]\n\t"
-        "movw r0, #0xf403\n\t"
-        "movt r0, #0x0046\n\t" /* 0x0046f402: stock idle gate | Thumb */
+        "ldr r4, [sp, #0x1c]\n\t"
+        "movw r0, #0x0a7b\n\t"
+        "movt r0, #0x0047\n\t" /* 0x00470a7b: stock idle gate | Thumb */
         "blx r0\n\t"
         "mov r1, r4\n\t"
         "bl headup_gate_impl\n\t"
@@ -135,7 +170,7 @@ __attribute__((naked)) int headup_gate(void)
 }
 
 /* Faceclaw/19: preserve each complete R1 report BEFORE the stock 100-tick
- * suppression at 0x47913e. While the framebuffer lease is held, these reports
+ * suppression at 0x4f27b4. While the framebuffer lease is held, these reports
  * go to the phone once, through the right lens. Left ingress relays the raw
  * report across the existing ordered frame bridge before phone serialization.
  * No lease (including expiry), legacy reports and other packet families replay
@@ -185,7 +220,7 @@ __attribute__((used, noinline)) static int faceclaw_ring_report(
     p[13]='R'; p[14]='I'; p[15]=1; p[16]=1;
     p[17]=report[4]; p[18]=report[5]; p[19]=report[6]; p[20]=0;
     for (unsigned i=0; i<4; ++i) p[21+i]=report[7+i];
-    /* Match the stock SysEvent sender at 0x4efb92. FW_SEND creates a
+    /* Match the stock SysEvent sender at 0x512ffa. FW_SEND creates a
      * reply (flag 0), which the phone correctly rejects as an input event. */
     ((send_fn)FW_NOTIFY_SEND)(1, 0xe0, p, 25);
     return 1;
@@ -208,8 +243,8 @@ __attribute__((naked)) int faceclaw_ring_receive(void)
         "pop {r0-r4, lr}\n\t"
         "push {r3,r4,r5,lr}\n\t"
         "sub sp, #16\n\t"
-        "movw r3, #0x911f\n\t"
-        "movt r3, #0x0047\n\t" /* 0x0047911f: original body | Thumb */
+        "movw r3, #0x2795\n\t"
+        "movt r3, #0x004f\n\t" /* 0x004f2795: original body | Thumb */
         "bx r3"
         ::: "memory");
 }
