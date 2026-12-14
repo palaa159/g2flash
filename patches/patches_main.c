@@ -33,6 +33,10 @@
 #include "display_list.c"
 #include "zlib_glue.c"
 #include "message_transport.c"
+// Control-plane modules (settings, peripherals, keyboard, ANCS) are built for
+// size: the 2.5.0.14 temple rejects a main image larger than the Thai build's
+// proven size at the pogo-OTA finish, and nothing here is per-pixel work.
+#pragma clang attribute push (__attribute__((minsize)), apply_to = function)
 #include "panel.c"
 #include "brightness.c"
 #include "compass.c"
@@ -47,3 +51,4 @@
 #include "debug.c"
 
 #include "ancs_relay.c"
+#pragma clang attribute pop

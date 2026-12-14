@@ -139,3 +139,9 @@ void *memset(void *dst, int value, size_t size) {
     }
     return dst;
 }
+
+/* Size-optimized (minsize) code zeroes structs with this AEABI helper instead
+ * of inline stores; the blob links nothing external, so it lives here. */
+void __aeabi_memclr4(void *dst, size_t size) {
+    memset(dst, 0, size);
+}
