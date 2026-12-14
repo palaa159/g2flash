@@ -15,9 +15,10 @@ arms report, and offers the update when it is older than the base.
 | Download | `cdn.evenreal.co/firmware/1dbdf37b….bin` | `cdn.evenreal.co/firmware/c012331bc3a6f6842c0a999cf7df27c5.bin` |
 | Main-app file offset | `addr - 0x379bf5` | `addr - 0x378d13` |
 | Stock main-app end | `0x7cda60` | `0x7d9b54` |
-| CFW blob | 71,056 B | 86,256 B (adds zlib inflate) |
-| CFW programmed end | — | `0x7eec44`, 4 KiB under the `0x7f0000` ceiling |
-| CFW output SHA-256 | `69da9e2b…6b6d` | `f0eb6352…8cdd` |
+| CFW blob | 71,056 B | 71,568 B (adds zlib inflate; control-plane modules built `minsize`) |
+| CFW programmed end | — | `0x7eb2e4`, 19 KiB under the `0x7f0000` ceiling |
+| Apollo main payload | 3,800 KB | 3,879,684 B (must stay at or under 3,886,152 B; see below) |
+| CFW output SHA-256 | `69da9e2b…6b6d` | `cf16827d…206a` |
 
 ## How the addresses were ported
 
@@ -117,11 +118,19 @@ re-reviewed for 2.5.0.14 (ASCII text and one instruction pair).
   0x52-0x55) untouched and still reports version 2.5.0.14. That is what Case-USB
   recovery needs to write stock 2.5.0.14 back, and nothing on 2.3.0.24 gave that.
 - **Thai font firmware cannot be combined into this image.** The even-g2-thai
-  append is 78,036 B and this CFW is 86,256 B, 164 KB together from `0x7d9b54`.
+  append is 78,036 B and this CFW is 71,568 B, 146 KB together from `0x7d9b54`.
   That runs past the OTA flag (`0x7fe000`) and the end of MRAM. Faceclaw does not
   need it: the phone renders all Faceclaw text, Thai included. Stock screens
   (shown when Faceclaw is not in control) lose Thai glyphs while this CFW is
   installed. Both images hook the settings reply at `0x4b68d2`, so they could not
   simply be stacked anyway.
-- **MRAM headroom is about 4 KiB** under the conservative `0x7f0000` ceiling.
-  Measure the blob early when adding features.
+- **Main payload size is capped by the Case-USB path, not MRAM.** The first
+  hardware attempt (left temple, 2026-12-14) sent an 86,256 B blob (main payload
+  3,894,372 B). The temple accepted every DATA record, then rejected FINISH
+  (0x55) with status 1, which stock 2.5.0.14 returns when its readback of the
+  staged file fails the size/CRC check (`ota.service` around `0x448bec`). The
+  CRC32C was correct; the Thai build (main 3,886,152 B) passes the same step.
+  The temple stayed on its previous image. So the blob now builds panel through
+  ANCS (`patches_main.c`) with `minsize`, which brings the main payload to
+  3,879,684 B, under the proven Thai size. The exact limit is not yet known:
+  keep the main payload at or under 3,886,152 B until it is.
