@@ -15,7 +15,11 @@ different JSON; that's expected, and it's why the JSON — not the compiler — 
 committed artifact.
 
 Usage:
-  python3 gen_patches.py <base.bin> <out.json>
+  python3 gen_patches.py [--with-thai] <base.bin> <out.json>
+
+--with-thai layers the CFW over the even-g2-thai font build (patches/thai/,
+see thai_underlay.py) and writes the combined Faceclaw + Thai patch set:
+  python3 patches/gen_patches.py --with-thai g2_2.5.0.14.bin patches/cfw_thai_patches.json
 
 Regenerate the committed patch set after changing any of the injected C sources:
   python3 patches/gen_patches.py g2_2.5.0.14.bin patches/cfw_patches.json
@@ -26,18 +30,20 @@ import sys, os, json, hashlib
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
 
-from patch_compress import build_patch_ops
+from patch_compress import build_patch_ops, load_underlay
 
 
 def main():
-    if len(sys.argv) != 3:
-        print("usage: gen_patches.py <base.bin> <out.json>", file=sys.stderr)
+    args = [a for a in sys.argv[1:] if a != "--with-thai"]
+    with_thai = len(args) != len(sys.argv) - 1
+    if len(args) != 2:
+        print("usage: gen_patches.py [--with-thai] <base.bin> <out.json>", file=sys.stderr)
         sys.exit(2)
-    base_path, out_path = sys.argv[1], sys.argv[2]
+    base_path, out_path = args
 
     img = open(base_path, "rb").read()
     print("compiling injected blobs (build.py):")
-    data, ops = build_patch_ops(img)
+    data, ops = build_patch_ops(img, load_underlay(img, with_thai))
 
     spec = {
         "base": os.path.basename(base_path),

@@ -32,6 +32,8 @@
 #   ./build_cfw.sh --force-download # re-download the stock image even if cached
 #   ./build_cfw.sh --update-patches # regenerate & OVERWRITE patches/cfw_patches.json
 #                                   #   from clang (use after editing patch sources)
+#   ./build_cfw.sh --with-thai      # Faceclaw + Thai font: patches/cfw_thai_patches.json
+#                                   #   -> g2_2.5.0.14_cfw_thai.bin (see patches/thai/)
 #   ./build_cfw.sh --help
 #
 # WARNING: flashing custom firmware voids your warranty and can brick the
@@ -48,6 +50,11 @@ GEN="patches/gen_patches.py"      # clang: (re)generate the patch set
 APPLY="patches/apply_patches.py"  # no clang: replay the patch set onto BASE
 BASE_SHA256="f6a55cd1826634830cf054897c9e8dbfa56705054db7e71bafaef1af608b652e"
 OUT_SHA256="54537311ad368d0fdccdb95efa4c0f46723f4f39f42cbf93da50e7a7b57b9ce6"
+# --with-thai: the CFW layered over the even-g2-thai font build
+THAI_OUT="g2_2.5.0.14_cfw_thai.bin"
+THAI_PATCH_JSON="patches/cfw_thai_patches.json"
+THAI_OUT_SHA256="088f096d9e60e7532ced5b1d5d50339d03e3625f0c0d8b20e6a4b1d611da3c38"
+GEN_FLAGS=()
 
 SKIP_VENV=0
 FORCE_DOWNLOAD=0
@@ -59,6 +66,9 @@ for arg in "$@"; do
     --skip-venv)      SKIP_VENV=1 ;;
     --force-download) FORCE_DOWNLOAD=1 ;;
     --update-patches) UPDATE_PATCHES=1 ;;
+    --with-thai)
+      OUT="$THAI_OUT"; PATCH_JSON="$THAI_PATCH_JSON"; OUT_SHA256="$THAI_OUT_SHA256"
+      GEN_FLAGS=(--with-thai) ;;
     -h|--help)
       awk 'NR==1{next} /^#/{sub(/^# ?/,""); print; next} {exit}' "$0"
       exit 0 ;;
@@ -153,12 +163,12 @@ fi
 if [ "$UPDATE_PATCHES" -eq 1 ]; then
   clang_cross_ok || die "--update-patches needs a working clang thumbv7em cross-compiler"
   say "regenerating committed patch set with clang ($PATCH_JSON)"
-  python3 "$GEN" "$BASE" "$PATCH_JSON"
+  python3 "$GEN" ${GEN_FLAGS[@]+"${GEN_FLAGS[@]}"} "$BASE" "$PATCH_JSON"
   ok "patch set regenerated — review & commit $PATCH_JSON"
 elif clang_cross_ok; then
   say "clang found — regenerating patch set to check reproducibility"
   TMP_JSON="$(mktemp)"
-  if python3 "$GEN" "$BASE" "$TMP_JSON" >/dev/null 2>&1; then
+  if python3 "$GEN" ${GEN_FLAGS[@]+"${GEN_FLAGS[@]}"} "$BASE" "$TMP_JSON" >/dev/null 2>&1; then
     if diff -q "$PATCH_JSON" "$TMP_JSON" >/dev/null 2>&1; then
       ok "clang reproduces the committed patch set exactly"
     else

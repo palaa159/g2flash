@@ -79,6 +79,15 @@ void keyboard_apply_control(const uint8_t *data, uint32_t len);
 typedef void (*display_start_fn)(unsigned app_id, void *arg, unsigned arg_len, void *cb);
 
 #define FW_SEND 0x00482eb1 /* FUN_00482eb0 | thumb bit */
+/* Where the settings READ reply goes after the Faceclaw fields are appended.
+ * Stock send by default. The combined Faceclaw + Thai build (patch_compress.py
+ * --with-thai) passes Thai's settings wrapper here, which appends its own
+ * fields and then calls the stock send. Readers take the first field 100
+ * (Faceclaw's app) or the last (even-g2-thai's read_thai_info.py), so each sees
+ * its own revision string. */
+#ifndef SETTINGS_NEXT_SEND
+#define SETTINGS_NEXT_SEND FW_SEND
+#endif
 #define FW_NOTIFY_SEND 0x00482fe1u /* FUN_00482fe0 | thumb bit */
 #define FW_PB_DECODE ((pb_decode_fn)0x004a66ddu)       /* FUN_004a66dc */
 #define FW_DISPLAY_START ((display_start_fn)0x0046ac9fu) /* FUN_0046ac9e */
@@ -522,5 +531,5 @@ int settings_send_wrapper(int type, int sid, unsigned char *buf, unsigned len) {
         len = mic_append_status(buf, len, SETTINGS_RESPONSE_CAPACITY);
         len = ring_battery_append_status(buf, len, SETTINGS_RESPONSE_CAPACITY);
     }
-    return ((send_fn)FW_SEND)(type, sid, buf, len);
+    return ((send_fn)SETTINGS_NEXT_SEND)(type, sid, buf, len);
 }
