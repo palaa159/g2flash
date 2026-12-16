@@ -117,13 +117,11 @@ re-reviewed for 2.5.0.14 (ASCII text and one instruction pair).
 - **Rollback.** The CFW leaves the stock pogo-UART OTA handlers (commands
   0x52-0x55) untouched and still reports version 2.5.0.14. That is what Case-USB
   recovery needs to write stock 2.5.0.14 back, and nothing on 2.3.0.24 gave that.
-- **Thai font firmware cannot be combined into this image.** The even-g2-thai
-  append is 78,036 B and this CFW is 71,568 B, 146 KB together from `0x7d9b54`.
-  That runs past the OTA flag (`0x7fe000`) and the end of MRAM. Faceclaw does not
-  need it: the phone renders all Faceclaw text, Thai included. Stock screens
-  (shown when Faceclaw is not in control) lose Thai glyphs while this CFW is
-  installed. Both images hook the settings reply at `0x4b68d2`, so they could not
-  simply be stacked anyway.
+- **Thai font: use the combined build.** `./build_cfw.sh --with-thai`
+  (`patches/cfw_thai_patches.json`, output `088f096d…3c38`) layers this CFW over
+  the even-g2-thai build, so stock screens keep Thai while Faceclaw runs. See
+  "Faceclaw + Thai" below. The plain build has no Thai on stock screens; the
+  phone still renders Faceclaw's own Thai text either way.
 - **The main payload must end on the Case-USB tail that is proven to pass.**
   Stock 2.5.0.14's pogo-OTA DATA handler (`_pt_ota_transmit_file_locked`,
   around `0x490d28`) gathers the WebFlasher's 1,000-byte `0x54` records into
@@ -146,3 +144,55 @@ re-reviewed for 2.5.0.14 (ASCII text and one instruction pair).
   Why shorter tails fail is not known; the padding keeps every build on the one
   shape proven to pass. The `minsize` build of the control-plane modules stays,
   since it costs nothing and leaves headroom.
+
+## Faceclaw + Thai (`--with-thai`)
+
+`patches/thai_underlay.py` takes the vendored even-g2-thai patch set
+(`patches/thai/`, the `a14798f2` image flashed on both temples) and keeps its
+code exactly as tested, at the same addresses. Only the compact font's palette
+and compressed bitmaps are dropped (20,600 B): the native-A1 renderer reads the
+header, size records and glyph records only. The atlas and native glyph tables
+move down by that much, and their ten absolute pointers (eight descriptor
+addresses in the code, two per descriptor) are relocated. Every other code word
+is checked not to point into the moved range.
+
+| Region | MRAM | Size |
+| --- | --- | --- |
+| stock main app | `0x438000`..`0x7d9b54` | 3,808,116 B payload |
+| Thai code + font records + atlas + native tables | `0x7d9b54`..`0x7e7bb0` | 57,436 B |
+| Faceclaw blob | `0x7e7bb0`.. | 71,568 B |
+| zero padding to the 4,152-B Case-USB tail | ..`0x7f9f18` | |
+
+Main payload 3,940,152 B. Five Thai hooks go in as tested. The sixth, the
+settings READ `bl` at `0x4b68d2`, is Faceclaw's: its wrapper is built with
+`-DSETTINGS_NEXT_SEND=0x007da4ddu` and calls Thai's wrapper, which calls the
+stock send. The reply carries field 100 twice, `Faceclaw/45` then `g2-thai/1`,
+plus Thai's field 120 self-test. Faceclaw's app reads the first field 100;
+even-g2-thai's `read_thai_info.py` keeps the last. The only byte difference in
+the Faceclaw blob from the plain build is that one literal.
+
+Checked offline:
+- the plain build still reproduces `54537311…9ce6` exactly;
+- in the combined image, the Thai region and hooks equal the slim Thai image
+  byte for byte, apart from the shared settings `bl`;
+- even-g2-thai's unicorn device-path tests pass on the combined image (16 tests,
+  including all 1,104 canonical and 680 contextual glyph checks), with the atlas
+  address moved by the 20,600 B;
+- an emulated settings READ walks Faceclaw's wrapper, then Thai's, then the
+  stock send, and Thai's self-test reports all five checks passing.
+
+### MRAM ceiling
+
+`APP_MAX_END` is `0x7fc000` (8 KB below the OTA flag) in both
+`patch_compress.py` and `g2flash.py`. Evidence that `0x7f0000..0x7fdfff` is free
+on 2.5.0.14: a scan of the stock main app for literal-pool words and movw/movt
+pairs finds references only to `0x7fe000` (OTA flag, 3 sites) and `0x7ff000`
+(settings page, 14 sites). The KV and NV databases live on external NOR (FAL
+table at `0x6ea79c`: "kvdb" at norflash `0x1fc0000`, "NVdb" at `0x1ff8000`), not
+in MRAM. even-g2-thai already uses `0x7fe000` as its ceiling. Nothing has yet
+been programmed above `0x7ecc28` on hardware, so the first combined flash is
+also the first test of this band.
+
+Under the CFW, LVGL's heap is 0x86000 instead of 0xcd000 (see RAM layout). Thai
+allocates its per-size runtime fonts there with `lv_malloc`; if that ever fails,
+Thai falls back to the stock fonts.

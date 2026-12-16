@@ -77,7 +77,15 @@ APP_LOAD_ADDR = 0x00438000   # bootloader XIP-programs the main app here
 APP_PREAMBLE  = 0x20         # it programs payload[0x20:], so payload[k] -> 0x438000 + k - 0x20
 OTA_FLAG_ADDR = 0x007FE000   # OTA magic word (last 8 KB of MRAM)
 MRAM_END      = 0x00800000
-APP_MAX_END   = 0x007F0000   # conservative ceiling: leave the top ~56 KB for NV + flag
+# Ceiling for the programmed main app. Stock 2.5.0.14 main code addresses only two
+# MRAM words above its own end: the OTA flag (0x7fe000, 3 sites) and the settings
+# page (0x7ff000, 14 sites); a literal and movw/movt scan of 0x7f0000..0x7fdfff
+# finds nothing. Its KV and NV databases are on external NOR (FAL partitions
+# "kvdb" and "NVdb" at norflash 0x1fc0000 / 0x1ff8000, table at 0x6ea79c), not in
+# MRAM. The even-g2-thai build uses OTA_FLAG_ADDR as its ceiling. Keep an 8 KB
+# guard below the flag. See docs/firmware-rebase-2.5.0.md. Keep in sync with
+# g2flash.py APP_MAX_END.
+APP_MAX_END   = 0x007FC000
 BLOB_ALIGN    = 4            # 4-byte-align each appended blob (Thumb literal pools)
 
 # Case-USB (pogo-OTA 0x52..0x55) tail shape. Stock 2.5.0.14's DATA handler
@@ -371,11 +379,12 @@ def enc_bw(pc, target):
     hw2 = 0x9000 | (j1 << 13) | (j2 << 11) | imm11
     return bytes([hw1 & 0xFF, hw1 >> 8, hw2 & 0xFF, hw2 >> 8]).hex()
 
-def build_blob(src):
+def build_blob(src, defines=()):
     """Compile patches/<src> via build.py --json and return the parsed dict
-    ({text, text_len, functions:[{name,offset,size,bytes}]})."""
+    ({text, text_len, functions:[{name,offset,size,bytes}]}). `defines` are
+    extra -D flags."""
     cmd = ["python3", os.path.join(SCRIPT_DIR, "build.py"),
-           os.path.join(SCRIPT_DIR, src), "--json"]
+           os.path.join(SCRIPT_DIR, src), *defines, "--json"]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit(f"build.py failed for {src}:\n{r.stderr or r.stdout}")
@@ -460,11 +469,16 @@ def validate_compass_calibration_stock(img):
             raise ValueError(f"compass calibration stock ABI mismatch at {address:#x}")
 
 
-def layout(img):
+def layout(img, underlay=None):
     """Compile the single injected code blob (patches_main.c, which #includes every
     patch source) and append it at the tail of the main-app payload. Returns
     (append_bytes, in_place_patches, mainapp=(idx,off,old_ps)). Enforces the MRAM
-    ceiling (duplicate of g2flash.check_mainapp_fits_mram)."""
+    ceiling (duplicate of g2flash.check_mainapp_fits_mram).
+
+    With `underlay` (thai_underlay.ThaiUnderlay), the Thai build goes first, at
+    the addresses it was tested at: its bytes right after stock, its hooks in
+    place. The Faceclaw blob follows it, and the settings reply runs Faceclaw's
+    wrapper, then Thai's, then stock's."""
     audit = validate_stock(img)
     validate_ring_battery_stock(img)
     validate_message_transport_stock(img)
@@ -502,9 +516,15 @@ def layout(img):
     # z_stream zalloc/zfree pair, the seq_tick osTimer callback) does so with plain `&fn`,
     # which -fropi compiles to a PC-relative, relocation-free sequence. So we compile once
     # and each entry address here is just base + the function's offset in the one blob.
-    blob_off = align_up(old_ps, BLOB_ALIGN)
+    under = underlay.append if underlay else b""
+    blob_off = align_up(old_ps + len(under), BLOB_ALIGN)
     base = mram_addr(blob_off)
-    built = build_blob("patches_main.c")
+    defines = ()
+    if underlay:
+        defines = (f"-DSETTINGS_NEXT_SEND=0x{underlay.settings_wrapper | 1:08x}u",)
+        print(f"  Thai underlay @ MRAM 0x{mram_addr(old_ps):08x}  +{len(under)} B; "
+              f"settings reply -> Thai 0x{underlay.settings_wrapper:08x} -> stock")
+    built = build_blob("patches_main.c", defines)
     blob = bytes.fromhex(built["text"])
 
     # injected entry points, resolved from the single blob's function table. These are all
@@ -529,12 +549,13 @@ def layout(img):
     compass_accuracy_addr = base + _fn(built, "compass_preserve_accuracy")["offset"]
 
     # --- assemble the appended payload bytes (old_ps .. end) ---
-    pad = blob_off - old_ps                     # alignment gap before the blob
+    pad = blob_off - old_ps                     # underlay + alignment gap before the blob
     # Read-only constants can end on an odd byte. Keep the programmed main-app
     # payload word-aligned, just like the donor, with explicit zero padding.
     end_off = align_up(blob_off + len(blob), BLOB_ALIGN)
     end_off += (POGO_OTA_FINAL_BLOCK_BYTES - end_off) % POGO_OTA_BLOCK_BYTES
     append = bytearray(end_off - old_ps)
+    append[:len(under)] = under
     append[pad:pad + len(blob)] = blob
 
     # --- MRAM ceiling check (duplicate of g2flash.check_mainapp_fits_mram) ---
@@ -647,7 +668,27 @@ def layout(img):
          "bl compass_preserve_accuracy (retain magnetic calibration under Faceclaw framebuffer lease)"),
     ]
     validate_footprint(img, in_place, audit)
+    if underlay:
+        in_place += thai_in_place(img, underlay, in_place)
     return bytes(append), in_place, (idx, comp_off, old_ps)
+
+def thai_in_place(img, underlay, faceclaw_in_place):
+    """Thai's hooks, minus the settings bl that Faceclaw's chained wrapper owns.
+    Each must keep its stock bytes and stay clear of every Faceclaw write."""
+    sites = {off for off, *_ in faceclaw_in_place}
+    if underlay.settings_site not in sites:
+        raise ValueError("Faceclaw no longer hooks the settings bl Thai hooks")
+    spans = sorted((off, off + len(hx(new))) for off, _old, new, _ in faceclaw_in_place)
+    ops = []
+    for off, old, new, desc in underlay.inplace:
+        if off == underlay.settings_site:
+            continue
+        if bytes(img[off:off + len(old)]) != old:
+            raise ValueError(f"stock bytes differ: {desc}")
+        if any(lo < off + len(new) and off < hi for lo, hi in spans):
+            raise ValueError(f"Thai hook overlaps a Faceclaw patch: {desc}")
+        ops.append((off, old.hex(), new.hex(), desc))
+    return ops
 
 def hx(s):
     return bytes.fromhex(s.replace(" ", ""))
@@ -664,7 +705,7 @@ def crc32c_msb(buf, _t=[]):
         crc = ((crc << 8) & 0xffffffff) ^ _t[((crc >> 24) ^ byte) & 0xff]
     return crc
 
-def build_patch_ops(img):
+def build_patch_ops(img, underlay=None):
     """Compile the injected blobs (needs clang) and return (patched_data, ops).
 
     `ops` is the clang-free description of the whole transform: a list of
@@ -680,7 +721,7 @@ def build_patch_ops(img):
     # Authenticate the complete base, not just four-byte hook instructions.
     if hashlib.sha256(img).hexdigest() != "f6a55cd1826634830cf054897c9e8dbfa56705054db7e71bafaef1af608b652e":
         raise ValueError("ANCS relay requires the exact audited G2 2.5.0.14 image")
-    append, in_place, (idx, comp_off, old_ps) = layout(img)
+    append, in_place, (idx, comp_off, old_ps) = layout(img, underlay)
 
     data = bytearray(img)
     ops = []
@@ -747,12 +788,20 @@ def build_patch_ops(img):
 
     return bytes(data), ops
 
+def load_underlay(img, with_thai):
+    if not with_thai:
+        return None
+    import thai_underlay
+    return thai_underlay.load(img)
+
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else "g2_2.5.0.14.bin"
-    dst = sys.argv[2] if len(sys.argv) > 2 else "g2_2.5.0.14_cfw.bin"
+    args = [a for a in sys.argv[1:] if a != "--with-thai"]
+    with_thai = len(args) != len(sys.argv) - 1
+    src = args[0] if len(args) > 0 else "g2_2.5.0.14.bin"
+    dst = args[1] if len(args) > 1 else "g2_2.5.0.14_cfw.bin"
     print("compiling injected blobs (build.py):")
     img = open(src, "rb").read()
-    data, ops = build_patch_ops(img)
+    data, ops = build_patch_ops(img, load_underlay(img, with_thai))
 
     # Prove the clang-free op list reproduces the compiled image exactly, so the
     # patches/cfw_patches.json that gen_patches.py emits from `ops` is faithful.
