@@ -524,7 +524,16 @@ int settings_send_wrapper(int type, int sid, unsigned char *buf, unsigned len) {
         // firmware report the same revision. The app tells the bases apart by
         // the stock version the arms report (BASE_STOCK_VERSION in Faceclaw's
         // app/g2/firmware-compat.ts).
+#ifdef CFW_LITE
+        // A lite build (CFW_LITE, lite_stubs.c) leaves out mic control, the
+        // R1 ring, the Bluetooth keyboard, iPhone notifications, ALS and the
+        // compass. The app reads the revision with parseInt, so "45 lite"
+        // stays revision 45; it checks for CFW_LITE_SUFFIX (Faceclaw's
+        // app/g2/firmware-compat.ts) to hide those features.
+        static const char caps[] = "Faceclaw/45 lite";
+#else
         static const char caps[] = "Faceclaw/45";
+#endif
         len = pb_append_bytes_field(buf, len, SETTINGS_RESPONSE_CAPACITY,
                                     100u, (const unsigned char *)caps,
                                     (unsigned)sizeof(caps) - 1u);
