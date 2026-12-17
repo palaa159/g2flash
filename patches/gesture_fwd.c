@@ -184,6 +184,7 @@ __attribute__((naked)) int headup_gate(void)
  */
 #define FACECLAW_BRIDGE_RING_REPORT 3u
 
+#ifndef CFW_LITE
 __attribute__((used, noinline)) static int faceclaw_ring_report(
     const unsigned char *report, unsigned length)
 {
@@ -248,6 +249,7 @@ __attribute__((naked)) int faceclaw_ring_receive(void)
         "bx r3"
         ::: "memory");
 }
+#endif
 
 /* Wrap the existing three ordered bridge-arrival hooks. Ring reports use a
  * new kind in the private SID-f0 envelope: [3, origin=LEFT, raw R1 bytes(11)].
@@ -258,6 +260,9 @@ __attribute__((naked)) int faceclaw_ring_receive(void)
 uint32_t faceclaw_input_bridge_received(uint32_t app_id, const uint8_t *data,
                                         uint32_t length, uint16_t event)
 {
+#ifdef CFW_LITE
+    return cfw_message_bridge_received(app_id, data, length, event);
+#else
     if (app_id != CFW_MESSAGE_SID || !data || !length ||
         data[0] != FACECLAW_BRIDGE_RING_REPORT)
         return cfw_message_bridge_received(app_id, data, length, event);
@@ -265,4 +270,5 @@ uint32_t faceclaw_input_bridge_received(uint32_t app_id, const uint8_t *data,
     if (data[1] != CFW_MESSAGE_LEFT) return 0xau;
     if (FW_SIDE_ID() == 1) faceclaw_ring_report(data + 2, 11);
     return 0;
+#endif
 }

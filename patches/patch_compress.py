@@ -469,7 +469,7 @@ def validate_compass_calibration_stock(img):
             raise ValueError(f"compass calibration stock ABI mismatch at {address:#x}")
 
 
-def layout(img, underlay=None):
+def layout(img, underlay=None, lite=False):
     """Compile the single injected code blob (patches_main.c, which #includes every
     patch source) and append it at the tail of the main-app payload. Returns
     (append_bytes, in_place_patches, mainapp=(idx,off,old_ps)). Enforces the MRAM
@@ -478,7 +478,10 @@ def layout(img, underlay=None):
     With `underlay` (thai_underlay.ThaiUnderlay), the Thai build goes first, at
     the addresses it was tested at: its bytes right after stock, its hooks in
     place. The Faceclaw blob follows it, and the settings reply runs Faceclaw's
-    wrapper, then Thai's, then stock's."""
+    wrapper, then Thai's, then stock's.
+
+    `lite` builds with CFW_LITE (lite_stubs.c): no keyboard, R1 ring relay,
+    ANCS, mic control, ALS or compass, and none of their stock hooks."""
     audit = validate_stock(img)
     validate_ring_battery_stock(img)
     validate_message_transport_stock(img)
@@ -519,9 +522,9 @@ def layout(img, underlay=None):
     under = underlay.append if underlay else b""
     blob_off = align_up(old_ps + len(under), BLOB_ALIGN)
     base = mram_addr(blob_off)
-    defines = ()
+    defines = ("-DCFW_LITE",) if lite else ()
     if underlay:
-        defines = (f"-DSETTINGS_NEXT_SEND=0x{underlay.settings_wrapper | 1:08x}u",)
+        defines += (f"-DSETTINGS_NEXT_SEND=0x{underlay.settings_wrapper | 1:08x}u",)
         print(f"  Thai underlay @ MRAM 0x{mram_addr(old_ps):08x}  +{len(under)} B; "
               f"settings reply -> Thai 0x{underlay.settings_wrapper:08x} -> stock")
     built = build_blob("patches_main.c", defines)
@@ -544,9 +547,6 @@ def layout(img, underlay=None):
     ring_press_addr = base + _fn(built, "gesture_ring_press_mode")["offset"]
     display_copy_addr = base + _fn(built, "display_copy_hook")["offset"]
     wear_notify_addr = base + _fn(built, "faceclaw_send_wear_event")["offset"]
-    compass_decode_addr = base + _fn(built, "compass_decode_capture")["offset"]
-    compass_report_addr = base + _fn(built, "compass_report_event")["offset"]
-    compass_accuracy_addr = base + _fn(built, "compass_preserve_accuracy")["offset"]
 
     # --- assemble the appended payload bytes (old_ps .. end) ---
     pad = blob_off - old_ps                     # underlay + alignment gap before the blob
@@ -576,34 +576,8 @@ def layout(img, underlay=None):
           f"({(APP_MAX_END - prog_end) // 1024} KB under 0x{APP_MAX_END:08x})")
 
     # --- in-place live-code edits + bl retargets (targets are the appended addrs) ---
-    in_place = [
-        (g2f(0x4d7918), "02f029fb",
-         enc_bl(0x4d7918, base + _fn(built, "keyboard_dm_alloc_entry")["offset"]),
-         "DM callback allocation: retain keyboard lifecycle on queue exhaustion"),
-        (g2f(0x4d7968), "02f001fb",
-         enc_bl(0x4d7968, base + _fn(built, "keyboard_att_alloc_entry")["offset"]),
-         "ATT callback allocation: expose lost keyboard events as relay gaps"),
-        *[(g2f(site), "0a681279", enc_bl(site, base + _fn(built, "keyboard_io_cap_entry")["offset"]),
-           "SMP Pairing I/O capability: KeyboardDisplay only for owned keyboard")
-          for site in (0x607b0e, 0x608468)],
-        (g2f(0x4d9134), "38b584b0",
-         enc_bw(0x4d9134, base + _fn(built, "keyboard_dispatch_entry")["offset"]),
-         "BLE app dispatcher: isolate explicitly enabled keyboard connection"),
-        (g2f(0x4f2790), "38b584b0",
-         enc_bw(0x4f2790, base + _fn(built, "faceclaw_ring_receive")["offset"]),
-         "ring receiver entry: timestamped unfiltered reports under framebuffer lease"),
-        # Stock profile_ancc_process_msg branches both WRITE_RSP (9) and
-        # WRITE_CMD_RSP (10) to 0x4e9a02, which formerly skipped the gate.
-        # Redirect that two-byte branch to the existing r0=event / BL gate path.
-        (g2f(0x4e9a02), "15e0", "fae7", "route ANCS write completions through relay event hook"),
-        *[(g2f(site), old, enc_bl(site, base + _fn(built, name)["offset"]), name)
-          for site, old, name in [
-            (0x4e99fc, "fef788ff", "cfw_ancs_event"),
-            (0x4e9a18, "fef7e8fb", "cfw_ancs_open"),
-            (0x4e9a2a, "fef7e7fb", "cfw_ancs_close")]],
-        (g2f(0x4d9ad8), "3b6e4e00",
-         struct.pack("<I", base + _fn(built, "cfw_ancs_write")["offset"] + 1).hex(),
-         "connection-bound ANCS EUS write callback"),
+    in_place = [] if lite else full_only_front_hooks(built, base)
+    in_place += [
         *[(g2f(site), old, enc_bl(site, message_bridge_addr),
            "bl faceclaw_input_bridge_received (ring relay and ordered private transport before worker pool)")
           for site, old in MESSAGE_BRIDGE_BL_SITES],
@@ -657,6 +631,52 @@ def layout(img, underlay=None):
         *[(g2f(site), orig, enc_bl(site, wear_notify_addr),
            f"bl faceclaw_send_wear_event @ {site:#x} (outside onboarding)")
           for site, orig in WEAR_NOTIFY_BL_SITES.items()],
+    ]
+    if not lite:
+        in_place += full_only_compass_hooks(built, base)
+    validate_footprint(img, in_place, lite_audit(audit) if lite else audit)
+    if underlay:
+        in_place += thai_in_place(img, underlay, in_place)
+    return bytes(append), in_place, (idx, comp_off, old_ps)
+
+def full_only_front_hooks(built, base):
+    """Keyboard, R1 ring and ANCS hooks: left out of a CFW_LITE build."""
+    return [
+        (g2f(0x4d7918), "02f029fb",
+         enc_bl(0x4d7918, base + _fn(built, "keyboard_dm_alloc_entry")["offset"]),
+         "DM callback allocation: retain keyboard lifecycle on queue exhaustion"),
+        (g2f(0x4d7968), "02f001fb",
+         enc_bl(0x4d7968, base + _fn(built, "keyboard_att_alloc_entry")["offset"]),
+         "ATT callback allocation: expose lost keyboard events as relay gaps"),
+        *[(g2f(site), "0a681279", enc_bl(site, base + _fn(built, "keyboard_io_cap_entry")["offset"]),
+           "SMP Pairing I/O capability: KeyboardDisplay only for owned keyboard")
+          for site in (0x607b0e, 0x608468)],
+        (g2f(0x4d9134), "38b584b0",
+         enc_bw(0x4d9134, base + _fn(built, "keyboard_dispatch_entry")["offset"]),
+         "BLE app dispatcher: isolate explicitly enabled keyboard connection"),
+        (g2f(0x4f2790), "38b584b0",
+         enc_bw(0x4f2790, base + _fn(built, "faceclaw_ring_receive")["offset"]),
+         "ring receiver entry: timestamped unfiltered reports under framebuffer lease"),
+        # Stock profile_ancc_process_msg branches both WRITE_RSP (9) and
+        # WRITE_CMD_RSP (10) to 0x4e9a02, which formerly skipped the gate.
+        # Redirect that two-byte branch to the existing r0=event / BL gate path.
+        (g2f(0x4e9a02), "15e0", "fae7", "route ANCS write completions through relay event hook"),
+        *[(g2f(site), old, enc_bl(site, base + _fn(built, name)["offset"]), name)
+          for site, old, name in [
+            (0x4e99fc, "fef788ff", "cfw_ancs_event"),
+            (0x4e9a18, "fef7e8fb", "cfw_ancs_open"),
+            (0x4e9a2a, "fef7e7fb", "cfw_ancs_close")]],
+        (g2f(0x4d9ad8), "3b6e4e00",
+         struct.pack("<I", base + _fn(built, "cfw_ancs_write")["offset"] + 1).hex(),
+         "connection-bound ANCS EUS write callback"),
+    ]
+
+def full_only_compass_hooks(built, base):
+    """Compass diagnostics hooks: left out of a CFW_LITE build."""
+    compass_decode_addr = base + _fn(built, "compass_decode_capture")["offset"]
+    compass_report_addr = base + _fn(built, "compass_report_event")["offset"]
+    compass_accuracy_addr = base + _fn(built, "compass_preserve_accuracy")["offset"]
+    return [
         (g2f(COMPASS_DECODE_BL_SITE[0]), COMPASS_DECODE_BL_SITE[1],
          enc_bl(COMPASS_DECODE_BL_SITE[0], compass_decode_addr),
          "bl compass_decode_capture (sample-matched GAF diagnostics)"),
@@ -667,10 +687,19 @@ def layout(img, underlay=None):
          enc_bl(COMPASS_ACCURACY_RESET_SITE[0], compass_accuracy_addr),
          "bl compass_preserve_accuracy (retain magnetic calibration under Faceclaw framebuffer lease)"),
     ]
-    validate_footprint(img, in_place, audit)
-    if underlay:
-        in_place += thai_in_place(img, underlay, in_place)
-    return bytes(append), in_place, (idx, comp_off, old_ps)
+
+# Stock sites (MRAM addresses) that only the full build patches.
+LITE_DROPPED_SITES = {0x4d7918, 0x4d7968, 0x607b0e, 0x608468, 0x4d9134, 0x4f2790,
+                      0x4e9a02, 0x4e99fc, 0x4e9a18, 0x4e9a2a, 0x4d9ad8,
+                      COMPASS_DECODE_BL_SITE[0], COMPASS_REPORT_BL_SITE[0],
+                      COMPASS_ACCURACY_RESET_SITE[0]}
+
+def lite_audit(audit):
+    """The audited footprint minus the hooks a lite build leaves out."""
+    sites = [p for p in audit["patch_sites"] if int(p["address"], 16) not in LITE_DROPPED_SITES]
+    if len(audit["patch_sites"]) - len(sites) != len(LITE_DROPPED_SITES):
+        raise ValueError("a lite-dropped hook is missing from stock_abi_250.json")
+    return {**audit, "patch_sites": sites}
 
 def thai_in_place(img, underlay, faceclaw_in_place):
     """Thai's hooks, minus the settings bl that Faceclaw's chained wrapper owns.
@@ -705,7 +734,7 @@ def crc32c_msb(buf, _t=[]):
         crc = ((crc << 8) & 0xffffffff) ^ _t[((crc >> 24) ^ byte) & 0xff]
     return crc
 
-def build_patch_ops(img, underlay=None):
+def build_patch_ops(img, underlay=None, lite=False):
     """Compile the injected blobs (needs clang) and return (patched_data, ops).
 
     `ops` is the clang-free description of the whole transform: a list of
@@ -721,7 +750,7 @@ def build_patch_ops(img, underlay=None):
     # Authenticate the complete base, not just four-byte hook instructions.
     if hashlib.sha256(img).hexdigest() != "f6a55cd1826634830cf054897c9e8dbfa56705054db7e71bafaef1af608b652e":
         raise ValueError("ANCS relay requires the exact audited G2 2.5.0.14 image")
-    append, in_place, (idx, comp_off, old_ps) = layout(img, underlay)
+    append, in_place, (idx, comp_off, old_ps) = layout(img, underlay, lite)
 
     data = bytearray(img)
     ops = []
@@ -788,20 +817,26 @@ def build_patch_ops(img, underlay=None):
 
     return bytes(data), ops
 
-def load_underlay(img, with_thai):
+def load_underlay(img, with_thai, lite=False):
     if not with_thai:
         return None
     import thai_underlay
+    if lite:
+        return thai_underlay.load(img, sizes=thai_underlay.LITE_SIZES)
     return thai_underlay.load(img)
 
+LITE_FLAG = "--with-thai-lite"   # Faceclaw lite + Thai 16/20/24 px
+
 def main():
-    args = [a for a in sys.argv[1:] if a != "--with-thai"]
-    with_thai = len(args) != len(sys.argv) - 1
+    flags = {"--with-thai", LITE_FLAG}
+    args = [a for a in sys.argv[1:] if a not in flags]
+    lite = LITE_FLAG in sys.argv[1:]
+    with_thai = lite or "--with-thai" in sys.argv[1:]
     src = args[0] if len(args) > 0 else "g2_2.5.0.14.bin"
     dst = args[1] if len(args) > 1 else "g2_2.5.0.14_cfw.bin"
     print("compiling injected blobs (build.py):")
     img = open(src, "rb").read()
-    data, ops = build_patch_ops(img, load_underlay(img, with_thai))
+    data, ops = build_patch_ops(img, load_underlay(img, with_thai, lite), lite)
 
     # Prove the clang-free op list reproduces the compiled image exactly, so the
     # patches/cfw_patches.json that gen_patches.py emits from `ops` is faithful.

@@ -196,3 +196,51 @@ also the first test of this band.
 Under the CFW, LVGL's heap is 0x86000 instead of 0xcd000 (see RAM layout). Thai
 allocates its per-size runtime fonts there with `lv_malloc`; if that ever fails,
 Thai falls back to the stock fonts.
+
+### Case-USB refused the combined image
+
+The left temple accepted every DATA record of the combined image (3,940,152 B
+main payload, 4,152-B tail) and then refused FINISH with status 1, on
+2026-12-17. Every image that has passed FINISH has a main payload of at most
+3,886,152 B; every larger one was refused. So FINISH probably has a size limit
+between 3,886,152 and 3,940,152 B as well as the tail rule. That is not proven:
+the staged file's readback (`_fileCaculateCRC`, `0x449c60`) has no size literal
+in that range, and the limit may be free space in the temple's file system.
+
+## Faceclaw lite + Thai 16/20/24 px (`--with-thai-lite`)
+
+Built to fit exactly the main payload size proven to pass: 3,886,152 B, ending
+at `0x7ecc28` like the even-g2-thai image. Nothing goes above that address.
+
+Faceclaw is built with `-DCFW_LITE` (`patches/lite_stubs.c`). It leaves out
+`keyboard.c`, `ancs_relay.c` (iPhone notifications), the R1 ring relay and
+battery (`gesture_fwd.c`, `ring_battery.c`), `mic_control.c`, `als_sensor.c`
+and `compass.c`, and the 14 stock hooks only they used (`LITE_DROPPED_SITES` in
+`patch_compress.py`; `validate_footprint` checks the rest against
+`stock_abi_250.json` as before). The head-up/down gesture hook stays. zlib's
+API gets internal linkage so the unused entry points drop out. The settings
+reply says `Faceclaw/45 lite`; the app still parses revision 45 and hides the
+missing features. The blob is 59,438 B instead of 71,568 B.
+
+Thai keeps its code byte for byte except two words in each of its five larger
+font objects (28 to 48 px): the native descriptor and the size index now point
+at the 24 px font, so text that would use a larger Thai size gets 24 px glyphs
+on the stock font's baseline. The native build reads only the compact font's
+header and size records, so the glyph records go too; the atlas is cut to the
+glyphs of the three kept sizes and only their three native tables stay.
+
+| Region | MRAM | Size |
+| --- | --- | --- |
+| stock main app | `0x438000`..`0x7d9b54` | 3,808,116 B payload |
+| Thai code, font header, atlas, 3 native tables | `0x7d9b54`..`0x7dd8c4` | 15,728 B |
+| Faceclaw lite blob | `0x7dd8c4`.. | 59,438 B |
+| zero padding to the 4,152-B Case-USB tail | ..`0x7ecc28` | |
+
+Image `f9296c1b…85c2`. Checked offline:
+- the plain (`54537311…9ce6`) and `--with-thai` (`088f096d…3c38`) builds are
+  unchanged;
+- all eight Thai font objects, replayed through the stock native bitmap
+  callback in unicorn, give the 16, 20 or 24 px glyph metrics and pixels for
+  all 223 canonical and contextual code points each (1,784 checks);
+- an emulated settings READ gives `Faceclaw/45 lite`, then `g2-thai/1`, and a
+  Thai self-test with all five checks passing.

@@ -19,6 +19,16 @@ This keeps the Thai code bytes exactly as tested. Only the atlas and the native
 tables move down; the absolute pointers to them (eight descriptor addresses in
 the code, two pointers per descriptor) are relocated, and every other word in
 the code is checked not to point into the moved range.
+
+A lite underlay (`sizes` below eight) keeps only the smallest sizes. The Thai
+code still has its eight font objects; those for the dropped sizes are pointed
+at the largest kept size (descriptor word and size index; their line height
+and baseline words stay, since LVGL positions glyphs by the base font's
+metrics). The native build (THAI_NATIVE_A1_PROBE + THAI_A1_DIRECT_METRICS)
+reads only the compact font's 16-byte header and per-size records, so the
+lite underlay drops the glyph records too, then truncates the atlas to the
+glyphs the kept sizes use (the atlas is laid out size by size and dedupes
+only against earlier glyphs) and keeps only their native tables.
 """
 import hashlib, json, os, struct
 from dataclasses import dataclass
@@ -35,7 +45,18 @@ FONT_HEADER = struct.Struct("<IHHHHI")
 FONT_HEADER_EXPECTED = (0x49414854, 5, 8, 138, 6, 80)
 FONT_PALETTE_OFFSET_FIELD = 22     # u16: where the palette starts == end of records
 NATIVE_DESCRIPTOR = struct.Struct("<4I2H")   # even-g2-thai tools/native_a1_atlas.py
+NATIVE_GLYPH = struct.Struct("<IHHHHhh")     # even-g2-thai tools/native_a1_atlas.py
 NATIVE_SIZES = 8
+FONT_SIZE_RECORD_BYTES = 8         # per-size record after the 16-byte header
+FONT_HEADER_BYTES = 16
+# even-g2-thai patches/thai_font.c FONT_WORDS: lv_font_t words of each Thai
+# font object, by size index (line height, baseline). Word 6 is the native
+# descriptor address, word 8 the size index.
+FONT_OBJECT = struct.Struct("<9I")
+FONT_OBJECT_METRICS = ((25, 8), (31, 9), (37, 11), (43, 13), (49, 15), (56, 17), (61, 18), (73, 22))
+FONT_OBJECT_DESCRIPTOR_WORD = 6
+FONT_OBJECT_INDEX_WORD = 8
+LITE_SIZES = 3                     # 16, 20 and 24 px
 
 APP_LOAD_ADDR = 0x00438000
 APP_PREAMBLE = 0x20
@@ -59,7 +80,9 @@ def _hex_addr(value):
     return int(value, 16) if isinstance(value, str) else int(value)
 
 
-def load(stock, slim=True, spec_path=THAI_SPEC_PATH):
+def load(stock, slim=True, spec_path=THAI_SPEC_PATH, sizes=NATIVE_SIZES):
+    if not 1 <= sizes <= NATIVE_SIZES or (sizes < NATIVE_SIZES and not slim):
+        raise ValueError("a lite Thai underlay must be slim and keep 1..8 sizes")
     if hashlib.sha256(stock).hexdigest() != STOCK_SHA256:
         raise ValueError("Thai underlay needs the exact stock G2 2.5.0.14 image")
     spec = json.load(open(spec_path))
@@ -112,7 +135,9 @@ def load(stock, slim=True, spec_path=THAI_SPEC_PATH):
     if slot * NATIVE_SIZES != tables_len or slot <= NATIVE_DESCRIPTOR.size:
         raise ValueError("Thai native tables are not eight descriptor+table slots")
 
-    keep = records_end if slim else font_len
+    lite = sizes < NATIVE_SIZES
+    size_records_end = FONT_HEADER_BYTES + NATIVE_SIZES * FONT_SIZE_RECORD_BYTES
+    keep = size_records_end if lite else records_end if slim else font_len
     shift = font_len - keep
     if shift % 4:
         raise ValueError("slimmed Thai font must keep word alignment")
@@ -122,6 +147,21 @@ def load(stock, slim=True, spec_path=THAI_SPEC_PATH):
     moved_lo, moved_hi = font_end_old, font_end_old + len(extra)
     words = lambda: [(k, struct.unpack_from("<I", code, k)[0]) for k in range(0, len(code) - 3, 2)]
     into_moved = {k for k, v in words() if moved_lo <= v < moved_hi}
+
+    # Atlas bytes the kept sizes draw from (their tables index it from 0).
+    atlas_keep = atlas_len
+    if lite:
+        atlas_keep = 0
+        for i in range(sizes):
+            rel = atlas_len + i * slot + NATIVE_DESCRIPTOR.size
+            for g in range(FONT_HEADER_EXPECTED[3] + 1):
+                off, _adv, _z, w, h, _l, _b = NATIVE_GLYPH.unpack_from(extra, rel + g * NATIVE_GLYPH.size)
+                if w and h:
+                    atlas_keep = max(atlas_keep, off + (w * h + 7) // 8)
+        atlas_keep += (-atlas_keep) % 4
+    atlas_new = font_end_old - shift
+    desc_new = lambda i: atlas_new + atlas_keep + min(i, sizes - 1) * slot
+
     relocated = set()
     for i in range(NATIVE_SIZES):
         rel = atlas_len + i * slot
@@ -129,16 +169,26 @@ def load(stock, slim=True, spec_path=THAI_SPEC_PATH):
         atlas_ptr, table_ptr, z0, z1, z2, flags = NATIVE_DESCRIPTOR.unpack_from(extra, rel)
         if atlas_ptr != font_end_old or table_ptr != desc_addr + NATIVE_DESCRIPTOR.size or (z0, z1, z2) != (0, 0, 0):
             raise ValueError(f"Thai native descriptor {i} has unexpected pointers")
-        NATIVE_DESCRIPTOR.pack_into(extra, rel, atlas_ptr - shift, table_ptr - shift, 0, 0, 0, flags)
+        NATIVE_DESCRIPTOR.pack_into(extra, rel, atlas_new, desc_new(i) + NATIVE_DESCRIPTOR.size, 0, 0, 0, flags)
         hits = [k for k, v in words() if v == desc_addr]
         if len(hits) != 1:
             raise ValueError(f"Thai descriptor {i} address appears {len(hits)} times in the code")
-        struct.pack_into("<I", code, hits[0], desc_addr - shift)
+        struct.pack_into("<I", code, hits[0], desc_new(i))
         relocated.add(hits[0])
+        if lite:
+            obj = hits[0] - 4 * FONT_OBJECT_DESCRIPTOR_WORD
+            fw = list(FONT_OBJECT.unpack_from(code, obj))
+            if obj % 4 or (fw[3], fw[4]) != FONT_OBJECT_METRICS[i] or fw[FONT_OBJECT_INDEX_WORD] != i \
+                    or (fw[2], fw[5], fw[7]) != (0, 0, 0):
+                raise ValueError(f"Thai font object {i} does not have the FONT_WORDS layout")
+            fw[FONT_OBJECT_INDEX_WORD] = min(i, sizes - 1)
+            FONT_OBJECT.pack_into(code, obj, *fw)
     # Every code word that pointed into the moved atlas/tables must be one we relocated.
     if into_moved != relocated:
         raise ValueError(f"Thai code has other pointers into the moved tables: {sorted(into_moved - relocated)}")
 
+    if lite:
+        extra = extra[:atlas_keep] + extra[atlas_len:atlas_len + sizes * slot]
     new_append = bytes(code) + font[:keep] + bytes(extra)
     if not slim and new_append != bytes(append):
         raise AssertionError("unslimmed Thai underlay must reproduce the verified append")
@@ -164,3 +214,5 @@ if __name__ == "__main__":
     print(f"Thai underlay: {len(full.append)} B verified; slim {len(slim.append)} B "
           f"(-{slim.shift} B), settings wrapper 0x{slim.settings_wrapper:08x}, "
           f"ends at 0x{mram_addr(len(stock) - _main_payload_offset(stock) + len(slim.append)):08x}")
+    lite = load(stock, sizes=LITE_SIZES)
+    print(f"Thai lite underlay ({LITE_SIZES} sizes): {len(lite.append)} B")

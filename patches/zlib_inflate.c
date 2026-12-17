@@ -13,8 +13,20 @@
  */
 /* Built for size (minsize; about 5.7 KiB smaller than -O2): messages are small
  * and the main-app MRAM headroom on 2.5.0.14 is tight. */
+#ifdef CFW_LITE
+/* noinline: with internal linkage, inflate() would otherwise be inlined into
+ * its one caller, which is not built for size. */
+#pragma clang attribute push (__attribute__((minsize, noinline)), apply_to = function)
+#else
 #pragma clang attribute push (__attribute__((minsize)), apply_to = function)
+#endif
 #define Z_SOLO
+#ifdef CFW_LITE
+/* Give zlib's API internal linkage so the compiler drops the entry points the
+ * transport never calls (inflateSync, inflateCopy, adler32_combine, ...). The
+ * full build keeps them, so its image stays byte-identical. */
+#define ZEXTERN static
+#endif
 #define NO_GZIP
 #define NO_DUMMY_DECL
 #include "zlib/adler32.c"

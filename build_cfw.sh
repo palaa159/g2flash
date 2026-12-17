@@ -34,6 +34,9 @@
 #                                   #   from clang (use after editing patch sources)
 #   ./build_cfw.sh --with-thai      # Faceclaw + Thai font: patches/cfw_thai_patches.json
 #                                   #   -> g2_2.5.0.14_cfw_thai.bin (see patches/thai/)
+#   ./build_cfw.sh --with-thai-lite # Faceclaw lite + Thai 16/20/24 px, small enough for
+#                                   #   Case-USB: patches/cfw_thai_lite_patches.json
+#                                   #   -> g2_2.5.0.14_cfw_thai_lite.bin
 #   ./build_cfw.sh --help
 #
 # WARNING: flashing custom firmware voids your warranty and can brick the
@@ -54,6 +57,11 @@ OUT_SHA256="54537311ad368d0fdccdb95efa4c0f46723f4f39f42cbf93da50e7a7b57b9ce6"
 THAI_OUT="g2_2.5.0.14_cfw_thai.bin"
 THAI_PATCH_JSON="patches/cfw_thai_patches.json"
 THAI_OUT_SHA256="088f096d9e60e7532ced5b1d5d50339d03e3625f0c0d8b20e6a4b1d611da3c38"
+# --with-thai-lite: CFW_LITE Faceclaw + Thai 16/20/24 px (main payload 3,886,152 B,
+# the size of the even-g2-thai image that passes Case-USB FINISH)
+THAI_LITE_OUT="g2_2.5.0.14_cfw_thai_lite.bin"
+THAI_LITE_PATCH_JSON="patches/cfw_thai_lite_patches.json"
+THAI_LITE_OUT_SHA256="f9296c1b34f040d223314dad6bd0169ae7293b8fd6b10cbed946b926e87b85c2"
 GEN_FLAGS=()
 
 SKIP_VENV=0
@@ -69,6 +77,9 @@ for arg in "$@"; do
     --with-thai)
       OUT="$THAI_OUT"; PATCH_JSON="$THAI_PATCH_JSON"; OUT_SHA256="$THAI_OUT_SHA256"
       GEN_FLAGS=(--with-thai) ;;
+    --with-thai-lite)
+      OUT="$THAI_LITE_OUT"; PATCH_JSON="$THAI_LITE_PATCH_JSON"; OUT_SHA256="$THAI_LITE_OUT_SHA256"
+      GEN_FLAGS=(--with-thai-lite) ;;
     -h|--help)
       awk 'NR==1{next} /^#/{sub(/^# ?/,""); print; next} {exit}' "$0"
       exit 0 ;;

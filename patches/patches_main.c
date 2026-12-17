@@ -39,16 +39,24 @@
 #pragma clang attribute push (__attribute__((minsize)), apply_to = function)
 #include "panel.c"
 #include "brightness.c"
+#ifndef CFW_LITE
 #include "compass.c"
 #include "ring_battery.c"
+#else
+#include "lite_stubs.c"
+#endif
 #include "evenhub_enter.c"
 #include "settings_ext.c"
+#ifndef CFW_LITE
 #include "keyboard.c"
 #include "mic_control.c"
 #include "als_sensor.c"
+#endif
 #include "gesture_fwd.c"
 #include "ble_link.c"
 #include "debug.c"
 
+#ifndef CFW_LITE
 #include "ancs_relay.c"
+#endif
 #pragma clang attribute pop
